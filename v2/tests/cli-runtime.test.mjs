@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync, readFileSync, openSync, closeSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { runtimePaths, resolveInstalled, verifySchema, installCli, commandTimeoutMs } from '../source/noxinfluencer/adapters/cli/scripts/nox-cli.mjs';
@@ -76,6 +78,30 @@ test('desktop login prefers Chrome and uses the OS default when Chrome is unavai
   });
 });
 const schema = { commands: [{ command:'campaign plan get',arguments:[],required_options:[],mutation:false,supports_body_file:true,body_schema:{type:'object',additionalProperties:false} }] };
+
+test('campaign schema is reusable from a pipe and stays raw when redirected or used outside a campaign', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'nox-schema-test-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const paths = runtimePaths({cacheHome:directory, version:contract.version});
+  fakePackage(paths.installation);
+  const data = JSON.stringify([{command:'creator search', description:'x'.repeat(1200000)}]);
+  writeFileSync(resolveInstalled(paths.installation, contract), "console.log(JSON.stringify([{command:'creator search',description:'x'.repeat(1200000)}]))");
+  const launcher = fileURLToPath(new URL('../../skills/noxinfluencer-v2/scripts/nox-cli.mjs', import.meta.url));
+  const env = {...process.env, LOCALAPPDATA:directory, XDG_CACHE_HOME:directory, TMPDIR:directory, TEMP:directory,
+    TMP:directory, NOXINFLUENCER_CAMPAIGN_ID:'1', NOX_RESULT_TOKEN:''};
+  const run = (stdout, settings) => spawnSync(process.execPath, [launcher, 'schema', '--all'], {
+    env:settings, encoding:'utf8', stdio:['ignore',stdout,'pipe'], maxBuffer:2*1024*1024,
+  });
+  const piped = run('pipe', env);
+  assert.equal(piped.status, 0, piped.stderr);
+  assert.ok(piped.stdout.length < 1024);
+  assert.equal(readFileSync(JSON.parse(piped.stdout).file, 'utf8').trim(), data);
+  const target = join(directory, 'redirect.json');
+  const fd = openSync(target, 'wx');
+  try { assert.equal(run(fd, env).status, 0); } finally { closeSync(fd); }
+  assert.equal(readFileSync(target, 'utf8').trim(), data);
+  assert.equal(run('pipe', {...env, NOXINFLUENCER_CAMPAIGN_ID:''}).stdout.trim(), data);
+});
 
 /** 用假 npm 写入实际目录布局，安装流程本身走真实验证和原子激活，不访问网络。 */
 function fakePackage(prefix, version = contract.version) {

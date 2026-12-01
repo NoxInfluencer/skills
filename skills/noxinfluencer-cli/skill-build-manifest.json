@@ -14,8 +14,8 @@
     },
     {
       "path": "adapters/cli/command-execution.md",
-      "bytes": 6756,
-      "sha256": "ddd224e1f38d5ff553061e22764562e70629df67989ad32f49da253f9e15bb3c"
+      "bytes": 7071,
+      "sha256": "ea45744037a5e51e5d65607f98ac16fd7661328986eaafdf2c836e6b6939cbf5"
     },
     {
       "path": "adapters/cli/files.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "adapters/cli/references/marketing-ops-cli.md",
-      "bytes": 16482,
-      "sha256": "aa0c199ed2adddd403d236c410082a012419135c7c19749abad221ebe13d7dbd"
+      "bytes": 16564,
+      "sha256": "f2cce46713f81b6a942b7caad10d5be774ae3d0d6e4c08236a59ae216967e668"
     },
     {
       "path": "adapters/cli/references/platform-support-cli.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "adapters/cli/runtime.md",
-      "bytes": 3217,
-      "sha256": "a685b1224abd21fb4d42fa51d0d3e37759fc66333969d1fa410042bb22e1006b"
+      "bytes": 3416,
+      "sha256": "56c79cf68a6bc022b6f3c96413e6f679d5d322bef9f07c70049a7188c60419dc"
     },
     {
       "path": "adapters/cli/scripts/external-login.mjs",
@@ -64,8 +64,8 @@
     },
     {
       "path": "adapters/cli/scripts/nox-cli.mjs",
-      "bytes": 9329,
-      "sha256": "2fbe28e7f8a9b8b9545a042293a9f31a44519dc0c8c5a01e213b581b5ddef300"
+      "bytes": 10290,
+      "sha256": "84f7a30ca5dd9697f1d21fd8781ddd4f2da3f4234729a7511fe9faa66d98a3b2"
     },
     {
       "path": "cli.md",
@@ -256,8 +256,8 @@
     },
     {
       "path": "references/command-execution.md",
-      "bytes": 6756,
-      "sha256": "ddd224e1f38d5ff553061e22764562e70629df67989ad32f49da253f9e15bb3c"
+      "bytes": 7071,
+      "sha256": "ea45744037a5e51e5d65607f98ac16fd7661328986eaafdf2c836e6b6939cbf5"
     },
     {
       "path": "references/files.md",
@@ -276,8 +276,8 @@
     },
     {
       "path": "references/marketing-ops-cli.md",
-      "bytes": 16482,
-      "sha256": "aa0c199ed2adddd403d236c410082a012419135c7c19749abad221ebe13d7dbd"
+      "bytes": 16564,
+      "sha256": "f2cce46713f81b6a942b7caad10d5be774ae3d0d6e4c08236a59ae216967e668"
     },
     {
       "path": "references/platform-support-cli.md",
@@ -296,8 +296,8 @@
     },
     {
       "path": "references/runtime-cli.md",
-      "bytes": 3217,
-      "sha256": "a685b1224abd21fb4d42fa51d0d3e37759fc66333969d1fa410042bb22e1006b"
+      "bytes": 3416,
+      "sha256": "56c79cf68a6bc022b6f3c96413e6f679d5d322bef9f07c70049a7188c60419dc"
     },
     {
       "path": "scripts/external-login.mjs",
@@ -306,8 +306,8 @@
     },
     {
       "path": "scripts/nox-cli.mjs",
-      "bytes": 9329,
-      "sha256": "2fbe28e7f8a9b8b9545a042293a9f31a44519dc0c8c5a01e213b581b5ddef300"
+      "bytes": 10290,
+      "sha256": "84f7a30ca5dd9697f1d21fd8781ddd4f2da3f4234729a7511fe9faa66d98a3b2"
     },
     {
       "path": "cli-package.json",

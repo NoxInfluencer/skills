@@ -5,7 +5,7 @@ Use the installed CLI schema as the runtime authority for exact command paths, a
 ## Preflight And Discovery
 
 1. Run `node "{baseDir}/scripts/nox-cli.mjs" doctor` when setup or failure cause is unclear, and fix only the reported missing requirement.
-2. Run `node "{baseDir}/scripts/nox-cli.mjs" schema --all` after installation changes or when the command tree may be stale.
+2. Discover module commands with `node "{baseDir}/scripts/nox-cli.mjs" creator --help` (substitute the relevant module). If you need the full catalog after an installation change, redirect `node "{baseDir}/scripts/nox-cli.mjs" schema --all` to a new task-local file, then parse its JSON and select matching command names. In a platform conversation a large catalog printed through a pipe may return a file receipt; read its `file` locally.
 3. Run `node "{baseDir}/scripts/nox-cli.mjs" quota` before a charged workflow when quota state is unknown. Use `node "{baseDir}/scripts/nox-cli.mjs" pricing tools --charged-only` for current charged-action prices and `node "{baseDir}/scripts/nox-cli.mjs" quota usage --days 7` for recent consumption.
 4. Before an unfamiliar operation, read `node "{baseDir}/scripts/nox-cli.mjs" schema <cmd>` and use the exact declared command, argument, and option names. Never infer a command from a page route or display label.
 

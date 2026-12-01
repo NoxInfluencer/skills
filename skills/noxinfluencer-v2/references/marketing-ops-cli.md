@@ -65,7 +65,7 @@ For ambiguous "cooperation management" in a Campaign page or conversation, use t
 
 ## TikTok Shop And Market Search
 
-First check `node "{baseDir}/scripts/nox-cli.mjs" schema --all` and the exact operation schema. These operations are not established by the pinned private catalog; use them only when the current runtime exposes them. Do not upgrade the CLI automatically or substitute Creator Marketplace for unavailable market search. Read `{baseDir}/references/creator.md` for creator-versus-market metric and capability boundaries.
+Check the relevant module's help and the exact operation schema. For cross-module discovery follow the full-catalog file workflow in `{baseDir}/references/command-execution.md`. These operations are not established by the pinned private catalog; use them only when the current runtime exposes them. Do not upgrade the CLI automatically or substitute Creator Marketplace for unavailable market search. Read `{baseDir}/references/creator.md` for creator-versus-market metric and capability boundaries.
 
 When the installed CLI and backend expose these operations (public CLI 0.5.8+), start with `tiktok-shop bindings list`. Reuse the returned `binding_id` for `creator-search categories/advanced-filters/search`; preserve `next_page_token` for pagination. Use `projects list/get/recipients/statistics` for project state and current schema for draft, execution, and update contracts. Store binding, official quotas, and membership still apply.
 

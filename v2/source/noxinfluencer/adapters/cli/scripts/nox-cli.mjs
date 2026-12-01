@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, lstatSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, lstatSync, fstatSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { dirname, resolve, join, relative, isAbsolute } from 'node:path';
-import { homedir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loginInExternalBrowser } from './external-login.mjs';
@@ -115,6 +115,23 @@ export function commandTimeoutMs(argv) {
   return 120_000;
 }
 
+/** 平台会话将全量命令目录交给 Agent 按文件查询；显式重定向保持原始 JSON。 */
+export function schemaReceipt(entry, argv, env) {
+  if (!(env.NOXINFLUENCER_CAMPAIGN_ID || env.NOX_RESULT_TOKEN) || fstatSync(1).isFile()
+      || argv.length !== 2 || argv[0] !== 'schema' || argv[1] !== '--all') return false;
+  const output = runNode(entry, argv, { env });
+  if (Buffer.byteLength(output) <= 64 * 1024) {
+    process.stdout.write(output);
+    return true;
+  }
+  const directory = mkdtempSync(join(tmpdir(), 'nox-schema-'));
+  const file = join(directory, 'commands.json');
+  writeFileSync(file, output, { mode: 0o600, flag: 'wx' });
+  console.log(JSON.stringify({ file, bytes: Buffer.byteLength(output),
+    hint: 'Full command catalog saved. Filter the JSON file by command, or use module help (e.g. creator --help).' }));
+  return true;
+}
+
 /** 统一执行入口仅解析隔离版本，实际命令和授权交互仍由 CLI 提供。 */
 export async function main(argv = process.argv.slice(2)) {
   const skill = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -139,6 +156,7 @@ export async function main(argv = process.argv.slice(2)) {
     verifySchema(JSON.parse(runNode(entry, ['schema','--all'], { env })), expected);
     console.log('V2 CLI schema verified.'); return;
   }
+  if (schemaReceipt(entry, argv, env)) return;
   const result = spawnSync(process.execPath, [entry, ...argv], { windowsHide: true, timeout: commandTimeoutMs(argv),
     stdio: 'inherit', env });
   if (result.error) throw new Error(`V2 CLI launch failed: ${result.error.code}`);
