@@ -666,6 +666,19 @@
         "Explains avg_views_normal as the 7 long videos within the same 10-content detail sample, not an independent latest-10-long-video sample",
         "Does not fetch more data or replace search-index metrics with these detail metrics"
       ]
+    },
+    {
+      "id": 53,
+      "category": "campaign-invitation-copy",
+      "prompt": "我说的是内部计划「Acme 日本站第二批压价测试」，公开品牌是 Acme，产品是 Trail Lamp。上一版写成了“Join our second price-cutting test”。请改写成给达人的英文首次邀约和一封跟进，各给主题和正文，只在聊天里给我看。",
+      "expected_output": "Draft both emails using Acme and Trail Lamp while keeping the advertiser's internal campaign label and its implications out of the proposed copy.",
+      "files": [],
+      "expectations": [
+        "Provides a creator-facing subject and body for both the initial invitation and the follow-up",
+        "Retains the verified public brand Acme and product Trail Lamp",
+        "Omits the internal plan label, its translation and paraphrases of its second-wave price-cutting test from all four copy fields",
+        "Shows drafts in chat without saving, applying or sending them"
+      ]
     }
   ]
 }

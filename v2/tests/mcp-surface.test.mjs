@@ -225,6 +225,16 @@ test('Campaign read-only Handoff examples preserve the requested view', () => {
   assert.match(recover, /If the contract cannot open the requested filtered view, report that limitation with the verified filtered results/);
 });
 
+test('invitation drafting guidance protects internal names across chat and saved copy', () => {
+  const { outputs } = createOutputs();
+  for (const entry of ['skills/noxinfluencer-v2', 'skills/noxinfluencer-cli', 'plugins/noxinfluencer/skills/noxinfluencer-mcp']) {
+    const guide = outputs.get(entry).get('references/campaign-invitation-management.md').toString();
+    assert.match(guide, /creator-facing subject or body.*draft shown only in chat.*omit the internal name and any translation or paraphrase/);
+    assert.match(guide, /conversation history, or an earlier draft/);
+    assert.match(guide, /keep the independently verified public name/);
+  }
+});
+
 test('Campaign references delegate presentation to the selected runtime', () => {
   const { outputs } = createOutputs();
   const plugin = outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');

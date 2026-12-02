@@ -12,6 +12,8 @@ For copy supplied in a file, use the host's authorized file reader as described 
 
 ## Settings and copy
 
+Treat the Campaign name as an advertiser-only label. When drafting or revising a creator-facing subject or body, including a follow-up or a draft shown only in chat, omit the internal name and any translation or paraphrase of it. Apply this even if the label appears in the user's request, conversation history, or an earlier draft. Use verified public brand and product names and agreed collaboration facts. If a public brand or product name also appears in the internal label, keep the independently verified public name. You may use the Campaign name to identify the plan when speaking to the advertiser outside the proposed copy.
+
 Read `settings-get` before changing settings. The plan scope and a single-creator `target` scope are different. The Agent may generate and revise subjects, bodies and round content when the user requests it. Settings bodies use readable UTF-8 text, including `emailContent` and `emailContentText`; the adapter handles editor encoding. Preserve the existing settings structure and fields the user did not change. Use `settings-save` to save a draft; use `settings-apply` only when the user authorized applying it. Saving or applying settings is not authorization to send.
 
 Read the current command schema for known field types, choices and text limits. Incomplete drafts may keep declared unset values; a filled field must use its declared wire value. Do not mix conflicting sender-type aliases or substitute display names for enum codes. Preserve exact account IDs as strings, including values above JavaScript's safe integer range.
