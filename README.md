@@ -135,6 +135,7 @@ To inspect the Skill first, run `hermes skills inspect skills-sh/noxinfluencer/s
 ## Resources
 
 - **NoxInfluencer** [Official website](https://www.noxinfluencer.com/) · [Sign up](https://www.noxinfluencer.com/signup?userType=brand&service=%2Fskills%2Fdashboard&utm_source=skill&utm_medium=cli) · [注册账号](https://cn.noxinfluencer.com/signup?userType=brand&service=%2Fskills%2Fdashboard&utm_source=skill&utm_medium=cli) · [Skills dashboard](https://www.noxinfluencer.com/skills/dashboard?utm_source=skill&utm_medium=cli) · [Skills 控制台](https://cn.noxinfluencer.com/skills/dashboard?utm_source=skill&utm_medium=cli)
+- [NoxInfluencer Skills](https://www.noxinfluencer.com/skills) · [Nox 聚星 Skills](https://cn.noxinfluencer.com/skills)
 - **Skill directories** [skills.sh](https://www.skills.sh/noxinfluencer/skills/noxinfluencer-v2) · [ClawHub](https://clawhub.ai/noxinfluencer/skills/nox-influencer-marketing)
 - **Setup and maintenance** [Plugin guide](plugins/noxinfluencer/README.md) · [V2 build and self-test](v2/README.md) · [WorkBuddy packaging](scripts/workbuddy/README.md)
 - **WorkBuddy** [Marketing Expert](scripts/workbuddy/README.md#expert)
