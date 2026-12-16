@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "noxinfluencer-v2": {
+      "source": "NoxInfluencer/skills",
+      "commit": "c4540313db90771a4e3879c7f974b3eb6825865e",
+      "sourceType": "github",
+      "skillPath": "skills/noxinfluencer-v2/SKILL.md",
+      "computedHash": "381073df3a782866298dbd4df61c4758ac6f146298187ce48aafe2e829d7c9b3"
+    }
+  }
+}

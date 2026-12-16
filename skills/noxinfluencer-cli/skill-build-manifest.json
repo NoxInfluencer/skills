@@ -9,13 +9,13 @@
     },
     {
       "path": "adapters/cli/auth.md",
-      "bytes": 3114,
-      "sha256": "8017e80b103a31a85c7085b7f49f4e8c622810e455eaba33e5f2c7c8220e918c"
+      "bytes": 4168,
+      "sha256": "0501b97a7966aa91a15432ad4fd8acf82835c6728c9315c4f40f147a31fee24f"
     },
     {
       "path": "adapters/cli/command-execution.md",
-      "bytes": 7071,
-      "sha256": "ea45744037a5e51e5d65607f98ac16fd7661328986eaafdf2c836e6b6939cbf5"
+      "bytes": 7314,
+      "sha256": "345b524626577f90a3ccb1ebdb2a49512b7ef8c4285165d3629c94c66d364077"
     },
     {
       "path": "adapters/cli/files.md",
@@ -29,13 +29,13 @@
     },
     {
       "path": "adapters/cli/references/campaign-agent-automation-cli.md",
-      "bytes": 14291,
-      "sha256": "49ff5653c97c228ac035b510d250b37a74ef0adbec4553e01498b229606e2f56"
+      "bytes": 15401,
+      "sha256": "cf3c5274b544a33ef982e5b8cf25b8dc1ff8658c9274af2967d13ab4f65ae239"
     },
     {
       "path": "adapters/cli/references/marketing-ops-cli.md",
-      "bytes": 16564,
-      "sha256": "f2cce46713f81b6a942b7caad10d5be774ae3d0d6e4c08236a59ae216967e668"
+      "bytes": 16758,
+      "sha256": "6e931006fe6f074746549e302289d6c71fd6ad449a731a24a31f29d4bf541abb"
     },
     {
       "path": "adapters/cli/references/platform-support-cli.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "adapters/cli/runtime.md",
-      "bytes": 3416,
-      "sha256": "56c79cf68a6bc022b6f3c96413e6f679d5d322bef9f07c70049a7188c60419dc"
+      "bytes": 3724,
+      "sha256": "c2d024f1ff8e23c37dcf9e4c443d9927e841ad39d7d7e1ba33136f3dd51f687f"
     },
     {
       "path": "adapters/cli/scripts/external-login.mjs",
@@ -94,8 +94,8 @@
     },
     {
       "path": "shared/references/campaign-invitation-management.md",
-      "bytes": 18637,
-      "sha256": "073f92f66ea52875276c8f9c435b1850eeb85fd10c54141f20fa8be5fb91ed72"
+      "bytes": 18717,
+      "sha256": "cc410e05924e4cb43ee8c0c878ff8ae08991da0a606a54dc8fc208d9b9a92028"
     },
     {
       "path": "shared/references/campaign-products.md",
@@ -119,8 +119,8 @@
     },
     {
       "path": "shared/references/marketing-plan-and-campaign.md",
-      "bytes": 14046,
-      "sha256": "a5ed0761a80d08fd5f202ad641532dbc60b3f9d74e745ecc10c455bf6bf46bc4"
+      "bytes": 14052,
+      "sha256": "f5a955981c167a454914d91925f60e776f93dd5db7f3783a60a2362071d6e615"
     },
     {
       "path": "shared/references/monitor.md",
@@ -129,8 +129,8 @@
     },
     {
       "path": "shared/references/outreach-and-messaging.md",
-      "bytes": 2555,
-      "sha256": "785403c595d6ba07694dca89619f3b987b757cbfcde5d0050539fadd1f91e931"
+      "bytes": 2820,
+      "sha256": "f93137fba023ca03982a8d10af32d7cc60b239b575e51691cce2fc97d6bff6a6"
     },
     {
       "path": "shared/references/platform-support.md",
@@ -154,8 +154,8 @@
     },
     {
       "path": "shared/references/risk-confirmation.md",
-      "bytes": 3556,
-      "sha256": "340d72cb49795ea21a0016b0410c4d1048e69a588f6ef2050580426bff919205"
+      "bytes": 3849,
+      "sha256": "2ae1eda3f9fabc66da0c9b513d54b473d05bb9b17eaad807f035065c180ac195"
     },
     {
       "path": "snapshots/cli-schema.json",
@@ -181,8 +181,8 @@
     },
     {
       "path": "references/campaign-invitation-management.md",
-      "bytes": 18637,
-      "sha256": "073f92f66ea52875276c8f9c435b1850eeb85fd10c54141f20fa8be5fb91ed72"
+      "bytes": 18717,
+      "sha256": "cc410e05924e4cb43ee8c0c878ff8ae08991da0a606a54dc8fc208d9b9a92028"
     },
     {
       "path": "references/campaign-products.md",
@@ -206,8 +206,8 @@
     },
     {
       "path": "references/marketing-plan-and-campaign.md",
-      "bytes": 14046,
-      "sha256": "a5ed0761a80d08fd5f202ad641532dbc60b3f9d74e745ecc10c455bf6bf46bc4"
+      "bytes": 14052,
+      "sha256": "f5a955981c167a454914d91925f60e776f93dd5db7f3783a60a2362071d6e615"
     },
     {
       "path": "references/monitor.md",
@@ -216,8 +216,8 @@
     },
     {
       "path": "references/outreach-and-messaging.md",
-      "bytes": 2555,
-      "sha256": "785403c595d6ba07694dca89619f3b987b757cbfcde5d0050539fadd1f91e931"
+      "bytes": 2820,
+      "sha256": "f93137fba023ca03982a8d10af32d7cc60b239b575e51691cce2fc97d6bff6a6"
     },
     {
       "path": "references/platform-support.md",
@@ -241,8 +241,8 @@
     },
     {
       "path": "references/risk-confirmation.md",
-      "bytes": 3556,
-      "sha256": "340d72cb49795ea21a0016b0410c4d1048e69a588f6ef2050580426bff919205"
+      "bytes": 3849,
+      "sha256": "2ae1eda3f9fabc66da0c9b513d54b473d05bb9b17eaad807f035065c180ac195"
     },
     {
       "path": "campaign-runtime-contract.json",
@@ -251,13 +251,13 @@
     },
     {
       "path": "references/auth.md",
-      "bytes": 3114,
-      "sha256": "8017e80b103a31a85c7085b7f49f4e8c622810e455eaba33e5f2c7c8220e918c"
+      "bytes": 4168,
+      "sha256": "0501b97a7966aa91a15432ad4fd8acf82835c6728c9315c4f40f147a31fee24f"
     },
     {
       "path": "references/command-execution.md",
-      "bytes": 7071,
-      "sha256": "ea45744037a5e51e5d65607f98ac16fd7661328986eaafdf2c836e6b6939cbf5"
+      "bytes": 7314,
+      "sha256": "345b524626577f90a3ccb1ebdb2a49512b7ef8c4285165d3629c94c66d364077"
     },
     {
       "path": "references/files.md",
@@ -271,13 +271,13 @@
     },
     {
       "path": "references/campaign-agent-automation-cli.md",
-      "bytes": 14291,
-      "sha256": "49ff5653c97c228ac035b510d250b37a74ef0adbec4553e01498b229606e2f56"
+      "bytes": 15401,
+      "sha256": "cf3c5274b544a33ef982e5b8cf25b8dc1ff8658c9274af2967d13ab4f65ae239"
     },
     {
       "path": "references/marketing-ops-cli.md",
-      "bytes": 16564,
-      "sha256": "f2cce46713f81b6a942b7caad10d5be774ae3d0d6e4c08236a59ae216967e668"
+      "bytes": 16758,
+      "sha256": "6e931006fe6f074746549e302289d6c71fd6ad449a731a24a31f29d4bf541abb"
     },
     {
       "path": "references/platform-support-cli.md",
@@ -296,8 +296,8 @@
     },
     {
       "path": "references/runtime-cli.md",
-      "bytes": 3416,
-      "sha256": "56c79cf68a6bc022b6f3c96413e6f679d5d322bef9f07c70049a7188c60419dc"
+      "bytes": 3724,
+      "sha256": "c2d024f1ff8e23c37dcf9e4c443d9927e841ad39d7d7e1ba33136f3dd51f687f"
     },
     {
       "path": "scripts/external-login.mjs",

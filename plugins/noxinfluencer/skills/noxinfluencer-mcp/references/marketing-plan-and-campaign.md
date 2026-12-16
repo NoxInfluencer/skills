@@ -32,7 +32,7 @@ Automatic-discovery configuration saves replace the complete configuration. Pres
 
 Advance each requested operation when its actual prerequisites are available, honoring any order the user requires. Resolve the Campaign identity before reading its invitation or candidate list. Run creator discovery with the supplied criteria as soon as its inputs are ready. Wait for a list read when it establishes part of those criteria, for example when the user wants to exclude creators already invited to that Campaign.
 
-If missing data, a permission restriction, a tool error or a pending send confirmation blocks an operation, pause that operation and any step that needs its result. Continue requested reads and screening that can run independently. A send blocker does not stop a plan list, a recipient list or creator review that is already executable. Use the normal preview and approval rules before dispatch.
+If missing data, a permission restriction, a tool error or a pending send confirmation blocks an operation, pause that operation and any step that needs its result. Continue requested reads and screening that can run independently. A send blocker does not stop a plan list, a recipient list or creator review that is already executable. Use the preview and applicable approval rules before dispatch.
 
 Report verified results by requested operation, including the plans, lists, candidate rows and detailed reviews actually obtained. For each unfinished operation, state the blocker and which result or approval is needed to continue. If the account connection is unavailable, identify the account results that could not be retrieved. Retain confirmed progress and resume the remaining operations when their prerequisites are met.
 
@@ -40,9 +40,9 @@ If an output file depends on Campaign account work and the connection is unavail
 
 ## Execution And Reporting
 
-For invitation management, read `{baseDir}/references/campaign-invitation-management.md`. It defines permitted copy drafting, page operations, and the mandatory reviewed second confirmation for start, resend and retry.
+For invitation management, read `{baseDir}/references/campaign-invitation-management.md`. It defines permitted copy drafting, page operations, and the reviewed approval flow for start, resend and retry.
 
-Validation checks whether the current state is executable. Preview explains the intended change or send scope. Execution applies the already approved state. If recipients, sender, content, schedule, or key parameters change after approval, create a new preview and request confirmation again.
+Validation checks whether the current state is executable. Preview explains the intended change or send scope. Execution applies the authorized state. If recipients, sender, content, schedule, or key parameters change, refresh the preview and recheck approval under `{baseDir}/references/risk-confirmation.md`.
 
 For a requested draft, apply and verification workflow, save the draft before applying it. After apply, use the declared read operation to compare the actual applied fields with the intended values and report any differences or unread fields. A draft read or successful apply response alone does not verify the applied configuration.
 

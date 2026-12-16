@@ -12,13 +12,13 @@ Email delivery, arrival, open/read, reply, bounce and click rates are decimal pr
 
 Before any send or schedule, read and summarize the exact task or thread, effective recipients, sender, subject, body or message content, attachments, and scheduled time. Do not draft or materially rewrite outreach copy unless a separate approved content workflow supplies it.
 
-The user's approval must cover the effective recipient scope, sender, content, and timing. A manager's reported approval, a prior generic request to "send it," or urgency does not replace the current user's confirmation of the exact send state. Any change after approval requires a fresh preview and confirmation.
+The user's approval must cover the effective recipient scope, sender, content, and timing. Follow `{baseDir}/references/risk-confirmation.md` for the default review confirmation and the explicit direct-execution branch. Show the actual send impact in either case. A manager's reported approval, a generic request to "send it," or urgency does not qualify for direct execution. Refresh the preview if the reviewed effects change, and obtain fresh approval for effects outside the user's authorization.
 
 ## Attachments And Content Roles
 
 Distinguish public rich-text images from private attachments. Preserve attachment identity and role, and remove only the selected attachment. Do not expose private attachment locations as public content links.
 
-Adding or removing an email attachment automatically cancels any scheduled send for that task. Read the task back after the attachment change, report the canceled schedule, and require confirmation again before scheduling or sending the updated content.
+Adding or removing an email attachment automatically cancels any scheduled send for that task. Read the task back after the attachment change and report the canceled schedule. Check approval for the updated content and schedule before rescheduling or sending. Approval for the previous schedule alone does not authorize a new send.
 
 Collaborator changes should use incremental add/remove by default. Use replace only when the user explicitly resets the entire group, and preview the complete resulting collaborator set before applying it.
 

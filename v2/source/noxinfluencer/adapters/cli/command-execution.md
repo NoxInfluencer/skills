@@ -4,6 +4,8 @@ Use the installed CLI schema as the runtime authority for exact command paths, a
 
 ## Preflight And Discovery
 
+Apply the CLI authorization check in `{baseDir}/references/auth.md` before any account-backed call, including quota. When a login times out or authentication is rejected, pause further account calls and follow that reference's recovery flow.
+
 1. Run `node "{baseDir}/scripts/nox-cli.mjs" doctor` when setup or failure cause is unclear, and fix only the reported missing requirement.
 2. Discover module commands with `node "{baseDir}/scripts/nox-cli.mjs" creator --help` (substitute the relevant module). If you need the full catalog after an installation change, redirect `node "{baseDir}/scripts/nox-cli.mjs" schema --all` to a new task-local file, then parse its JSON and select matching command names. In a platform conversation a large catalog printed through a pipe may return a file receipt; read its `file` locally.
 3. Run `node "{baseDir}/scripts/nox-cli.mjs" quota` before a charged workflow when quota state is unknown. Use `node "{baseDir}/scripts/nox-cli.mjs" pricing tools --charged-only` for current charged-action prices and `node "{baseDir}/scripts/nox-cli.mjs" quota usage --days 7` for recent consumption.

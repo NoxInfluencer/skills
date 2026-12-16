@@ -279,16 +279,43 @@ test('account output waits for restored access and uses verified results', () =>
   assert.match(markdownSection(plan, '## Execution And Reporting'), /After apply, use the declared read operation to compare the actual applied fields/);
 });
 
-test('MCP and CLI use the shared approval policy for writes', () => {
+test('MCP and CLI preserve default confirmation and require explicit opt-in for direct writes', () => {
   const { outputs } = createOutputs();
   const plugin = outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');
   const cli = outputs.get('skills/noxinfluencer-cli');
   const universal = outputs.get('skills/noxinfluencer-v2');
   const policyPath = 'references/risk-confirmation.md';
   const policy = readFileSync(resolve(repositoryRoot, `v2/source/noxinfluencer/shared/${policyPath}`));
-  for (const output of [plugin, cli, universal]) assert.deepEqual(output.get(policyPath), policy);
-  assert.match(plugin.get('references/tool-execution.md').toString(), /preview the impact, verify the required user approval, and pass the server-issued single-use token/);
-  assert.match(plugin.get('references/tool-execution.md').toString(), /Campaign sending and deletion[^\n]+wait for explicit user confirmation/);
+  const normalWrite = markdownSection(policy.toString(), '## Normal Write');
+  assert.match(normalWrite, /An explicit request for the intended object and action authorizes the write/);
+  const highRisk = markdownSection(policy.toString(), '## High-Risk Write');
+  assert.match(highRisk, /Complete authorized reads, prechecks, and preparations/);
+  assert.match(highRisk, /By default,[^\n]+wait for explicit confirmation from the current user/);
+  const direct = markdownSection(policy.toString(), '## Direct Execution By Request');
+  assert.match(direct, /only when the current user explicitly instructs[^\n]+without asking for another confirmation/);
+  assert.match(direct, /reported third-party approval[^\n]+is insufficient/);
+  assert.match(direct, /send a user-visible notice before each high-risk write/);
+  assert.match(direct, /ask the agent to stop immediately/);
+  assert.match(direct, /After that notice, proceed without waiting for another reply/);
+  assert.match(direct, /Honor any stop or scope correction received before a write/);
+  assert.match(direct, /differs materially from the authorized scope/);
+  assert.match(direct, /confirmation independently enforced by the host or operation still apply/);
+
+  for (const output of [plugin, cli, universal]) {
+    assert.deepEqual(output.get(policyPath), policy);
+    const invitations = output.get('references/campaign-invitation-management.md').toString();
+    assert.match(invitations, /By default, wait for explicit user confirmation of the actual review/);
+    assert.match(invitations, /explicitly authorized this send without another confirmation[^\n]+before-send impact notice[^\n]+proceed without waiting for another reply/);
+  }
+
+  const execution = plugin.get('references/tool-execution.md').toString();
+  assert.match(execution, /preview the impact, verify the required user approval, and pass the server-issued single-use token/);
+  assert.match(execution, /Campaign sending and deletion[^\n]+By default, wait for explicit user confirmation/);
+  for (const [output, runtime] of [[plugin, 'mcp'], [cli, 'cli']]) {
+    const adapter = output.get(`references/campaign-agent-automation-${runtime}.md`).toString();
+    assert.match(adapter, /For qualifying direct execution, send the impact notice before executing/);
+    assert.match(adapter, /confirmation_token[^\n]+confirmed:true/);
+  }
 });
 
 test('MCP commercial boundary rejects broad pricing while CLI pricing stays available', () => {

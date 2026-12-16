@@ -6,7 +6,7 @@ Use this reference for NoxInfluencer campaign, collection, CRM, email, message, 
 
 | User intent | Start with |
 |-------------|------------|
-| Find or inspect campaigns | `campaign plan list`, `campaign plan get`, `campaign plan overview` |
+| Find or inspect campaigns | `campaign plan list --body-file <file-or-dash>` for the list. Use `campaign plan get` or `campaign plan overview` with `--body-file <file-or-dash>` and the selected `campaign_id` in the JSON body. |
 | Create or change campaign skeleton data | `campaign plan init`, `campaign plan create`, `campaign plan settings-save/settings-apply`, `campaign plan delete` |
 | Add creators to cooperation management in a Campaign, including a selected set from search or a collection | `campaign context get`, `campaign cooperations list`, then one `campaign cooperations add` per selected creator; read the cooperation reference first |
 | Inspect or update Campaign cooperation records or statuses | `campaign cooperations list`, `campaign cooperations record-save`, `campaign cooperations status-update` |
@@ -41,7 +41,7 @@ Use this reference for NoxInfluencer campaign, collection, CRM, email, message, 
 
 For ambiguous "cooperation management" in a Campaign page or conversation, use that Campaign's cooperation workflow. If the destination plan is missing or conflicts with the current context, clarify it before writing. Do not route to CRM because Campaign calls fail. See `{baseDir}/references/campaign-cooperation-management.md` for selected-set creation and readback.
 
-- For standalone NoxInfluencer platform email outreach, do not call `creator contacts` first. Create or select an email task without `campaign_id`, add search/profile result `creator_id` values with `email recipients add/replace`, save user-approved content with `email content save`, set sender if needed, read back task and recipients, then ask for final approval before `email send --force` or `email schedule --force`. For intelligent Campaign invitations, use the dedicated Campaign invitation workflow and its reviewed sending protocol.
+- For standalone NoxInfluencer platform email outreach, do not call `creator contacts` first. Create or select an email task without `campaign_id`, add search/profile result `creator_id` values with `email recipients add/replace`, save user-approved content with `email content save`, set sender if needed, and read back the task and recipients. Apply `{baseDir}/references/outreach-and-messaging.md` and the shared approval rules before `email send --force` or `email schedule --force`. For intelligent Campaign invitations, use the dedicated Campaign invitation workflow and its reviewed sending protocol.
 - Use `creator contacts` only when the user explicitly wants visible/exported contact info or outreach outside NoxInfluencer. If the user vaguely asks to "find emails and send", choose platform email by default and say exported email retrieval uses extra contact quota.
 - Email attachments belong to the email task primary project. Upload approved files with `email attachments upload <task_id> --file <path>` before send or schedule; use `email attachments list/download/delete` to inspect, retrieve, or remove files. Email tasks support at most 1 attachment, max 10MB. Uploading or deleting an attachment cancels an existing scheduled send, so read back the task and confirm again before scheduling.
 - If approved recipients come from Excel, download `email recipients import-template` and use `email recipients import-file <task_id>`. Do not invent spreadsheet columns.

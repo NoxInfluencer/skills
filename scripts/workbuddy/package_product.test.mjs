@@ -55,7 +55,14 @@ test('WorkBuddy product ZIP keeps the published Skill identity and bundles both 
     .replace('## WorkBuddy Authorization\n\n', '## WorkBuddy Authorization\n\nAuthorization source proof.\n\n'));
   const revised = createProductEntries({ root });
   assert.match(revised.entries.get(prefix + 'references/oauth-and-scopes.md').toString(), /Authorization source proof/);
-  assert.match(entries.get(prefix + 'references/auth.md').toString(), /\$\{CODEBUDDY_SKILL_DIR\}\/scripts\/nox-cli\.mjs/);
+  const cliAuth = entries.get(prefix + 'references/auth.md').toString();
+  assert.match(cliAuth, /\$\{CODEBUDDY_SKILL_DIR\}\/scripts\/nox-cli\.mjs" auth status --json/);
+  assert.match(cliAuth, /timed-out or expired login, say that CLI authorization was not completed/);
+  assert.match(cliAuth, /Pause all further account calls[^\n]+quota, creator search, Campaign reads, and writes/);
+  assert.match(cliAuth, /resume at the first unfinished operation[^\n]+authenticated: true/);
+  const cliRuntime = entries.get(prefix + 'references/runtime-cli.md').toString();
+  assert.match(cliRuntime, /Before the first account-backed CLI call in a turn[^\n]+auth status --json/);
+  assert.match(cliRuntime, /If device login fails[^\n]+pause further account calls/);
   assert.deepEqual(entries.get(prefix + 'scripts/external-login.mjs'), original.get('scripts/external-login.mjs'));
   assert.ok(![...entries.keys()].some(path => /(?:^|\/)(?:cli\.json|mcp\.json|connector-meta\.json|start-codex-oauth\.ps1)$/.test(path)));
   for (const path of ['cli-package.json', 'campaign-runtime-contract.json']) {
