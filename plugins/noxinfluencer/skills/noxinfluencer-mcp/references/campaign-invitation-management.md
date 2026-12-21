@@ -1,5 +1,8 @@
 # Campaign Invitation Management
 
+Bounces stay in invitations. Marking unsuitable skips them and cannot stop follow-up or suppress email. Clarify intent, use only authorized supported actions and verify attribution. Report confirmed `successCount` only.
+
+
 Use this workflow to manage the current Campaign's pending/sent creators, invitation settings, collection imports and dispatch state. Read the Campaign and current invitation state first. Adding creators to invitation pending or importing a collection does not send email. Preserve returned creator identities, page boundaries, failure reasons and unavailable metrics.
 
 Follow the selected runtime's Campaign presentation rules. Showing invitation settings or a send preview does not confirm sending.

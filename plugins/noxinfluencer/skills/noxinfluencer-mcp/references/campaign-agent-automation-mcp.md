@@ -12,6 +12,8 @@ For presentation of Campaign results in MCP, follow `{baseDir}/references/handof
 
 Use `creator_search` for interactive evidence. Use `campaign2_discovery_search` only with an authoritative returned `task_id`, never an invented task ID. Use `campaign2_search_condition_get/save` when maintaining the current search condition. Keep search conditions, result summaries and evidence in the Campaign conversation, and save selection reasons with business list writes. Do not call `campaign2_discovery_snapshot_save` or persist separate discovery-result snapshots. Never rerun a search only to reproduce a historical page.
 
+Use `campaign2_discovery_action_result` with original `campaign_id`, `action` (`candidates_add`, `not_interested_mark`, `invitation_pending_add`) and `execution_key` equal to `idempotency_key`. Follow shared bounded checks. Offer a returned candidates handoff only for positive `addedCount` confirmed this turn.
+
 Read candidates and exclusions with `campaign2_candidates_list` and `campaign2_not_interested_list`. Preserve `data.items`, platform counts, page totals, `creator_id`, `profile_status` and `plan_note`. Use `campaign2_candidates_add/remove`, `campaign2_not_interested_mark/restore` and `campaign2_invitation_pending_add` for authorized curation. The server owns permissions, deduplication and protected states. Use `campaign2_auto_discovery_settings_get/settings_save/settings_delete/switch` for existing automation settings.
 
 Read the shared cooperation and invitation references before using `campaign2_cooperations_*` and `campaign2_invitations_*`. Preserve returned raw channel identity and record version for cooperation edits; do not rename encrypted creator tokens into channel IDs. Invitation targets use returned `creator_id`; only schema-supported X targets without tokens use verified raw `channel_id` with platform 3.
@@ -24,7 +26,7 @@ For an explicit request to add creators to the current Campaign negotiation list
 
 Every mutation requires a stable `idempotency_key` of 8–128 characters. For `campaign2_invitations_send`, submit action, explicit targets, Campaign ID, attempt key and `phase:"preview"`. Show `data.review`, respect blockers and require `data.can_execute:true`. Follow `{baseDir}/references/risk-confirmation.md` for user approval of the review. The normal path waits for a separate affirmative user reply. For qualifying direct execution, send the impact notice before executing. Execute the same tool with unchanged business arguments and key, `phase:"execute"`, returned `confirmation_token`, and `confirmed:true`. The token is bound to subject, client, Campaign, action and reviewed arguments. It expires within five minutes. Revalidation or expiry requires a fresh review and an authorization check.
 
-On timeout or unknown outcome, call `campaign2_invitations_send_result` using `execution_key` equal to the original attempt key. Report accepted dispatch as queued until authoritative delivery status confirms the outcome. Never resend with a new key to bypass an uncertain result. `campaign2_plan_delete` uses the same phased review protocol.
+For unknown sends query `campaign2_invitations_send_result` with original key as `execution_key`. Accepted means queued until confirmed. Never resend on uncertainty. Use the same phased review for `campaign2_plan_delete`.
 
 ## Bulk cancellation
 

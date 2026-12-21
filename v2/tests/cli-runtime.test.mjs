@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { runtimePaths, resolveInstalled, verifySchema, installCli, commandTimeoutMs } from '../source/noxinfluencer/adapters/cli/scripts/nox-cli.mjs';
 import { loginInExternalBrowser, openExternalBrowser } from '../source/noxinfluencer/adapters/cli/scripts/external-login.mjs';
 
-const contract = { name:'@noxinfluencer/cli',version:'0.6.3',bin:'dist/main.js' };
+const contract = { name:'@noxinfluencer/cli',version:'0.7.0',bin:'dist/main.js' };
 
 test('launcher permits the full login wait and keeps the ordinary deadline for business commands', () => {
   assert.ok(commandTimeoutMs(['--config', 'test.json', '--json', 'login', 'wait', 'id']) > 1800_000);

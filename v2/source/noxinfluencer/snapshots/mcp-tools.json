@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2.0.14",
+  "version": "2.0.15",
   "backend_version": "8e4cea8c8a36a574255f50b67b0ebda9c1f80ae9",
   "id": "mcp-tools",
   "kind": "mcp-tools",
@@ -31531,7 +31531,7 @@
     },
     {
       "name": "campaign2_candidates_add",
-      "description": "Add creators returned by creator_search to a Campaign candidate list. Pass the encrypted search/profile creator_id in each target; the server converts it to the raw platform channel ID before calling Campaign2. Do not pass creator_id as channel_id.",
+      "description": "Add creators returned by creator_search to a Campaign candidate list. Pass the encrypted search/profile creator_id in each target; the server converts it to the raw platform channel ID before calling Campaign2. Do not pass creator_id as channel_id. PROCESSING means accepted only. Check discovery_action_result with the original key. Invited creators are skipped. Only addedCount counts toward the goal.",
       "scope": "noxinfluencer.codex.user",
       "internal_scope": "noxinfluencer.campaign.write",
       "risk": "normal_write",
@@ -32862,6 +32862,67 @@
           "plan_note": 512,
           "channel_id": 128
         }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "data",
+          "summary",
+          "credits"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {},
+          "summary": {
+            "type": "string"
+          },
+          "credits": {}
+        }
+      },
+      "workflow": "marketing-plan"
+    },
+    {
+      "name": "campaign2_discovery_action_result",
+      "description": "Read the original discovery action by its idempotency key without submitting again. Only state=succeeded confirms completion. Count addedCount for candidate additions.",
+      "scope": "noxinfluencer.codex.user",
+      "internal_scope": "noxinfluencer.campaign.read",
+      "risk": "read",
+      "backend_risk": "low",
+      "input_schema_sha256": "795374f49dfc35a88f6279da287164026bbd203890a36dc679681f07a748ef0d",
+      "source_contract": "contracts/capabilities/campaign2_discovery_action_result.json",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "pattern": "^(?:[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)$",
+            "description": "Campaign ID, kept as a string.",
+            "maxLength": 19
+          },
+          "execution_key": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "candidates_add",
+              "not_interested_mark",
+              "invitation_pending_add"
+            ]
+          }
+        },
+        "required": [
+          "campaign_id",
+          "execution_key",
+          "action"
+        ]
       },
       "output_schema": {
         "type": "object",
@@ -34889,7 +34950,7 @@
     },
     {
       "name": "campaign2_invitation_pending_add",
-      "description": "Move creators returned by creator_search directly to invitation pending. Pass encrypted creator_id values; the server converts them to raw platform channel IDs.",
+      "description": "Move creators returned by creator_search directly to invitation pending. Pass encrypted creator_id values; the server converts them to raw platform channel IDs. PROCESSING means accepted only. Check discovery_action_result with the original key.",
       "scope": "noxinfluencer.codex.user",
       "internal_scope": "noxinfluencer.campaign.write",
       "risk": "normal_write",
@@ -37397,7 +37458,7 @@
     },
     {
       "name": "campaign2_not_interested_mark",
-      "description": "Mark creators returned by creator_search as not interested. Pass encrypted creator_id values; the server converts them to raw platform channel IDs.",
+      "description": "Mark creators returned by creator_search as not interested. Pass encrypted creator_id values; the server converts them to raw platform channel IDs. PROCESSING means accepted only. Check discovery_action_result with the original key. Invited creators including bounces are skipped.",
       "scope": "noxinfluencer.codex.user",
       "internal_scope": "noxinfluencer.campaign.write",
       "risk": "normal_write",

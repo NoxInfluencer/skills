@@ -4,8 +4,8 @@
   "source_files": [
     {
       "path": "adapters/cli/assets/campaign-runtime-contract.json",
-      "bytes": 508244,
-      "sha256": "742b414f5088610304242695e08199d663554f754774d3995b3ae960ff852a6f"
+      "bytes": 509778,
+      "sha256": "e150e295f11b6e16eb1d6f19fba03c9801c70572867a2cf7604f3e8045b6383f"
     },
     {
       "path": "adapters/cli/auth.md",
@@ -29,8 +29,8 @@
     },
     {
       "path": "adapters/cli/references/campaign-agent-automation-cli.md",
-      "bytes": 15401,
-      "sha256": "cf3c5274b544a33ef982e5b8cf25b8dc1ff8658c9274af2967d13ab4f65ae239"
+      "bytes": 15332,
+      "sha256": "4e07c8369879f6278d6815b7edf3e2b815e9b7f90c06ec6040f03c6876792923"
     },
     {
       "path": "adapters/cli/references/marketing-ops-cli.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "adapters/mcp/references/campaign-agent-automation-mcp.md",
-      "bytes": 7203,
-      "sha256": "247cc7ce849c904621978480a7f9f70f0a457fcca5e01aad7cb52f14066fd4e4"
+      "bytes": 7395,
+      "sha256": "35a5d657ac983a891470a698201a49d36519705af4f599a3f9acf619784a7799"
     },
     {
       "path": "adapters/mcp/references/files-and-exports-mcp.md",
@@ -149,8 +149,8 @@
     },
     {
       "path": "shared/references/campaign-invitation-management.md",
-      "bytes": 18717,
-      "sha256": "cc410e05924e4cb43ee8c0c878ff8ae08991da0a606a54dc8fc208d9b9a92028"
+      "bytes": 18939,
+      "sha256": "f0d7f23ef974d19657703aabe86e05bb110961fbb9d83f0dd4dab6c0637379d1"
     },
     {
       "path": "shared/references/campaign-products.md",
@@ -174,8 +174,8 @@
     },
     {
       "path": "shared/references/marketing-plan-and-campaign.md",
-      "bytes": 14052,
-      "sha256": "f5a955981c167a454914d91925f60e776f93dd5db7f3783a60a2362071d6e615"
+      "bytes": 12944,
+      "sha256": "cc6cee521d73971e7d2de253815c1050bfe640dea3a9f2716ea9633507c32c19"
     },
     {
       "path": "shared/references/monitor.md",
@@ -214,13 +214,13 @@
     },
     {
       "path": "snapshots/cli-schema.json",
-      "bytes": 1623015,
-      "sha256": "1e821a98819cf72a1efb07f69cd5730bc946384988e22b065d83b5d34fd42791"
+      "bytes": 1627310,
+      "sha256": "73660ff8faa817107451a17d174716ddbcf8de42bbd90a3aae28080abd779303"
     },
     {
       "path": "snapshots/mcp-tools.json",
-      "bytes": 1439606,
-      "sha256": "b62bdb0773c3482ff108f46e5c9e3b7d82f64a02c769b52dcd2d7467e23656a4"
+      "bytes": 1442215,
+      "sha256": "456f9ceed1ef83c1a3569c928a2390fe697d96686caf68540eb738ecaa27ea66"
     },
     {
       "path": "universal.md",
@@ -246,8 +246,8 @@
     },
     {
       "path": "references/campaign-invitation-management.md",
-      "bytes": 18717,
-      "sha256": "cc410e05924e4cb43ee8c0c878ff8ae08991da0a606a54dc8fc208d9b9a92028"
+      "bytes": 18939,
+      "sha256": "f0d7f23ef974d19657703aabe86e05bb110961fbb9d83f0dd4dab6c0637379d1"
     },
     {
       "path": "references/campaign-products.md",
@@ -271,8 +271,8 @@
     },
     {
       "path": "references/marketing-plan-and-campaign.md",
-      "bytes": 14052,
-      "sha256": "f5a955981c167a454914d91925f60e776f93dd5db7f3783a60a2362071d6e615"
+      "bytes": 12944,
+      "sha256": "cc6cee521d73971e7d2de253815c1050bfe640dea3a9f2716ea9633507c32c19"
     },
     {
       "path": "references/monitor.md",
@@ -311,8 +311,8 @@
     },
     {
       "path": "campaign-runtime-contract.json",
-      "bytes": 508244,
-      "sha256": "742b414f5088610304242695e08199d663554f754774d3995b3ae960ff852a6f"
+      "bytes": 509778,
+      "sha256": "e150e295f11b6e16eb1d6f19fba03c9801c70572867a2cf7604f3e8045b6383f"
     },
     {
       "path": "references/auth.md",
@@ -336,8 +336,8 @@
     },
     {
       "path": "references/campaign-agent-automation-cli.md",
-      "bytes": 15401,
-      "sha256": "cf3c5274b544a33ef982e5b8cf25b8dc1ff8658c9274af2967d13ab4f65ae239"
+      "bytes": 15332,
+      "sha256": "4e07c8369879f6278d6815b7edf3e2b815e9b7f90c06ec6040f03c6876792923"
     },
     {
       "path": "references/marketing-ops-cli.md",
@@ -386,8 +386,8 @@
     },
     {
       "path": "references/campaign-agent-automation-mcp.md",
-      "bytes": 7203,
-      "sha256": "247cc7ce849c904621978480a7f9f70f0a457fcca5e01aad7cb52f14066fd4e4"
+      "bytes": 7395,
+      "sha256": "35a5d657ac983a891470a698201a49d36519705af4f599a3f9acf619784a7799"
     },
     {
       "path": "references/files-and-exports-mcp.md",
@@ -431,8 +431,8 @@
     },
     {
       "path": "references/tool-list.md",
-      "bytes": 5799,
-      "sha256": "6689b5ed23bb3e84ee6203a5bcd1854b727f01249ffe567125c24f5c798b5e47"
+      "bytes": 5837,
+      "sha256": "aea9f261ecfc1d4e3e3201fbd5e18ec597dfeab8b049f82896c4c6632f2e7ab6"
     },
     {
       "path": "references/setup.md",
@@ -442,7 +442,7 @@
     {
       "path": "cli-package.json",
       "bytes": 82,
-      "sha256": "337ee4955064d7386e34446bfc885a63428f6b9d7a071dc88bca0bb1291db5b4"
+      "sha256": "c851b658658fc85ca85615e897e7fe55b4c97d91322d94af9a3f57eaf6055069"
     },
     {
       "path": "SKILL.md",

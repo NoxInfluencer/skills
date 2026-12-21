@@ -49,7 +49,7 @@ node scripts/nox-cli.mjs --login
 
 The CLI package version comes from the checked `cli-schema` snapshot. Installation and login configuration live in a separate per-user V2 cache. The login helper opens the authorization page in Chrome or the system default external browser on the user's desktop and waits for the user to sign in and approve access. Authorization links and codes stay inside the login flow.
 
-**Distribution observation, 2026-10-29:** the required CLI 0.6.3 is not available from the official npm registry. Until it is published separately, maintainers can supply a local package from the matching CLI build:
+This revision installs `@noxinfluencer/cli@0.7.0` by exact version. Changes to the npm `latest` and `next` tags do not affect this installation. For local validation, maintainers can supply a package from the matching CLI build:
 
 ```sh
 node scripts/nox-cli.mjs --install-from <authorized-local-cli-package.tgz>

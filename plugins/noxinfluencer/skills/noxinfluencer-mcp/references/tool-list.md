@@ -1,6 +1,6 @@
 # MCP Tool List
 
-This build contains 167 catalogued tools. Use only tools also exposed by the live provider, with their live input schemas. A catalog entry is not proof of deployment.
+This build contains 168 catalogued tools. Use only tools also exposed by the live provider, with their live input schemas. A catalog entry is not proof of deployment.
 
 For intelligent marketing-plan task lists, use `campaign2_plan_list` with its live pagination and filter schema. Preserve filters for the next page. After verifying the business outcome, present it according to `references/handoffs.md`. Use actual live names and schemas, including tools added after this snapshot.
 
@@ -134,6 +134,7 @@ See `{baseDir}/references/tool-parameters-marketing-plan.md` for tool purposes a
 - `campaign2_cooperations_list`
 - `campaign2_cooperations_record_save`
 - `campaign2_cooperations_status_update`
+- `campaign2_discovery_action_result`
 - `campaign2_discovery_search`
 - `campaign2_discovery_snapshot_get`
 - `campaign2_discovery_snapshot_save`

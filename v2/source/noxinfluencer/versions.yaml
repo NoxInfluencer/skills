@@ -3,7 +3,7 @@ node_version: 24.21.0
 npm_version: 11.19.0
 skill_version: 0.10.3
 plugin_version: 1.0.1
-capability_registry_version: 2.0.15
+capability_registry_version: 2.0.16
 backend_version: 8e4cea8c8a36a574255f50b67b0ebda9c1f80ae9
 plugin_manifest_schema:
   version: codex-plugin-json-spec-2026-08-19
@@ -20,7 +20,7 @@ snapshots:
     sha256: 90062706a93c7434e06ed73bbf4ff69d47f65609d4737486db459da347051b60
   - id: cli-schema
     path: snapshots/cli-schema.json
-    sha256: 1e821a98819cf72a1efb07f69cd5730bc946384988e22b065d83b5d34fd42791
+    sha256: 73660ff8faa817107451a17d174716ddbcf8de42bbd90a3aae28080abd779303
   - id: deployment
     path: snapshots/deployment.json
     sha256: f4e3f05126d31759a8e9fd09cc73e700bededa769080b0fcc3c5b974443b227a
@@ -41,4 +41,4 @@ snapshots:
     sha256: 2462ed23cb7f32374b719a9de2f2a96a986ae3b598bbf482657b3b6bd2028191
   - id: mcp-tools
     path: snapshots/mcp-tools.json
-    sha256: b62bdb0773c3482ff108f46e5c9e3b7d82f64a02c769b52dcd2d7467e23656a4
+    sha256: 456f9ceed1ef83c1a3569c928a2390fe697d96686caf68540eb738ecaa27ea66

@@ -1,5 +1,5 @@
 schema_version: 1
-registry_version: 2.0.15
+registry_version: 2.0.16
 workflows:
   - id: account-auth
     kind: system
@@ -7,7 +7,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.0.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -114,7 +114,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.0.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -201,7 +201,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -372,7 +372,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -503,7 +503,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -600,7 +600,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -700,7 +700,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -767,7 +767,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -944,7 +944,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -1041,7 +1041,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -1322,7 +1322,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -1635,7 +1635,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -1705,7 +1705,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -2249,7 +2249,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -2601,7 +2601,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -2661,7 +2661,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -2966,7 +2966,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -3286,7 +3286,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -3346,7 +3346,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -3653,7 +3653,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -3920,7 +3920,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -3990,7 +3990,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4217,7 +4217,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4384,7 +4384,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4454,7 +4454,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4592,7 +4592,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4679,7 +4679,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4739,7 +4739,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4836,7 +4836,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -4913,7 +4913,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5140,7 +5140,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5257,7 +5257,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5317,7 +5317,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5564,7 +5564,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5681,7 +5681,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5820,7 +5820,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5890,7 +5890,7 @@ workflows:
     status: supported
     risk: read
     since_version: 1.1.0
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -5999,7 +5999,7 @@ workflows:
     status: supported
     risk: read
     since_version: 2.0.4
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -6213,6 +6213,16 @@ workflows:
         scope: []
         confirmation: none
         idempotency: read_only
+      - id: campaign2-discovery-action-result
+        type: cli_command
+        role: read
+        name: campaign discovery action-result
+        schema_ref: snapshots/cli-schema.json#command=campaign discovery action-result
+        after: []
+        condition: always
+        scope: []
+        confirmation: none
+        idempotency: read_only
       - id: campaign2-invitations-send-result
         type: cli_command
         role: read
@@ -6321,7 +6331,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 2.0.4
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -6673,7 +6683,7 @@ workflows:
     status: supported
     risk: high_risk_write
     since_version: 2.0.4
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null
@@ -6944,6 +6954,17 @@ workflows:
         role: read
         name: campaign2_plan_overview
         schema_ref: snapshots/mcp-tools.json#name=campaign2_plan_overview
+        after: []
+        condition: always
+        scope:
+          - noxinfluencer.codex.user
+        confirmation: none
+        idempotency: read_only
+      - id: campaign2-discovery-action-result
+        type: tool
+        role: read
+        name: campaign2_discovery_action_result
+        schema_ref: snapshots/mcp-tools.json#name=campaign2_discovery_action_result
         after: []
         condition: always
         scope:
@@ -7542,7 +7563,7 @@ workflows:
     status: supported
     risk: normal_write
     since_version: 2.0.14
-    backend_version: 0.6.3
+    backend_version: 0.7.0
     snapshot_refs:
       - cli-schema
     upload_dependency: null

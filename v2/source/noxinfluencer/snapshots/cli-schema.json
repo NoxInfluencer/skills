@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "cli-schema",
   "kind": "cli-schema",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "source": "kol_claw/cli/dist/main.js schema --all (Campaign slice)",
   "items": [
     {
@@ -28049,7 +28049,7 @@
     },
     {
       "command": "campaign candidates add",
-      "description": "Add creators returned by creator_search to a Campaign candidate list. Pass the encrypted search/profile creator_id in each target; the server converts it to the raw platform channel ID before calling Campaign2. Do not pass creator_id as channel_id.",
+      "description": "Add creators returned by creator_search to a Campaign candidate list. Pass the encrypted search/profile creator_id in each target; the server converts it to the raw platform channel ID before calling Campaign2. Do not pass creator_id as channel_id. PROCESSING means accepted only. Check discovery_action_result with the original key. Invited creators are skipped. Only addedCount counts toward the goal.",
       "arguments": [],
       "required_options": [
         {
@@ -30958,6 +30958,124 @@
       "mutation": false,
       "usage_notes": [],
       "examples": []
+    },
+    {
+      "command": "campaign discovery action-result",
+      "description": "Read the original discovery action by its idempotency key without submitting again. Only state=succeeded confirms completion. Count addedCount for candidate additions.",
+      "arguments": [],
+      "required_options": [
+        {
+          "flag": "--body-file",
+          "description": "JSON arguments, including campaign_id; file or stdin (-)",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flag": "--version",
+          "description": "output the version number",
+          "required": false
+        },
+        {
+          "flag": "--json",
+          "description": "JSON output (default)",
+          "required": false
+        },
+        {
+          "flag": "--plain",
+          "description": "Plain text output",
+          "required": false
+        },
+        {
+          "flag": "--verbose",
+          "description": "Request details to stderr",
+          "required": false
+        },
+        {
+          "flag": "--trace-json",
+          "description": "Structured trace to stderr",
+          "required": false
+        },
+        {
+          "flag": "--enable-commands",
+          "description": "Restrict available commands (csv)",
+          "required": false
+        },
+        {
+          "flag": "--dry-run",
+          "description": "Preview request without executing",
+          "required": false
+        },
+        {
+          "flag": "--force",
+          "description": "Execute mutation without confirmation",
+          "required": false
+        },
+        {
+          "flag": "--idempotency-key",
+          "description": "Override Idempotency-Key for write requests",
+          "required": false
+        },
+        {
+          "flag": "--no-input",
+          "description": "Fail instead of prompting",
+          "required": false
+        },
+        {
+          "flag": "--lang",
+          "description": "User language for URLs and hints (default: en)",
+          "required": false
+        },
+        {
+          "flag": "--config",
+          "description": "Config file path (env: NOXINFLUENCER_CONFIG)",
+          "required": false
+        }
+      ],
+      "supports_body_file": true,
+      "mutation": false,
+      "body_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "pattern": "^(?:[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)$",
+            "description": "Campaign ID, kept as a string.",
+            "maxLength": 19
+          },
+          "execution_key": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "candidates_add",
+              "not_interested_mark",
+              "invitation_pending_add"
+            ]
+          }
+        },
+        "required": [
+          "campaign_id",
+          "execution_key",
+          "action"
+        ]
+      },
+      "body_example": {
+        "campaign_id": "10",
+        "execution_key": "fixturex",
+        "action": "candidates_add"
+      },
+      "usage_notes": [
+        "Use --body-file with the arguments described in body_schema. Keep Campaign IDs as strings.",
+        "Plan draft saving, applying invitation settings, and sending are separate operations."
+      ],
+      "examples": [
+        "noxinfluencer campaign discovery action-result --body-file arguments.json"
+      ]
     },
     {
       "command": "campaign discovery search",
@@ -35632,13 +35750,13 @@
       "usage_notes": [
         "Use --body-file with the arguments described in body_schema. Keep Campaign IDs as strings.",
         "Plan draft saving, applying invitation settings, and sending are separate operations.",
+        "Search bounds engagementRateGte/Lte, last15EngagementRateGte/Lte and viewPerFollowersGte/Lte use decimal ratios (5% -> 0.05). followerFemaleGenderGte/Lte use percentage points (60% -> 60). Use only fields exposed for the selected platform; values are passed unchanged.",
         "search_type is required: 1 ordinary search/manual paging, 2 AI matching, 3 AI expansion.",
         "condition must be a JSON-serialized object. Use body_example for the ordinary search-page snapshot; plain text is invalid.",
         "Copy exact enum values and types from body_schema. For search-filter choices, use the live creator search-filter options; do not guess labels or IDs.",
         "Writes require a stable idempotency_key and default to dry-run; add --force to call the server.",
         "For preview/execute operations, show the full preview and obtain explicit user confirmation. --force is not confirmation.",
-        "After an unknown result, keep the original idempotency_key and query state; never automatically resend.",
-        "Search bounds engagementRateGte/Lte, last15EngagementRateGte/Lte and viewPerFollowersGte/Lte use decimal ratios (5% -> 0.05). followerFemaleGenderGte/Lte use percentage points (60% -> 60). Use only fields exposed for the selected platform; values are passed unchanged."
+        "After an unknown result, keep the original idempotency_key and query state; never automatically resend."
       ],
       "examples": [
         "noxinfluencer campaign discovery condition-save --body-file arguments.json"
@@ -35718,7 +35836,7 @@
     },
     {
       "command": "campaign invitation pending-add",
-      "description": "Move creators returned by creator_search directly to invitation pending. Pass encrypted creator_id values; the server converts them to raw platform channel IDs.",
+      "description": "Move creators returned by creator_search directly to invitation pending. Pass encrypted creator_id values; the server converts them to raw platform channel IDs. PROCESSING means accepted only. Check discovery_action_result with the original key.",
       "arguments": [],
       "required_options": [
         {
@@ -40467,7 +40585,7 @@
     },
     {
       "command": "campaign not-interested mark",
-      "description": "Mark creators returned by creator_search as not interested. Pass encrypted creator_id values; the server converts them to raw platform channel IDs.",
+      "description": "Mark creators returned by creator_search as not interested. Pass encrypted creator_id values; the server converts them to raw platform channel IDs. PROCESSING means accepted only. Check discovery_action_result with the original key. Invited creators including bounces are skipped.",
       "arguments": [],
       "required_options": [
         {

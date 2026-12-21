@@ -2,7 +2,7 @@
 
 ## Intelligent Marketing Plans
 
-An intelligent marketing plan (Campaign) is a task-oriented workspace that can carry preparation, creator selection, recipient state, outreach content, execution status, and reporting. Begin with the plan list or plan detail when the target task is unclear. Keep task identity, ownership, status, and pagination metadata for later actions.
+Campaigns track preparation, creators, recipients, content, execution and reports. If unclear, check the plan list or detail. Keep ID, owner, status and pagination.
 
 Return useful plan summaries and follow the selected runtime's presentation rules. A missing business capability alone does not authorize browser operation or changing the execution route.
 
@@ -30,29 +30,36 @@ Automatic-discovery configuration saves replace the complete configuration. Pres
 
 ## Requests With Multiple Operations
 
-Advance each requested operation when its actual prerequisites are available, honoring any order the user requires. Resolve the Campaign identity before reading its invitation or candidate list. Run creator discovery with the supplied criteria as soon as its inputs are ready. Wait for a list read when it establishes part of those criteria, for example when the user wants to exclude creators already invited to that Campaign.
+Honor requested order and prerequisites. Resolve the Campaign before listing recipients or candidates. Start discovery when criteria are ready. Wait for lists only when needed, e.g. to exclude invited creators.
 
-If missing data, a permission restriction, a tool error or a pending send confirmation blocks an operation, pause that operation and any step that needs its result. Continue requested reads and screening that can run independently. A send blocker does not stop a plan list, a recipient list or creator review that is already executable. Use the preview and applicable approval rules before dispatch.
+Missing data, permissions, errors or pending confirmation pause only dependent work. Continue independent plan and recipient reads, screening and reviews. Preview and get required approval before dispatch.
 
-Report verified results by requested operation, including the plans, lists, candidate rows and detailed reviews actually obtained. For each unfinished operation, state the blocker and which result or approval is needed to continue. If the account connection is unavailable, identify the account results that could not be retrieved. Retain confirmed progress and resume the remaining operations when their prerequisites are met.
+Report verified results per operation, including plans, lists, candidate rows and reviews. Identify unavailable account results, blockers and prerequisites. Retain progress and resume when ready.
 
-If an output file depends on Campaign account work and the connection is unavailable, keep the file delivery pending and retain the requested path and format. Once the connection is restored, complete the requested operations and write their verified results. Do not create an empty template or substitute a proposal for the account result.
+When disconnected, keep the file delivery pending and retain the requested path and format. Once the connection is restored, complete the requested operations and write their verified results. Do not create an empty template or substitute a proposal for the account result.
 
 ## Execution And Reporting
 
 For invitation management, read `{baseDir}/references/campaign-invitation-management.md`. It defines permitted copy drafting, page operations, and the reviewed approval flow for start, resend and retry.
 
-Validation checks whether the current state is executable. Preview explains the intended change or send scope. Execution applies the authorized state. If recipients, sender, content, schedule, or key parameters change, refresh the preview and recheck approval under `{baseDir}/references/risk-confirmation.md`.
+Validate executability, preview scope, then execute only authorized changes. If recipients, sender, content, schedule or key parameters change, refresh preview and approval under `{baseDir}/references/risk-confirmation.md`.
 
-For a requested draft, apply and verification workflow, save the draft before applying it. After apply, use the declared read operation to compare the actual applied fields with the intended values and report any differences or unread fields. A draft read or successful apply response alone does not verify the applied configuration.
+Save drafts before applying. After apply, use the declared read operation to compare the actual applied fields. Report differences or unread fields. Drafts and apply receipts alone cannot verify application.
 
 Bulk send, payment, irreversible removal, and destructive campaign changes are high risk. See `{baseDir}/references/risk-confirmation.md` before execution.
 
-Long-running campaign preparation, enrichment, send, or report work must retain one task identity. Poll with bounded intervals, expose progress and partial failures, and never create a replacement task merely because the first task is still pending.
+Keep one task ID for long preparation, enrichment, sends or reports. Bound polling and report progress and partial failures. Never replace pending tasks.
 
 ## Campaign Agent Discovery Workflow
 
-When the user enables Campaign automatic discovery, continue without waiting for confirmation unless the user explicitly asks for advice only or asks to review before execution. Use the same Campaign conversation so later messages can refine the campaign and continue from the conversation and current Campaign lists.
+### Confirm each discovery action
+
+Submit each candidate, unsuitable or pending batch once. On processing check the same action after 1, 2 and 4 seconds at most within budget. Stop on failure or unknown. Report the reason or pending verification with key and operation ID. Never switch keys or infer completion or database failure from HTTP success, list totals or source counts.
+
+Never replace an explicit list. For net growth count succeeded `addedCount` once per `operationId`. Report `existingCount`, `duplicateCount` and `skippedInvitedCount` separately. Invited creators retain their stage even with incomplete contacts. After each terminal success use untried matches first, then authorized search under unchanged filters. Batch up to min(100, gap). Stop at goal or exhausted matches/budget. Report gaps even for zero growth (96 new, one existing, two invited leaves three of 99). Adding alone never authorizes pending, sending or automation.
+
+
+Continue enabled automatic discovery in the same Campaign conversation using current lists, unless advice or prior review was requested.
 
 The workflow has three stages:
 
@@ -62,11 +69,11 @@ The workflow has three stages:
 
 The default judgment considers campaign objective, product and content fit, target audience, market and language, platform fit, recent content quality, execution feasibility, and brand safety. Do not decide from a single metric. If evidence is incomplete, inspect more evidence and then make the best campaign-fit decision; do not create an implicit human review queue.
 
-Write a concise plan note for every selection decision. Keep it to one or two sentences containing the decision and its main reason. Put detailed evidence and the full process in the task messages, not in the plan note.
+Record each selection decision and main reason in a one- or two-sentence plan note. Keep detailed evidence and process in task messages.
 
-Each batch contains at most 100 targets. Use the returned creator identity, or an exact raw channel identity with its numeric platform. Raw channel identities are limited to 128 UTF-16 code units after removing leading and trailing ASCII control characters and spaces; plan notes use the same trimming rule with a 512-unit limit. An emoji normally counts as two UTF-16 units. Keep the entire batch valid; one invalid target rejects the batch. A candidate `source` is optional provenance text limited to 32 UTF-16 units, rather than a closed list of guessed enum values.
+Batch at most 100 valid targets. Use returned creator identity or exact raw channel and numeric platform. Trim ASCII controls and spaces. Limits in UTF-16 units are 128 for channels, 512 for notes and 32 for optional free-text candidate `source`. Emoji usually take two units. One invalid target rejects the batch.
 
-Invitation actions use the same bounded channel identity. When both an opaque creator identity and raw channel/platform are supplied, they must identify the same creator. Sending accepts at most 100 targets; resend and retry each require exactly one. A cancellation chooses exactly one scope: a creator, a task, an explicit batch of at most 1,000 creators, or all matching creators with a confirmed count. Filters and the confirmed count belong only to the all-matching scope. Waiting cancellation is strict; queued cancellation may skip creators who are already sending, sent, or no longer eligible. Read the returned cancelled and skipped counts before reporting the result. Follower bounds above the safe JSON integer range use canonical decimal text and must fit a nonnegative signed 64-bit integer. Never turn an unknown send outcome into a new sending attempt.
+Invitation identities share these limits. Opaque and raw identities must agree. Send up to 100, resend or retry one. Cancel by creator, task, up to 1,000 explicit targets or all matching. Only all matching takes filters and a confirmed count. Waiting cancellation is strict. Queued cancellation may skip sending, sent or ineligible creators. Report cancelled and skipped counts. Above safe JSON integers use canonical decimal text for follower bounds within nonnegative signed 64-bit range. Never replace unknown sends.
 
 Only use the Campaign business actions exposed by the active runtime. Never access campaign tables directly, invent a second deduplication rule, or manipulate the page DOM. The server remains authoritative for permissions, idempotency, status transitions, and facts.
 

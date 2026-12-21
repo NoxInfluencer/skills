@@ -60,7 +60,7 @@ Set one existing module switch. The campaign master switch still gates automatic
 
 ## `campaign2_candidates_add`
 
-Add creators returned by creator_search to a Campaign candidate list. Pass the encrypted search/profile creator_id in each target; the server converts it to the raw platform channel ID before calling Campaign2. Do not pass creator_id as channel_id.
+Add creators returned by creator_search to a Campaign candidate list. Pass the encrypted search/profile creator_id in each target; the server converts it to the raw platform channel ID before calling Campaign2. Do not pass creator_id as channel_id. PROCESSING means accepted only. Check discovery_action_result with the original key. Invited creators are skipped. Only addedCount counts toward the goal.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `source` (string, optional).
@@ -188,6 +188,14 @@ Update one Campaign creator cooperation status. Use the current cooperation reco
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
 - `plan_note` (string or null, optional). Concise AI reason for this cooperation-stage action. Replaces AI notes only; user-written notes are preserved.
 
+## `campaign2_discovery_action_result`
+
+Read the original discovery action by its idempotency key without submitting again. Only state=succeeded confirms completion. Count addedCount for candidate additions.
+
+- `campaign_id` (string, required). Campaign ID, kept as a string.
+- `execution_key` (string, required).
+- `action` (string, required).
+
 ## `campaign2_discovery_search`
 
 Search creators for Campaign discovery. Uses current Campaign context and server permissions.
@@ -234,7 +242,7 @@ List bounded historical Campaign discovery search summaries by cursor.
 
 ## `campaign2_invitation_pending_add`
 
-Move creators returned by creator_search directly to invitation pending. Pass encrypted creator_id values; the server converts them to raw platform channel IDs.
+Move creators returned by creator_search directly to invitation pending. Pass encrypted creator_id values; the server converts them to raw platform channel IDs. PROCESSING means accepted only. Check discovery_action_result with the original key.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `targets` (array of see live schema, required).
@@ -422,7 +430,7 @@ Read the current Campaign not-interested list with pagination, platform counts, 
 
 ## `campaign2_not_interested_mark`
 
-Mark creators returned by creator_search as not interested. Pass encrypted creator_id values; the server converts them to raw platform channel IDs.
+Mark creators returned by creator_search as not interested. Pass encrypted creator_id values; the server converts them to raw platform channel IDs. PROCESSING means accepted only. Check discovery_action_result with the original key. Invited creators including bounces are skipped.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `targets` (array of see live schema, required).
