@@ -3,8 +3,8 @@ node_version: 24.21.0
 npm_version: 11.19.0
 skill_version: 0.10.3
 plugin_version: 1.0.1
-capability_registry_version: 2.0.16
-backend_version: 8e4cea8c8a36a574255f50b67b0ebda9c1f80ae9
+capability_registry_version: 2.1.0
+backend_version: 8fae248f988275dd9c0c109ca3482da591ef5ffc
 plugin_manifest_schema:
   version: codex-plugin-json-spec-2026-08-19
   source: plugin-creator/references/plugin-json-spec.md
@@ -20,10 +20,10 @@ snapshots:
     sha256: 90062706a93c7434e06ed73bbf4ff69d47f65609d4737486db459da347051b60
   - id: cli-schema
     path: snapshots/cli-schema.json
-    sha256: 73660ff8faa817107451a17d174716ddbcf8de42bbd90a3aae28080abd779303
+    sha256: 2c21ea096b87a1a0b90840e88edaeeb7a0c9f50f4bb8c13871c2df208169dc6a
   - id: deployment
     path: snapshots/deployment.json
-    sha256: f4e3f05126d31759a8e9fd09cc73e700bededa769080b0fcc3c5b974443b227a
+    sha256: 9402ef04e2cab2fa8fcf506af8bc3cd86dc595ae31a45f5b3cf55404ff6de24e
   - id: file-transfer
     path: snapshots/file-transfer.json
     sha256: 60811f1e4376e06cb6be1569726abe4ccd947a49a45c17c16ee16ba122d4c830
@@ -32,13 +32,13 @@ snapshots:
     sha256: 06deaa4e54a254b7d1b042684301fd4049f614dd08a92b9945e8e8d956fbc346
   - id: host-control
     path: snapshots/host-control.json
-    sha256: 796a81927097f6d2558d3316a9441ef58c6e2d0611f8ddb45f7c209ba2cf881b
+    sha256: d6bed810589747e67968fe493ec318ff90b5ead2f1803ae0d34334d74863afaa
   - id: mcp-resources
     path: snapshots/mcp-resources.json
     sha256: 2036b3932b4b74da160aa485a456bdde2fc234d674e6f66e957e6fd624f4af3a
   - id: mcp-scopes
     path: snapshots/mcp-scopes.json
-    sha256: 2462ed23cb7f32374b719a9de2f2a96a986ae3b598bbf482657b3b6bd2028191
+    sha256: 4d9e562f548702625cb512643e141b7c736703f651dc3e4c468c491150283ddd
   - id: mcp-tools
     path: snapshots/mcp-tools.json
-    sha256: 456f9ceed1ef83c1a3569c928a2390fe697d96686caf68540eb738ecaa27ea66
+    sha256: 79d1ecff9186611c021e5ad1a75f755b30d6f89d17a4d1e8f09a93c5a7268d61

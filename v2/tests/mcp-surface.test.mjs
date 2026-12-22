@@ -20,8 +20,21 @@ test('MCP advertised tools exactly match the checked catalog and omit unsupporte
   const index = mcp.get('references/tool-list.md').toString();
   const listed = [...index.matchAll(/^- `([^`]+)`$/gm)].map(match => match[1]);
   assert.deepEqual(listed.sort(), tools.map(tool => tool.name).sort());
+  assert.deepEqual(universal.get('references/tool-list.md'), mcp.get('references/tool-list.md'));
+  const pages = new Map();
+  for (const [path, bytes] of mcp) {
+    if (!path.startsWith('references/tool-parameters-')) continue;
+    assert.deepEqual(universal.get(path), bytes, path);
+    assert.ok(bytes.length <= 32 * 1024);
+    for (const [, name] of bytes.toString().matchAll(/^## `([^`]+)`$/gm)) {
+      assert.ok(!pages.has(name), name);
+      pages.set(name, path);
+    }
+  }
+  assert.equal(pages.size, tools.length);
   for (const tool of tools) {
-    const path = `references/tool-parameters-${tool.workflow}.md`;
+    const path = pages.get(tool.name);
+    assert.ok(path?.startsWith('references/tool-parameters-' + tool.workflow), tool.name);
     assert.ok(index.includes(`\`{baseDir}/${path}\``), path);
     const section = markdownSection(mcp.get(path).toString(), `## \`${tool.name}\``);
     assert.ok(section.startsWith(`\n${tool.description}\n`), tool.name);
@@ -36,14 +49,19 @@ test('MCP advertised tools exactly match the checked catalog and omit unsupporte
   }
   const entrypoint = mcp.get('SKILL.md').toString();
   assert.match(entrypoint, /campaign2_plan_list/);
-  for (const name of ['brand-monitor', 'outreach-and-messaging', 'product-short-link-affiliation']) {
+  for (const name of ['outreach-and-messaging', 'product-short-link-affiliation']) {
     assert.equal(mcp.has(`references/${name}.md`), false);
     assert.equal(universal.has(`references/${name}.md`), true);
   }
   for (const [path, bytes] of mcp) {
     if (path.endsWith('.md')) assert.doesNotMatch(bytes.toString(), /open_marketing_plan_tasks|list_marketing_plan_tasks|plan_list\/[^\n]*\/copy\//);
   }
-  assert.doesNotMatch(mcp.get('references/product-overview-mcp.md').toString(), /Shopify|brand monitoring|message threads/i);
+  assert.match(mcp.get('references/product-overview-mcp.md').toString(), /brand monitoring.*message threads/i);
+  for (const guide of ['brand-monitor', 'account-workflows-mcp']) {
+    const path = 'references/' + guide + '.md';
+    assert.ok(entrypoint.includes(path));
+    assert.deepEqual(mcp.get(path), universal.get(path));
+  }
   assert.doesNotMatch(mcp.get('references/campaign-agent-automation.md').toString(), /workspace smart actions|creator-reply automation run|request one corresponding page/);
   assert.match(mcp.get('references/campaign-agent-automation.md').toString(), /User attachments/);
   assert.match(universal.get('references/campaign-agent-automation.md').toString(), /creator-reply automation run/);
@@ -104,7 +122,7 @@ test('the shared plugin routes OAuth to the running host and resolves WorkBuddy 
   assert.match(workbuddy, /without invoking another host's login commands/);
   assert.doesNotMatch(workbuddy, /codex mcp login|noxinfluencer\.codex\.user|start-codex-oauth/);
   assert.match(codex, /only when trusted host context confirms that the running host is Codex/);
-  assert.match(codex, /codex mcp login noxinfluencer --oauth-client-registration dcr --scopes noxinfluencer\.codex\.user/);
+  assert.match(codex, /codex mcp login noxinfluencer --oauth-client-registration dcr --scopes noxinfluencer\.agent\.user/);
   assert.ok(plugin.has('scripts/start-codex-oauth.ps1'), 'Codex authorization remains available in the same shared plugin');
   const entrypoint = plugin.get('SKILL.md').toString();
   const operation = markdownSection(entrypoint, '## Choose The Available Operation');
@@ -232,6 +250,9 @@ test('invitation drafting guidance protects internal names across chat and saved
     assert.match(guide, /creator-facing subject or body.*draft shown only in chat.*omit the internal name and any translation or paraphrase/);
     assert.match(guide, /conversation history, or an earlier draft/);
     assert.match(guide, /keep the independently verified public name/);
+    assert.match(guide, /settings-get.*exact Campaign or single-creator.*settings-save.*replaces the entire draft/);
+    assert.match(guide, /complete settings for the same scope\. Preserve all other fields/);
+    assert.match(guide, /Saving a draft does not apply settings, enable automation or send email/);
   }
 });
 

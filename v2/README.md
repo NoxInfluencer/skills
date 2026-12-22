@@ -1,6 +1,6 @@
 # NoxInfluencer V2 maintenance and self-test
 
-V2 is maintained on this repository's `main` branch. The one-time source migration is recorded in `migration.json`; builds and updates do not read or synchronize the private repository. The repository-root README and legacy `skills/noxinfluencer`, Connector and Expert remain their existing installation entrypoints during this self-test. Directory visibility is not an access restriction.
+V2 is maintained on this repository's `main` branch. The one-time source migration is recorded in `migration.json`. Builds, tests and packaging work offline. Only the explicit MCP comparison and sync commands read a local server checkout. The repository-root README and legacy `skills/noxinfluencer`, Connector and Expert remain their existing installation entrypoints during this self-test. Directory visibility is not an access restriction.
 
 ## Source and generated outputs
 
@@ -19,6 +19,8 @@ Maintain transport rules in `adapters/cli/` and `adapters/mcp/`. The universal S
 
 WorkBuddy's repository-root `.workbuddy-plugin/marketplace.json` points to the same `plugins/noxinfluencer/` directory as the other plugin channels. The build generates its `.workbuddy-plugin/plugin.json` from the common manifest. Both MCP-capable Skills ship the same [MCP authorization guide](source/noxinfluencer/adapters/mcp/oauth-and-scopes.md). WorkBuddy packages select the common setup, the WorkBuddy route, and the shared recovery rules from the generated guide in their respective source Skill.
 
+The build generates the Cursor and Grok Bot marketplace index at `.cursor-plugin/marketplace.json` and the plugin manifest at `plugins/noxinfluencer/.cursor-plugin/plugin.json`. Both use the shared metadata in `plugins/noxinfluencer/.plugin/plugin.json` and the plugin version in `versions.yaml`. The manifest explicitly points to the existing `./.mcp.json` and `./skills/` under the plugin directory. Use the Git repository for this channel. The standalone ZIP omits both marketplace files.
+
 ## Build and checks
 
 Maintainers use Node 24.21.0 / npm 11.19.0 and Python 3.12. From the repository root:
@@ -32,6 +34,8 @@ npm run v2:package
 ```
 
 `v2:build` validates bounded inputs, paired capability contracts, links and public content before replacing outputs atomically. `v2:check` is read-only and fails on drift. The existing `skills-plugin` / `skills-plugin:check` commands call this same build. They no longer maintain a separate Manager wrapper. ZIPs and hashes under ignored `v2/dist/` are local artifacts; no command commits, pushes, publishes npm, or submits a marketplace release.
+
+For a ChatGPT directory release, follow the [ChatGPT packaging guide](../scripts/chatgpt/README.md). Run `npm run verify:chatgpt`, `npm run test:chatgpt` and `npm run package:chatgpt` at the repository root. The directory package adds channel-specific OAuth settings, commercial guidance and review metadata.
 
 ## Self-test installation
 
@@ -63,11 +67,35 @@ For the MCP self-test, give the plugin maintainer the complete `plugins/noxinflu
 
 All MCP connections use the existing `/mcp` endpoint with the commercial-content boundary recorded in [MCP compatibility](MCP-COMMERCIAL-COMPATIBILITY.md). CLI pricing behavior remains separate. Maintain MCP guidance and snapshots together before generating delivery artifacts.
 
-For a `kol_claw` change, review both CLI schema and MCP tools/authorization/file-transfer contracts. Export the relevant public snapshot in the existing versioned snapshot format (`id`, `kind`, `version`, `source`, `items`, and required schema metadata), then run:
+The [public MCP snapshot](source/noxinfluencer/snapshots/mcp-tools.json) drives the universal Skill and all MCP plugin channels, including ChatGPT. WorkBuddy Expert uses the same index and gets the detailed parameter pages through its connector. The provider's live schemas and account access determine execution. A new server registration does not grant access or establish deployment.
+
+Use the [MCP workflow cases](evals/mcp-catalog.md) to check tool selection, state changes, confirmations and recovery with simulated results.
+
+Run a read-only comparison against the trusted server checkout before a release. Replace the sample path with the directory containing `contracts/catalogs/noxinfluencer_skill_key.json`.
+
+```sh
+npm run v2:check:mcp -- ../kol_claw/server
+```
+
+The comparison reports missing, extra and changed tools by name and field. The importer checks each public contract's identity, input schema digest, scope, risk and exposure. It carries over the public title, description, input and output schemas and MCP annotations. It excludes private dispatch configuration. Python handles the upstream schema digest using the same serialization as the server.
+
+To refresh from a committed server revision, review new or changed operations, update the MCP bindings in `capabilities/registry.yaml`, and add workflow guidance and semantic cases as needed. Keep `registry_version` and `versions.yaml` aligned. The sync command stages and validates the complete contract set before replacing source files. It rejects stale, missing or incompatible bindings. Rebuild the generated outputs afterwards.
+
+```sh
+npm run v2:sync:mcp -- ../kol_claw/server
+npm run v2:build
+npm run v2:check:mcp -- ../kol_claw/server
+npm run v2:check
+npm run v2:test
+npm run test:chatgpt
+npm run workbuddy:test:mcp
+npm run workbuddy:test:expert
+```
+
+Review CLI schema, authorization and file transfer separately when their contracts change. For a CLI change export the versioned CLI snapshot and run the following command.
 
 ```sh
 node v2/scripts/update-snapshot.mjs cli-schema <cli-schema-snapshot.json>
-node v2/scripts/update-snapshot.mjs mcp-tools <mcp-tools-snapshot.json>
 ```
 
 The updater stages the complete public source in a temporary workspace and validates it before atomically updating a snapshot and its digest. CLI Campaign contracts are derived from the imported command schema. Include a public `description` for each MCP tool in the snapshot. The installed MCP Skill's reference pages are generated from those descriptions and the input schemas. An incompatible capability-registry change fails validation and leaves source untouched; update the paired registry/versions and business guidance as part of the same reviewed change. Do not remove confirmation, idempotency or account bindings to make validation pass. Then build, check and run affected tests. New service operations need appropriate adapters and semantic cases; a generated digest is not behavioral acceptance.

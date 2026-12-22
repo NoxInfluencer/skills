@@ -5,7 +5,9 @@
 /skills/noxinfluencer-cli/** text eol=lf
 /experts/influencer-marketing-manager/skills/influencer-marketing-manager/** text eol=lf
 /scripts/skills-plugin.mjs text eol=lf
+/scripts/chatgpt/** text eol=lf
 /.grok-plugin/** text eol=lf
+/.cursor-plugin/** text eol=lf
 /package.json text eol=lf
 /package-lock.json text eol=lf
 /plugins/noxinfluencer/assets/*.png binary

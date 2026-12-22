@@ -94,8 +94,8 @@
     },
     {
       "path": "shared/references/campaign-invitation-management.md",
-      "bytes": 18939,
-      "sha256": "f0d7f23ef974d19657703aabe86e05bb110961fbb9d83f0dd4dab6c0637379d1"
+      "bytes": 19372,
+      "sha256": "77d57d800207173a7e327b677506515f8c064b365bbbe15e7f9f71d58da733d6"
     },
     {
       "path": "shared/references/campaign-products.md",
@@ -159,8 +159,8 @@
     },
     {
       "path": "snapshots/cli-schema.json",
-      "bytes": 1627310,
-      "sha256": "73660ff8faa817107451a17d174716ddbcf8de42bbd90a3aae28080abd779303"
+      "bytes": 1627640,
+      "sha256": "2c21ea096b87a1a0b90840e88edaeeb7a0c9f50f4bb8c13871c2df208169dc6a"
     }
   ],
   "output_files": [
@@ -181,8 +181,8 @@
     },
     {
       "path": "references/campaign-invitation-management.md",
-      "bytes": 18939,
-      "sha256": "f0d7f23ef974d19657703aabe86e05bb110961fbb9d83f0dd4dab6c0637379d1"
+      "bytes": 19372,
+      "sha256": "77d57d800207173a7e327b677506515f8c064b365bbbe15e7f9f71d58da733d6"
     },
     {
       "path": "references/campaign-products.md",

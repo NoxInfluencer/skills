@@ -41,7 +41,7 @@ const productSkills = [
   },
 ];
 const json = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
-const mcpExcludedReferences = new Set(['brand-monitor.md', 'outreach-and-messaging.md', 'product-short-link-affiliation.md',
+const mcpExcludedReferences = new Set(['outreach-and-messaging.md', 'product-short-link-affiliation.md',
   'product-overview.md', 'files-and-exports.md', 'quota-pricing-dispute-feedback.md']);
 const mcpExcludedSections = new Map([
   ['creator.md', new Set(['Connected-Store Target Invitations'])],
@@ -128,7 +128,7 @@ export function createOutputs(root = repositoryRoot) {
     }
     if (adapters.includes('mcp')) {
       const tools = contracts.snapshots.get('mcp-tools').items;
-      for (const [path, content] of renderMcpToolReferences(tools, { includeParameters: mode === 'mcp' })) {
+      for (const [path, content] of renderMcpToolReferences(tools)) {
         add(path, content, 'snapshots/mcp-tools.json');
       }
     }
@@ -167,9 +167,23 @@ export function createOutputs(root = repositoryRoot) {
   const channelManifestPath = 'plugins/noxinfluencer/.plugin/plugin.json';
   const channelManifest = JSON.parse(readCanonicalTextFile(resolve(root, channelManifestPath)));
   channelManifest.version = contracts.versions.plugin_version;
+  const { name, version, description, author } = channelManifest;
+  const cursorMarketplace = {
+    name: 'noxinfluencer-plugins',
+    owner: { name: author.name },
+    plugins: [{ name, version, description, source: './plugins/noxinfluencer' }],
+  };
+  const cursorManifest = {
+    ...channelManifest,
+    logo: './assets/logo.png',
+    skills: './skills/',
+    mcpServers: './.mcp.json',
+  };
   const grokManifestPath = 'plugins/noxinfluencer/.grok-plugin/plugin.json';
   const workbuddyManifestPath = 'plugins/noxinfluencer/.workbuddy-plugin/plugin.json';
   return { outputs, mcpBuildManifest, files: new Map([[manifestPath, json(manifest)], [channelManifestPath, json(channelManifest)],
+    ['.cursor-plugin/marketplace.json', json(cursorMarketplace)],
+    ['plugins/noxinfluencer/.cursor-plugin/plugin.json', json(cursorManifest)],
     [grokManifestPath, json(channelManifest)], [workbuddyManifestPath, json(channelManifest)],
     ['plugins/noxinfluencer/.workbuddy-plugin/expert-agent.md.tmpl', read(expertAgentPath)],
     ['plugins/noxinfluencer/.mcp.json', json({ mcpServers: {

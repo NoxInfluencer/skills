@@ -68,7 +68,7 @@ if (
 # Invoke only the fixed Codex Host MCP OAuth control contract.
 & $codexPath mcp login noxinfluencer `
   --oauth-client-registration dcr `
-  --scopes noxinfluencer.codex.user
+  --scopes noxinfluencer.agent.user
 
 if ($LASTEXITCODE -ne 0) {
   throw "Codex Host OAuth login failed with exit code $LASTEXITCODE."

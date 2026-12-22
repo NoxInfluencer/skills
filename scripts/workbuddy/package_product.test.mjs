@@ -37,6 +37,11 @@ test('WorkBuddy product ZIP keeps the published Skill identity and bundles both 
   assert.deepEqual(entries, expected.entries);
 
   const prefix = `${skillName}/`;
+  for (const [path, data] of original) {
+    if (path !== 'references/tool-list.md' && !path.startsWith('references/tool-parameters-')) continue;
+    assert.equal(entries.get(prefix + path).toString(), data.toString()
+      .replaceAll('{baseDir}/references/', '@references/'), path);
+  }
   const { fields, body } = frontmatter(entries.get(prefix + 'SKILL.md'), 'Packaged V2 SKILL.md');
   assert.equal(fields.name, 'noxinfluencer');
   assert.equal(fields.display_name, 'Nox聚星红人营销');

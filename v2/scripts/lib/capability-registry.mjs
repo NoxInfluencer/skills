@@ -288,6 +288,31 @@ function validateBinding(record, binding, primitives, indexes) {
     // 同一工具分 phase 预览和执行，执行分支必须要求服务端令牌及显式确认。
     if (binding.consumer.input === "confirmation_token") {
       const schema = execute?.input_schema;
+      // Campaign has its own stricter confirmed:true schema below. Other operations
+      // use a single phased tool or a matching preview and apply pair.
+      if (record.id !== "marketing-plan") {
+        const phased = producer.name === consumer.name;
+        const token = schema?.properties?.confirmation_token;
+        const validPreview = phased
+          ? schema?.properties?.phase?.enum?.join(",") === "preview,execute"
+            && contract?.phase_input === "phase" && contract?.token_output === binding.producer.output
+            && contract?.human_confirmation_owner === "host" && contract?.single_attempt === true
+            && contract?.subject_binding === "authenticated_user" && contract?.revalidate_snapshot === true
+            && contract?.ttl_max_seconds === binding.ttl_seconds
+          : producer.name.startsWith("preview_") && consumer.name === producer.name.replace(/^preview_/, "apply_")
+            && preview?.output_schema?.properties?.data?.properties?.confirmation_token?.pattern === token?.pattern
+            && schema?.required?.includes("confirmation_token") && schema.required.includes("idempotency_key");
+        if (!validPreview || producer.role !== "preview" || producer.confirmation !== "none"
+          || consumer.role !== "execute" || consumer.confirmation !== "server_ticket"
+          || binding.producer.output !== "data.confirmation_token" || !binding.single_use
+          || binding.sensitivity !== "secret" || !binding.ttl_seconds || binding.ttl_seconds > 300
+          || Object.values(binding.context_binding).some(value => value !== "required")
+          || token?.type !== "string" || !token.pattern || schema.additionalProperties !== false
+          || schema.properties.idempotency_key?.type !== "string" || schema.properties.confirmed) {
+          fail(`${record.id} requires a matching preview, confirmation token and idempotency key.`);
+        }
+        return;
+      }
       const executionRule = schema?.allOf?.find(rule => rule.if?.properties?.phase?.const === "execute");
       if (producer.name !== consumer.name || producer.role !== "preview" || producer.confirmation !== "none"
         || consumer.role !== "execute" || consumer.confirmation !== "server_ticket"
@@ -380,7 +405,10 @@ function validateWriteSafety(record, primitives) {
     if (primitive.confirmation === "none" || primitive.idempotency === "read_only") {
       fail(`${record.id} write Tool requires confirmation and write idempotency.`);
     }
-    if (record.risk === "high_risk_write" && primitive.confirmation !== "server_ticket") {
+    // This server operation requires explicit approval and has no token or preview input.
+    const directApproval = record.id === "monitor" && primitive.name === "delete_monitor_label"
+      && primitive.confirmation === "explicit_user" && primitive.idempotency === "idempotency_key";
+    if (record.risk === "high_risk_write" && primitive.confirmation !== "server_ticket" && !directApproval) {
       fail(`${record.id} high-risk execute Tool requires a server ticket.`);
     }
 
@@ -518,5 +546,48 @@ export function validateCapabilityRegistry({ versions, registry, snapshots }) {
   for (const id of workflowIds) {
     if (!requiredWorkflowIds.includes(id)) fail(`Unknown capability workflow: ${id}.`);
   }
+  validateMcpCoverage(indexes, records);
   return { records, workflowIds, indexes };
+}
+
+function validateMcpCoverage(indexes, records) {
+  const tools = indexes.byId.get("mcp-tools").items;
+  if (!tools.length || tools.length !== indexes.tools.size || indexes.tools.has("list_membership_pricing")) {
+    fail("Expected a unique public MCP catalog.");
+  }
+  const scope = indexes.hostControl.get("codex-mcp-login")?.scope;
+  const bound = new Map();
+  for (const record of records.values()) {
+    if (record.runtime !== "mcp" || record.status !== "supported") continue;
+    for (const p of record.primitives) {
+      if (p.type === "host_control" && p.scope[0] !== scope) fail("Login scope drift.");
+      if (p.type !== "tool") continue;
+      const tool = indexes.tools.get(p.name);
+      if (record.id !== tool.workflow || tool.status !== "supported") fail(`Invalid binding for ${p.name}.`);
+      const roles = bound.get(p.name) ?? new Set();
+      if (roles.has(p.role)) fail(`Duplicate MCP binding for ${p.name}.`);
+      roles.add(p.role);
+      bound.set(p.name, roles);
+      if (p.role === "execute" && (p.idempotency === "idempotency_key") !== !!tool.input_schema.properties?.idempotency_key) {
+        fail(`Idempotency mismatch for ${p.name}.`);
+      }
+    }
+  }
+  for (const tool of tools) {
+    const { name, status, risk, annotations, input_schema: schema } = tool;
+    const unavailable = /currently unavailable through MCP/i.test(tool.description);
+    const expectedRisk = tool.backend_risk === "high" ? "high_risk_write"
+      : tool.read_only && annotations?.readOnlyHint ? "read" : "normal_write";
+    if (scope !== tool.scope || scope !== "noxinfluencer.agent.user" || risk !== expectedRisk
+      || status !== (unavailable ? "unavailable" : "supported") || !/^[a-f0-9]{64}$/.test(tool.input_schema_sha256)
+      || !schema || !tool.output_schema || !annotations || !tool.title || !tool.description) {
+      fail(`MCP contract drift for ${name}.`);
+    }
+    const roles = bound.get(name) ?? new Set();
+    const previewOnly = risk === "high_risk_write" && name.startsWith("preview_");
+    const phased = risk === "high_risk_write" && !!schema.properties?.phase;
+    const expected = unavailable ? [] : risk === "read" ? ["read"] : phased ? ["preview", "execute"]
+      : previewOnly ? ["preview"] : ["execute"];
+    if (roles.size !== expected.length || expected.some(role => !roles.has(role))) fail(`MCP registry coverage mismatch for ${name}.`);
+  }
 }

@@ -2,7 +2,7 @@
 
 ## `add_collection_creators`
 
-Add creators to collections.
+Add up to 100 creators from one platform to up to 100 collections. Provide creator_ids or channel_ids, never both. Return requested, added and already saved counts. This can use credits.
 
 - `channel_ids` (array of string or null, optional, default null).
 - `collection_ids` (array of string, required).
@@ -12,7 +12,7 @@ Add creators to collections.
 
 ## `apply_collection_add_to_crm`
 
-Apply add one whole collection + platform slice to CRM.
+Request a CRM import for one collection and platform. Existing CRM entries are skipped. Return acceptance and the requested count, which may exceed the number actually added.
 
 - `collection_id` (string, required).
 - `idempotency_key` (string, required).
@@ -20,7 +20,7 @@ Apply add one whole collection + platform slice to CRM.
 
 ## `apply_collection_batch_copy`
 
-Apply batch copy from one source collection.
+Copy selected creators to up to 20 destination collections while keeping source entries. Return counts and results by destination. This can use credits.
 
 - `idempotency_key` (string, required).
 - `selector` (see live schema, required).
@@ -28,7 +28,7 @@ Apply batch copy from one source collection.
 
 ## `apply_collection_batch_delete`
 
-Apply batch delete within one source collection.
+Remove the reviewed creator entries from their source collection using the unchanged selector and confirmation token. Return applied and skipped counts.
 
 - `confirmation_token` (string, required).
 - `idempotency_key` (string, required).
@@ -36,7 +36,7 @@ Apply batch delete within one source collection.
 
 ## `apply_collection_batch_label`
 
-Apply batch label within one source collection.
+Add or remove specified labels on selected creators in one collection. Removal clears matching label assignments. Return applied and skipped counts. This can use credits.
 
 - `idempotency_key` (string, required).
 - `label_ids` (array of integer, required).
@@ -45,7 +45,7 @@ Apply batch label within one source collection.
 
 ## `apply_collection_batch_move`
 
-Apply batch move within one source collection.
+Move confirmed creators to one destination and remove moved entries from the source. Creators already in the destination stay in the source. Requires the preview token and returns applied and skipped counts. This can use credits.
 
 - `confirmation_token` (string, required).
 - `idempotency_key` (string, required).
@@ -54,21 +54,21 @@ Apply batch move within one source collection.
 
 ## `apply_collection_refresh`
 
-Apply refresh collection base data.
+Request updated creator data for the selected collection entries. Return acceptance and the requested count. Updated metrics may arrive later. This can use credits.
 
 - `idempotency_key` (string, required).
 - `selector` (see live schema, required).
 
 ## `apply_collection_refresh_email`
 
-Apply refresh collection email data.
+Request an asynchronous lookup of missing emails for selected creators, filtered matches or all entries in one collection and platform. Returns estimated eligible and skipped counts. Acceptance does not confirm completion. This can use credits. No outreach is sent.
 
 - `idempotency_key` (string, required).
 - `selector` (see live schema, required).
 
 ## `apply_collection_unlock_audience`
 
-Apply unlock audience analysis for one source collection.
+Unlock audience analytics for the confirmed collection selection using its preview token. This can consume quota. Return requested, successful and failed counts.
 
 - `confirmation_token` (string, required).
 - `idempotency_key` (string, required).
@@ -76,7 +76,7 @@ Apply unlock audience analysis for one source collection.
 
 ## `create_collection`
 
-Create a collection.
+Create a named creator collection with private, public or member-only visibility. Return its ID and sharing scope. This can use credits.
 
 - `description` (string or null, optional, default null).
 - `idempotency_key` (string, required).
@@ -86,7 +86,7 @@ Create a collection.
 
 ## `create_collection_export`
 
-Create an async collection export task.
+Start an export of a specified number of saved creators from one collection and platform using the requested filters, fields and mode. Return an export ID and status. Export quota may apply.
 
 - `collection_id` (string, required).
 - `cooperation_status` (array of integer or null, optional, default null).
@@ -112,7 +112,7 @@ Create an async collection export task.
 
 ## `delete_collection`
 
-Delete a collection.
+Preview the impact of deleting one collection by ID. After approval, execute with the preview token and an idempotency key to delete the collection and return the result.
 
 - `collection_id` (string, optional).
 - `confirmation_token` (string, optional).
@@ -121,19 +121,19 @@ Delete a collection.
 
 ## `get_collection`
 
-Get collection detail.
+Look up one collection by ID to inspect its owner, sharing scope, members and per-platform counts.
 
 - `collection_id` (string, required).
 
 ## `get_collection_import_template`
 
-Download the SaaS owned-creator import template.
+Get the English or Chinese spreadsheet template name and download URL for importing creators into a collection. No file is uploaded.
 
 - `language` (string, optional).
 
 ## `list_collection_items`
 
-Query collection items.
+Search saved creators in one collection on YouTube, Instagram or TikTok. Return matching rows, column definitions and page totals for the selected platform.
 
 - `collection_id` (string, required).
 - `cooperation_status` (array of integer or null, optional, default null).
@@ -157,7 +157,7 @@ Query collection items.
 
 ## `list_collection_resources`
 
-Query collection resources.
+Query saved creator rows across the authorized account's collections for a platform, returning columns and pagination. This tool does not enumerate available filter options or a standalone tag catalog; do not present result rows or column definitions as those options.
 
 - `collection_ids` (array of string or null, optional, default null).
 - `cooperation_status` (array of integer or null, optional, default null).
@@ -181,7 +181,7 @@ Query collection resources.
 
 ## `list_collections`
 
-List collections.
+Find collections owned by or shared with this account. Filter by keyword or ownership and return a page of collections with account totals and limits.
 
 - `keyword` (string, optional).
 - `ownership` (string, optional, default "all").
@@ -191,27 +191,27 @@ List collections.
 
 ## `preview_collection_add_to_crm`
 
-Preview add one whole collection + platform slice to CRM.
+Preview adding all creators from one collection and platform to CRM. Return a count and sample without modifying CRM.
 
 - `collection_id` (string, required).
 - `platform` (string, required).
 
 ## `preview_collection_batch_copy`
 
-Preview batch copy from one source collection.
+Estimate a creator copy across the selected destination collections. Return the matched count and sample rows without adding entries.
 
 - `selector` (see live schema, required).
 - `target_collection_ids` (array of string, required).
 
 ## `preview_collection_batch_delete`
 
-Preview batch delete within one source collection.
+Count and sample the creators selected for removal from a collection. Return a single-use confirmation token without removing any entries.
 
 - `selector` (see live schema, required).
 
 ## `preview_collection_batch_label`
 
-Preview batch label within one source collection.
+Estimate how many saved creators match a label addition or removal. Return a sample and the expected effect without changing labels.
 
 - `label_ids` (array of integer, required).
 - `operation` (string, required).
@@ -219,32 +219,32 @@ Preview batch label within one source collection.
 
 ## `preview_collection_batch_move`
 
-Preview batch move within one source collection.
+Preview moving selected creators into one collection. Return the matched count, sample, estimate of entries already in the destination and a confirmation token without moving entries.
 
 - `selector` (see live schema, required).
 - `target_collection_id` (string, required).
 
 ## `preview_collection_refresh`
 
-Preview refresh collection base data.
+Estimate a creator data refresh for a collection selection. Return the matched count and sample rows without starting the refresh.
 
 - `selector` (see live schema, required).
 
 ## `preview_collection_refresh_email`
 
-Preview refresh collection email data.
+Estimate missing-email lookups for selected collection entries. Return a sample and counts for eligible creators and those with email already saved. This starts no refresh job and sends no outreach.
 
 - `selector` (see live schema, required).
 
 ## `preview_collection_unlock_audience`
 
-Preview unlock audience analysis for one source collection.
+Preview audience unlocking for a collection selection. Return a matched count, sample, estimated impact and single-use token for review. No audience data is unlocked.
 
 - `selector` (see live schema, required).
 
 ## `update_collection`
 
-Update a collection.
+Edit an existing collection by ID. Changing its scope or member list can revoke access. Return the updated collection ID, name and visibility.
 
 - `collection_id` (string, required).
 - `description` (string or null, optional, default null).
@@ -255,27 +255,27 @@ Update a collection.
 
 ## `validate_collection_add_to_crm`
 
-Validate add one whole collection + platform slice to CRM.
+Check a collection ID and platform for adding the entire platform selection to CRM. Return the selection scope without creating CRM entries.
 
 - `collection_id` (string, required).
 - `platform` (string, required).
 
 ## `validate_collection_batch_copy`
 
-Validate batch copy from one source collection.
+Validate a collection selector and up to 20 destination collection IDs for copying creators. Return the selection scope without copying records.
 
 - `selector` (see live schema, required).
 - `target_collection_ids` (array of string, required).
 
 ## `validate_collection_batch_delete`
 
-Validate batch delete within one source collection.
+Check the source collection, platform and selection format for removing saved creators. Return validation details without resolving or removing records.
 
 - `selector` (see live schema, required).
 
 ## `validate_collection_batch_label`
 
-Validate batch label within one source collection.
+Check a collection selector, add or remove operation and up to 100 label IDs. Return the normalized request without changing labels.
 
 - `label_ids` (array of integer, required).
 - `operation` (string, required).
@@ -283,25 +283,25 @@ Validate batch label within one source collection.
 
 ## `validate_collection_batch_move`
 
-Validate batch move within one source collection.
+Check the source selector and one destination collection ID for a move. Return the normalized selection scope without moving creators.
 
 - `selector` (see live schema, required).
 - `target_collection_id` (string, required).
 
 ## `validate_collection_refresh`
 
-Validate refresh collection base data.
+Check the platform and selection format for refreshing saved creator data. Return the collection and selection mode without starting a refresh.
 
 - `selector` (see live schema, required).
 
 ## `validate_collection_refresh_email`
 
-Validate refresh collection email data.
+Check the collection, platform and selector format for a missing-email refresh. Return validation details without looking up addresses or sending mail.
 
 - `selector` (see live schema, required).
 
 ## `validate_collection_unlock_audience`
 
-Validate unlock audience analysis for one source collection.
+Validate the collection and creator selector for audience access. Return the selection mode without unlocking any audience data.
 
 - `selector` (see live schema, required).

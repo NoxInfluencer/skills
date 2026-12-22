@@ -1,0 +1,13 @@
+{
+  "version": "1.0.4",
+  "url": "https://skill.noxinfluencer.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "authorizationUrl": "https://www.noxinfluencer.com/oauth/agent-plugin/authorize",
+    "tokenUrl": "https://www.noxinfluencer.com/oauth/agent-plugin/token",
+    "registrationUrl": "https://www.noxinfluencer.com/oauth/agent-plugin/register",
+    "resource": "https://skill.noxinfluencer.com/mcp",
+    "client": { "mode": "dcr" },
+    "baseScopes": ["noxinfluencer.agent.user"]
+  }
+}

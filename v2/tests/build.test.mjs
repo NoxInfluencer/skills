@@ -35,7 +35,7 @@ function originalChannelFiles(root) {
   const files = new Map();
   for (const prefix of ['plugins/noxinfluencer', '.claude-plugin', '.agents/plugins']) {
     for (const [path, bytes] of readDirectoryFileMap(resolve(root, prefix))) {
-      if (prefix === 'plugins/noxinfluencer' && path.startsWith('.grok-plugin/')) continue;
+      if (prefix === 'plugins/noxinfluencer' && ['.grok-plugin/plugin.json', '.cursor-plugin/plugin.json'].includes(path)) continue;
       files.set(`${prefix}/${path}`, bytes);
     }
   }
@@ -83,6 +83,47 @@ test('Grok manifest drift is checked without changing existing channel files', t
   assert.throws(() => build({ root, check: true }), /Configuration drift/);
   assert.equal(readFileSync(path, 'utf8'), 'Grok manifest drift\n');
   assert.deepEqual(originalChannelFiles(root), original);
+});
+
+test('Cursor and Grok Bot resolve both Skills and the shared MCP file from the Git marketplace', t => {
+  const root = fixture(t);
+  const original = originalChannelFiles(root);
+  build({ root });
+  const marketplace = JSON.parse(readFileSync(resolve(root, '.cursor-plugin/marketplace.json')));
+  const entry = marketplace.plugins.find(plugin => plugin.name === 'noxinfluencer');
+  assert.equal(entry.source, './plugins/noxinfluencer');
+  const pluginRoot = resolve(root, entry.source);
+  const manifest = JSON.parse(readFileSync(resolve(pluginRoot, '.cursor-plugin/plugin.json')));
+  const shared = JSON.parse(readFileSync(resolve(pluginRoot, '.plugin/plugin.json')));
+  assert.equal(marketplace.owner.name, shared.author.name);
+  assert.equal(entry.name, manifest.name);
+  assert.equal(entry.version, shared.version);
+  assert.deepEqual(manifest, { ...shared, logo: './assets/logo.png', skills: './skills/', mcpServers: './.mcp.json' });
+  assert.ok(existsSync(resolve(pluginRoot, manifest.logo)));
+  for (const skill of ['noxinfluencer-mcp', 'influencer-marketing-manager']) {
+    assert.ok(existsSync(resolve(pluginRoot, manifest.skills, skill, 'SKILL.md')));
+  }
+  const mcp = JSON.parse(readFileSync(resolve(pluginRoot, manifest.mcpServers)));
+  assert.equal(mcp.mcpServers.noxinfluencer.url, 'https://skill.noxinfluencer.com/mcp');
+  assert.deepEqual(originalChannelFiles(root), original);
+  build({ root, check: true });
+});
+
+test('Cursor manifests follow the plugin version and check mode reports drift without rewriting either file', t => {
+  const root = fixture(t);
+  const versions = resolve(root, 'v2/source/noxinfluencer/versions.yaml');
+  writeFileSync(versions, readFileSync(versions, 'utf8').replace(/^plugin_version: .+$/m, 'plugin_version: 99.0.1'));
+  build({ root });
+  for (const relative of ['.cursor-plugin/marketplace.json', 'plugins/noxinfluencer/.cursor-plugin/plugin.json']) {
+    const path = resolve(root, relative);
+    const bytes = readFileSync(path);
+    const data = JSON.parse(bytes);
+    assert.equal((data.plugins?.[0] ?? data).version, '99.0.1');
+    writeFileSync(path, 'changed\n');
+    assert.throws(() => build({ root, check: true }), { message: `Configuration drift: ${relative}` });
+    assert.equal(readFileSync(path, 'utf8'), 'changed\n');
+    writeFileSync(path, bytes);
+  }
 });
 
 test('WorkBuddy gets a recognized manifest and a checked Agent template', t => {
@@ -257,12 +298,17 @@ test('invalid snapshot and a broken relative link fail before any output mutatio
 test('atomic failure restores every output target', t => {
   const root = fixture(t);
   build({ root });
+  const marketplace = resolve(root, '.cursor-plugin/marketplace.json');
+  writeFileSync(marketplace, 'previous marketplace\n');
+  writeFileSync(resolve(root, 'plugins/noxinfluencer/.cursor-plugin/plugin.json'), 'previous plugin\n');
   const before = readDirectoryFileMap(resolve(root,'plugins/noxinfluencer'));
-  let attempts = 0;
   assert.throws(() => build({ root, operations: { rename(from, to) {
-    if (from.includes('.incoming-') && ++attempts === 2) throw new Error('Injected commit failure');
+    if (from.includes('.incoming-') && to === resolve(root, 'v2/dist/noxinfluencer-mcp.skill-build-manifest.json')) {
+      throw new Error('Injected commit failure');
+    }
     renameSync(from,to);
   } } }), /Injected/);
+  assert.equal(readFileSync(marketplace, 'utf8'), 'previous marketplace\n');
   assert.deepEqual(readDirectoryFileMap(resolve(root,'plugins/noxinfluencer')), before);
 });
 
@@ -294,6 +340,7 @@ test('standalone packaging has no source/evals/CLI adapter in the MCP package', 
   const first = await packageV2({ root });
   const entries = readZipEntries(resolve(root,'v2/dist/noxinfluencer-mcp-plugin.zip'));
   assert.equal([...entries.keys()].some(path => path.startsWith('.grok-plugin/')), false);
+  assert.equal(entries.has('.cursor-plugin/plugin.json'), false);
   assert.deepEqual(entries, originalEntries, 'The ZIP must retain the shared delivery files and bytes');
   assert.deepEqual(entries.get('.workbuddy-plugin/plugin.json'), entries.get('.plugin/plugin.json'));
   assert.equal(JSON.parse(entries.get('.mcp.json')).mcpServers.noxinfluencer.type, 'http');

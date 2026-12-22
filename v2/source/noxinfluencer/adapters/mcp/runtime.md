@@ -20,6 +20,8 @@ For product scope, exports and quota, read `{baseDir}/references/product-overvie
 
 Read only the relevant references:
 
+- Brand discovery, comparisons and asset exports: `{baseDir}/references/brand-monitor.md`
+- Email tasks, non-Campaign messages, product tags, affiliate reporting, short links, disputes and feedback: `{baseDir}/references/account-workflows-mcp.md`
 - Page reuse, Handoff opening, status, and recovery: `{baseDir}/references/handoffs.md`
 - Host capabilities: `{baseDir}/references/mcp-host-runtime.md`
 - Common connector setup, host-specific authorization and task continuation: `{baseDir}/references/oauth-and-scopes.md`

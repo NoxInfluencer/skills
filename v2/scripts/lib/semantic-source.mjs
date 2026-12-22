@@ -23,6 +23,7 @@ const maxCanonicalSourceBytes = 8 * 1024 * 1024;
 const maxMainSkillBytes = 24 * 1024;
 const maxReferenceBytes = 32 * 1024;
 const maxRuntimeMarkdownBytes = 216 * 1024;
+const maxParameterBytes = 160 * 1024;
 const duplicateParagraphMinCodePoints = 120;
 const maxDuplicateMarkdownRatio = 0.05;
 const requiredSharedReferences = Object.freeze([
@@ -230,9 +231,11 @@ export function validateSharedSemanticSource(sourceDirectory) {
 
 export function validateAssembledMarkdown(files) {
   let totalBytes = 0;
+  let parameterBytes = 0;
   for (const [path, contents] of files) {
     if (path !== "SKILL.md" && !path.endsWith(".md")) continue;
-    totalBytes += contents.byteLength;
+    if (/^references\/tool-(?:list|parameters-[a-z0-9-]+)\.md$/.test(path)) parameterBytes += contents.byteLength;
+    else totalBytes += contents.byteLength;
     if (path === "SKILL.md" && contents.byteLength > maxMainSkillBytes) {
       fail(`Generated SKILL.md exceeds ${maxMainSkillBytes} bytes.`);
     }
@@ -240,6 +243,7 @@ export function validateAssembledMarkdown(files) {
       fail(`Generated reference exceeds ${maxReferenceBytes} bytes: ${path}`);
     }
   }
+  if (parameterBytes > maxParameterBytes) fail('Generated MCP parameter pages exceed their size limit.');
   if (totalBytes > maxRuntimeMarkdownBytes) {
     fail(`Generated runtime Markdown exceeds ${maxRuntimeMarkdownBytes} bytes.`);
   }

@@ -3,13 +3,13 @@
   "id": "host-control",
   "kind": "host-control",
   "version": "1.0.0",
-  "source": "plugins/noxinfluencer/skills/noxinfluencer/references/codex-plugin-runtime.md",
+  "source": "v2/source/noxinfluencer/adapters/mcp/scripts/start-codex-oauth.ps1",
   "items": [
     {
       "id": "codex-mcp-login",
       "provider": "noxinfluencer",
       "oauth_client_registration": "dcr",
-      "scope": "noxinfluencer.codex.user",
+      "scope": "noxinfluencer.agent.user",
       "status": "supported"
     }
   ]

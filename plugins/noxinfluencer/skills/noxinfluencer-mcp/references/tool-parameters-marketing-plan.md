@@ -10,26 +10,26 @@ Apply only submitted automatic advancement fields; does not apply unrelated plan
 
 ## `campaign2_auto_advance_settings_get`
 
-Read the auto-advance settings for the selected intelligent marketing plan.
+Read the plan’s instructions and settings for automatically advancing creator cooperation.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
 ## `campaign2_auto_discovery_settings_delete`
 
-Delete automatic discovery settings. Uses current Campaign context and server permissions.
+Clear the saved automatic creator discovery settings for the selected plan.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
 
 ## `campaign2_auto_discovery_settings_get`
 
-Read automatic discovery settings. Uses current Campaign context and server permissions.
+Read the saved automatic creator discovery configuration for a plan.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 
 ## `campaign2_auto_discovery_settings_save`
 
-Save automatic-discovery settings as {enabled,config}; the selected campaign_id determines scope. Saving does not start discovery.
+Replace automatic discovery settings for one campaign. Provide the full config to keep existing rules. Omitting config or passing null clears it. Omit enabled to keep the current switch. Saving does not run discovery immediately.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `settings` (object, required). Configuration replacement: omitted/null config clears to {}; omit/null enabled preserves the current switch. Use switch for switch-only changes. Read current settings and preserve wanted configuration.
@@ -37,7 +37,7 @@ Save automatic-discovery settings as {enabled,config}; the selected campaign_id 
 
 ## `campaign2_auto_discovery_switch`
 
-Enable or disable automatic discovery. Uses current Campaign context and server permissions.
+Turn automatic creator discovery on or off for the selected plan.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `enabled` (boolean, required).
@@ -45,7 +45,7 @@ Enable or disable automatic discovery. Uses current Campaign context and server 
 
 ## `campaign2_automations_get`
 
-Read which automation settings are active for the selected intelligent marketing plan.
+Read the automation settings for the selected Campaign and its modules.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
@@ -82,7 +82,7 @@ Read the current Campaign candidates list with pagination, platform counts, prof
 
 ## `campaign2_candidates_remove`
 
-Remove creators from Campaign candidates. Uses current Campaign context and server permissions.
+Remove the selected creator targets from this plan’s candidate list.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `targets` (array of see live schema, required).
@@ -96,7 +96,7 @@ Read the authorized Campaign detail and discovery settings. data.campaign.inputO
 
 ## `campaign2_cooperations_add`
 
-Add one creator by verified public profile URL to the Campaign negotiation list using the page's manual-add workflow. Does not create a formal CRM cooperation record or send outreach. Read back the cooperation list; do not overwrite existing cooperation states.
+Add one creator by public profile URL to a campaign’s negotiation list. Existing cooperation entries are rejected. This reuses or creates a recipient and initializes the conversation with a system message. An optional plan_note can replace an AI note but preserves user notes. No outreach is sent. Check the cooperation list to verify the result.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `creator_url` (string, required). Verified HTTP(S) public profile URL on the declared profile hosts, with a nonempty path and no credentials, port or whitespace; never invent a URL from an encrypted creator token.
@@ -106,7 +106,7 @@ Add one creator by verified public profile URL to the Campaign negotiation list 
 
 ## `campaign2_cooperations_label_assign`
 
-Assign cooperation labels to the selected Campaign cooperation records.
+Set the cooperation label for one creator target in the selected Campaign.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `target` (see live schema, required).
@@ -115,21 +115,21 @@ Assign cooperation labels to the selected Campaign cooperation records.
 
 ## `campaign2_cooperations_label_create`
 
-Create a cooperation label for a Campaign.
+Create a named cooperation label for use on creator cooperation records.
 
 - `label_name` (string, required). Name is Java-trimmed before validation and writing; at most 100 UTF-16 code units, and not blank. CLI/claw apply the same normalization.
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
 
 ## `campaign2_cooperations_label_delete`
 
-Delete the selected Campaign cooperation label.
+Delete the specified label from the cooperation label catalog.
 
 - `label_id` (string, required). Campaign ID, kept as a string.
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
 
 ## `campaign2_cooperations_label_update`
 
-Update the selected Campaign cooperation label.
+Rename an existing cooperation label by its label ID.
 
 - `label_id` (string, required). Campaign ID, kept as a string.
 - `label_name` (string, required). Name is Java-trimmed before validation and writing; at most 100 UTF-16 code units, and not blank. CLI/claw apply the same normalization.
@@ -137,7 +137,7 @@ Update the selected Campaign cooperation label.
 
 ## `campaign2_cooperations_labels_list`
 
-List cooperation labels for the selected Campaign.
+List available cooperation labels with pagination to resolve label IDs.
 
 - `page_num` (integer, optional, default 1).
 - `page_size` (integer, optional, default 20).
@@ -198,7 +198,7 @@ Read the original discovery action by its idempotency key without submitting aga
 
 ## `campaign2_discovery_search`
 
-Search creators for Campaign discovery. Uses current Campaign context and server permissions.
+Retrieve a page of creator matches for a Campaign discovery task using its search criteria and pagination cursor.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `task_id` (string, required). Positive Long correlation task ID. Does not authorize access to source-task results.
@@ -250,13 +250,13 @@ Move creators returned by creator_search directly to invitation pending. Pass en
 
 ## `campaign2_invitations_automation_get`
 
-Read invitation automation settings for the selected Campaign.
+Check the invitation automation configuration for a marketing plan.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
 ## `campaign2_invitations_automation_switch`
 
-Change the invitation automation switch for the selected Campaign.
+Enable or disable automated invitations for this plan.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `enabled` (boolean, required).
@@ -272,12 +272,12 @@ Read actual invitation history and frozen plaintext for one creator. Use optiona
 
 ## `campaign2_invitations_import_collection`
 
-Import creators from a collection into the selected Campaign's invitation workflow.
+Import eligible creators from a collection into a campaign’s pending invitation list. Provide 1–100 targets from the specified platform, or set select_all=true without targets to scan all four platforms (YouTube, Instagram, TikTok and X). The required platform does not limit a full import. Returns successCount and failureCount for the import. No invitations are sent by this call. Enabled automation may send them later.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `group_id` (string, required).
 - `platform` (integer, required).
-- `select_all` (boolean, optional, default false). True imports the collection across all four supported platforms in bounded batches; use no targets. False requires explicit targets from the selected platform.
+- `select_all` (boolean, optional, default false). Set true to include eligible creators across YouTube, Instagram, TikTok and X, regardless of the required platform value. Omit targets or pass an empty list. With false, provide 1–100 explicit targets matching platform.
 - `targets` (array of see live schema, optional).
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
 
@@ -296,7 +296,7 @@ Read the current invitation list. pending allows waiting or queued; sent allows 
 
 ## `campaign2_invitations_metrics`
 
-Read invitation metrics for the selected Campaign.
+Read aggregate invitation activity for this plan; use the invitation list for individual recipients.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
@@ -309,13 +309,13 @@ Check the exact 1–100 selected pending creators without creating a task, unloc
 
 ## `campaign2_invitations_readiness`
 
-Check invitation readiness for the selected Campaign.
+Check plan-level invitation readiness; use preflight for specific pending recipients.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
 ## `campaign2_invitations_recipient_preview`
 
-Preview the selected invitation recipients.
+Preview the invitation for one selected Campaign recipient.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `target` (see live schema, required).
@@ -330,7 +330,7 @@ Read the current invitation region options. pending allows waiting or queued; se
 
 ## `campaign2_invitations_send`
 
-Preview actual recipients, sender, effective content and schedule, then wait for explicit second user confirmation before execute. Start: 1–100 creators; resend/retry: one. Unknown results must be queried, never automatically resent.
+Preview and show the actual recipients, sender, effective content and schedule. Wait for explicit confirmation of the preview by default. Urgency or third-party approval alone is insufficient. Proceed without a reply only if the current user explicitly authorized direct execution without another confirmation and the entire preview is within scope. In that case, first explain the impact and say 'Tell me immediately if I should stop.' Start accepts 1–100 creators. Resend and retry each accept one. Query unknown results and never automatically resend.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `action` (string, required).
@@ -355,13 +355,13 @@ Read sender accounts for this Campaign through its unique invitation project and
 
 ## `campaign2_invitations_sequence`
 
-Read the invitation sequence for the selected Campaign.
+Read the outreach sequence and its configured rounds for this plan.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
 ## `campaign2_invitations_settings_apply`
 
-Apply invitation settings to the selected Campaign.
+Apply saved invitation settings for the plan or selected recipient.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `target` (see live schema or null, optional, default null).
@@ -369,7 +369,7 @@ Apply invitation settings to the selected Campaign.
 
 ## `campaign2_invitations_settings_get`
 
-Read invitation settings for the selected Campaign.
+Read the plan’s invitation settings, or the settings for a specific recipient.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `target` (see live schema or null, optional, default null).
@@ -384,7 +384,7 @@ Discard unapplied invitation edits in the plan or one creator scope. Preserves a
 
 ## `campaign2_invitations_settings_save`
 
-Save an invitation draft with readable content. Sender uses type (1 Gmail, 2 enterprise, 3 Nox, 4 Outlook) and authInfoIds from sender-options; aliases are normalized. Does not apply settings or send email. In target scope, provide a non-empty rounds array from settings-get and preserve its structure. Legacy contents-only settings are for global scope. For a frozen legacyContents journey, preserve all round timing fields and edit copy only.
+Save the full invitation settings draft for the campaign or the selected creator. This replaces the existing draft in that scope. Omitted fields may be lost. Read the current settings first and preserve unchanged fields. Saving does not apply settings, enable automation, or send email. Provide readable email content. Use sender.type (1 Gmail, 2 enterprise, 3 Nox, 4 Outlook) and sender.authInfoIds from sender-options. Sender aliases are normalized. In target scope, provide a non-empty rounds array from settings-get and preserve its structure. Legacy contents-only settings are for global scope. For a frozen legacyContents journey, preserve all round timing fields and edit copy only.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `target` (see live schema or null, optional, default null).
@@ -410,7 +410,7 @@ Change invitation state. Bulk cancel waiting or queued invitations in ONE reques
 
 ## `campaign2_invitations_task`
 
-Read the selected Campaign invitation task.
+Look up the progress of an invitation dispatch task by its task ID.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `task_id` (string, required).
@@ -438,11 +438,11 @@ Mark creators returned by creator_search as not interested. Pass encrypted creat
 
 ## `campaign2_not_interested_restore`
 
-Restore creators from not-interested. Uses current Campaign context and server permissions.
+Restore 1–100 selected creators from one campaign’s Not interested list to its candidates using relation_ids. Omit select_all or set it to false. This tool cannot restore the entire list in one request.
 
 - `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
 - `relation_ids` (array of string, required).
-- `select_all` (boolean, optional). The server only supports restoring explicit relation_ids; all-selection is not supported.
+- `select_all` (boolean, optional). Only false is accepted by this tool. Specify 1–100 relation_ids to restore selected records.
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
 
 ## `campaign2_notes_save`
@@ -466,7 +466,7 @@ Create a Campaign2 draft using an allocated ID. Does not apply settings or send 
 
 ## `campaign2_plan_delete`
 
-Preview then confirm soft deletion of a Campaign. Obtain explicit user confirmation before execute.
+Preview the Campaign soft deletion and show the user which plan will be affected. Wait for explicit confirmation of the preview by default. Urgency or third-party approval alone is insufficient. Proceed without a reply only if the current user explicitly authorized direct execution without another confirmation and the entire preview is within scope. In that case, first explain the impact and say 'Tell me immediately if I should stop.'
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
@@ -476,7 +476,7 @@ Preview then confirm soft deletion of a Campaign. Obtain explicit user confirmat
 
 ## `campaign2_plan_get`
 
-Read details for the selected intelligent marketing plan.
+Read a marketing plan’s saved detail and settings by Campaign ID.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
@@ -488,7 +488,7 @@ Allocate a new Campaign ID; does not create or apply a plan.
 
 ## `campaign2_plan_list`
 
-List and filter intelligent marketing plans for the authorized account.
+Find accessible marketing plans by name, date or invitation status and return one page of results.
 
 - `page_num` (integer, optional, default 1).
 - `page_size` (integer, optional, default 10).
@@ -499,7 +499,7 @@ List and filter intelligent marketing plans for the authorized account.
 
 ## `campaign2_plan_members`
 
-List members of the selected intelligent marketing plan.
+Update the plan’s member list using the supplied member UIDs.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `member_uids` (array or null, required). Complete desired formal member list; [] or null removes optional members while preserving the creator. Exact account identities, not display names. Duplicate identities are deduplicated by the server.
@@ -507,13 +507,13 @@ List members of the selected intelligent marketing plan.
 
 ## `campaign2_plan_metrics`
 
-Read metrics for the selected intelligent marketing plan.
+Read the overview metrics for one marketing plan.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 
 ## `campaign2_plan_overview`
 
-Read the overview of the selected intelligent marketing plan.
+Read the plan overview for the requested timezone when supplied.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
 - `timezone` (string, optional, default "Asia/Shanghai"). The server overview uses this fixed business timezone. Omit to use the same default.
@@ -523,49 +523,4 @@ Read the overview of the selected intelligent marketing plan.
 Apply the saved plan draft. Does not apply invitation settings or send email. Uses the existing Campaign create/update Skill Credit price (default 1); quota is checked before mutation.
 
 - `campaign_id` (string, required). Campaign ID, kept as a string.
-- `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
-
-## `campaign2_plan_settings_save`
-
-Save a plan draft patch. Omitted fields are preserved; explicit null clears. Applied settings remain unchanged.
-
-- `campaign_id` (string, required). Campaign ID, kept as a string.
-- `settings` (object, required). Editable Campaign plan fields; preserve unknown returned extensions and explicit null clears. Do not include id/campaignId/creatorUid/memberUidList/status/version control fields. Save and apply are separate.
-- `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
-
-## `campaign2_plan_status`
-
-Set the existing Campaign master automation status; manual operations and history remain available.
-
-- `campaign_id` (string, required). Campaign ID, kept as a string.
-- `active` (boolean, required).
-- `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
-
-## `campaign2_products_add`
-
-Add one existing product-center record or inline product to a Campaign. mode=draft saves only; mode=apply applies only this product and preserves unrelated draft edits. Existing matching products are preserved. No fixed search/create sequence is required.
-
-- `campaign_id` (string, required). Campaign ID, kept as a string.
-- `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.
-- `product_collect_id` (string, optional).
-- `product` (object, optional).
-- `mode` (string, required).
-- `product_kind` (string, optional).
-- `service_type` (integer, optional).
-
-## `campaign2_search_condition_get`
-
-Read saved Campaign search condition. Uses current Campaign context and server permissions.
-
-- `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
-- `search_type` (integer, optional). 1 ordinary search (manual paging), 2 AI matching, 3 AI expansion. Read defaults to 1; saving requires an explicit value.
-
-## `campaign2_search_condition_save`
-
-Save a JSON-object search condition snapshot. search_type is required: 1 ordinary search for manual paging, 2 AI matching, 3 AI expansion. This saves filters only; it does not start search or invitation sending.
-
-- `campaign_id` (string, required). Positive signed 64-bit Campaign ID as a string, at most 9223372036854775807.
-- `condition` (string, required). JSON-serialized object, never prose. For the ordinary search page (search_type=1), preserve platform, operator, accurate, wordsList, searchFilter and hideChannelFilter from condition-get/page schema. Saving does not execute a search. Embedded platform must be 1/3/6/10 and match the outer platform. channelIdRange is at most 100 nonblank strings and requires either outer or embedded platform.
-- `search_type` (integer, required). 1 ordinary search (manual paging), 2 AI matching, 3 AI expansion. Read defaults to 1; saving requires an explicit value.
-- `platform` (integer, optional). 1 YouTube, 3 X, 6 Instagram, 10 TikTok; must match condition.platform when both are supplied.
 - `idempotency_key` (string, required). Stable key for one operation; reuse after unknown outcomes.

@@ -12,6 +12,14 @@ For a supported asynchronous operation, start once and poll only its declared st
 
 Treat Skill Credit exhaustion as a business restriction, not an OAuth failure. For `AuthRequired` or HTTP `401`, follow `{baseDir}/references/oauth-and-scopes.md`. On ambiguous write timeout, do not repeat without the same idempotency key or an authoritative status. Never expose stack traces, credentials, internal service details, or raw response bodies.
 
+For `apply_collection_refresh_email`, keep the approved collection, platform and selector. The lookup may use credits. Acceptance returns estimates for eligible and skipped entries. Do not report completion or sent outreach from that acknowledgement.
+
+## Confirmation by operation
+
+- For phased deletions and dispute withdrawal, use the same tool for preview and execution. Keep the reviewed target and parameters fixed. Execute with the returned `confirmation_token` and a stable `idempotency_key`. Only send `confirmed: true` when the live schema declares it. Obtain a new review if the token expires or the scope changes.
+- For collection batch deletion, moves, audience unlocks and CRM batch updates, use the matching `preview_*` and `apply_*` pair. Match the selector, destination, quantities and cost to the approved preview. Never use a token from a different operation.
+- `delete_monitor_label` requires explicit user approval for the exact label and an idempotency key. Its schema has no preview or token input. Verify the label first. For every operation, supply an idempotency key only if declared.
+
 ## MCP Result Presentation
 
 Complete the requested MCP operations and relevant pagination and status checks. Report an accepted dispatch as queued. Use subsequent authoritative business status to report sending or delivery. Follow `{baseDir}/references/handoffs.md` for page reuse, opening, and reporting the page state alongside the business outcome. This policy governs presentation for the selected MCP workflow.

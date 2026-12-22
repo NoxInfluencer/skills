@@ -3,7 +3,7 @@
   "id": "cli-schema",
   "kind": "cli-schema",
   "version": "0.7.0",
-  "source": "kol_claw/cli/dist/main.js schema --all (Campaign slice)",
+  "source": "kol_claw/cli/dist/main.js schema --all (Campaign slice); settings-save description from kol_claw/cli/src/lib/campaign2-operations.ts@8fae248",
   "items": [
     {
       "command": "agent",
@@ -37602,7 +37602,7 @@
     },
     {
       "command": "campaign invitations settings-save",
-      "description": "Save an invitation draft with readable content. Sender uses type (1 Gmail, 2 enterprise, 3 Nox, 4 Outlook) and authInfoIds from sender-options; aliases are normalized. Does not apply settings or send email. In target scope, provide a non-empty rounds array from settings-get and preserve its structure. Legacy contents-only settings are for global scope. For a frozen legacyContents journey, preserve all round timing fields and edit copy only.",
+      "description": "Save the full invitation settings draft for the campaign or the selected creator. This replaces the existing draft in that scope. Omitted fields may be lost. Read the current settings first and preserve unchanged fields. Saving does not apply settings, enable automation, or send email. Provide readable email content. Use sender.type (1 Gmail, 2 enterprise, 3 Nox, 4 Outlook) and sender.authInfoIds from sender-options. Sender aliases are normalized. In target scope, provide a non-empty rounds array from settings-get and preserve its structure. Legacy contents-only settings are for global scope. For a frozen legacyContents journey, preserve all round timing fields and edit copy only.",
       "arguments": [],
       "required_options": [
         {

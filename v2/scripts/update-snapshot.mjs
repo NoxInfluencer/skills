@@ -36,6 +36,13 @@ export function updateSnapshot({ root = repositoryRoot, id, input }) {
     });
     updates.set(assetPath,Buffer.from(JSON.stringify(contract,null,2)+'\n'));
   }
+  commitContractUpdates(root, files, updates);
+  return { id, updated: [...updates.keys()] };
+}
+
+// Stage all related source changes together, including scope and registry updates.
+export function commitContractUpdates(root, files, updates) {
+  const source = resolve(root, 'v2/source/noxinfluencer');
   const staging=mkdtempSync(resolve(tmpdir(),'nox-v2-contract-'));
   try {
     for (const [prefix,tree] of [
@@ -55,7 +62,6 @@ export function updateSnapshot({ root = repositoryRoot, id, input }) {
     if (!relative(resolve(tmpdir()),staging).startsWith('nox-v2-contract-') || !staging.startsWith(resolve(tmpdir())+sep)) throw new Error('Unsafe temporary cleanup target');
     rmSync(staging,{recursive:true,force:true});
   }
-  return { id, updated: [...updates.keys()] };
 }
 
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

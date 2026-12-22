@@ -4,6 +4,7 @@ on:
     paths:
       - 'v2/**'
       - 'plugins/noxinfluencer/**'
+      - '.cursor-plugin/**'
       - '.grok-plugin/**'
       - '.workbuddy-plugin/**'
       - 'skills/influencer-marketing-manager/**'
@@ -11,6 +12,7 @@ on:
       - 'skills/noxinfluencer-cli/**'
       - 'connectors/noxinfluencer-cli/**'
       - 'scripts/skills-plugin.mjs'
+      - 'scripts/chatgpt/**'
       - 'scripts/workbuddy/**'
       - 'package*.json'
       - '.github/workflows/v2.yml'
@@ -33,9 +35,13 @@ jobs:
       - run: npm run v2:check
       - run: npm run v2:test
       - run: npm run v2:package
+      - run: npm run verify:chatgpt
+      - run: npm run test:chatgpt
+      - run: npm run package:chatgpt
       - run: npm run workbuddy:check:mcp
       - run: npm run workbuddy:test:mcp
       - run: npm run workbuddy:check:expert
+      - run: npm run workbuddy:test:expert
       - run: npm run workbuddy:check:product
       - run: npm run workbuddy:test:product
       - run: python -m unittest discover -s scripts/workbuddy -p test_cli_connector.py

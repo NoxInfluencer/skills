@@ -1,6 +1,6 @@
 # NoxInfluencer
 
-Use the connected NoxInfluencer tools for creator research, collections, CRM, monitoring, intelligent marketing plans (Campaigns), products, exports, quota and pricing. The provided tool list defines the product's supported operations.
+Use the connected NoxInfluencer tools for creator research, collections, CRM, content and brand monitoring, intelligent marketing plans (Campaigns), email tasks, conversations, products, affiliation, tracking links, disputes, feedback, exports and quota. Check the public tool index and account access before choosing an action.
 
 ## Choose The Available Operation
 
@@ -30,6 +30,8 @@ Open NoxInfluencer business pages only through the corresponding MCP tool's actu
 
 - Creator discovery, evidence, contacts and identity: `{baseDir}/references/creator.md`
 - Collections and CRM: `{baseDir}/references/collection-and-crm.md`
+- Brand discovery, comparisons and asset exports: `{baseDir}/references/brand-monitor.md`
+- Email tasks, non-Campaign messages, product tags, affiliate reporting, short links, disputes and feedback: `{baseDir}/references/account-workflows-mcp.md`
 - Published-content monitoring, existing tracking rules and reports: `{baseDir}/references/monitor.md`
 - Campaign operations: `{baseDir}/references/marketing-plan-and-campaign.md`
 - Campaign automation and exact tool mappings: `{baseDir}/references/campaign-agent-automation.md` and `{baseDir}/references/campaign-agent-automation-mcp.md`

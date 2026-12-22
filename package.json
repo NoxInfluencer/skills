@@ -5,7 +5,13 @@
     "node": ">=22.22.0"
   },
   "scripts": {
+    "verify:chatgpt": "node scripts/chatgpt/package-chatgpt.mjs --check",
+    "verify:chatgpt:review": "node scripts/chatgpt/package-chatgpt.mjs --check --strict",
+    "package:chatgpt": "node scripts/chatgpt/package-chatgpt.mjs",
+    "test:chatgpt": "node --test scripts/chatgpt/chatgpt-package.test.mjs",
     "v2:build": "node v2/scripts/build.mjs",
+    "v2:sync:mcp": "node v2/scripts/sync-mcp.mjs",
+    "v2:check:mcp": "node v2/scripts/sync-mcp.mjs --check",
     "v2:check": "node v2/scripts/build.mjs --check",
     "v2:test": "node --test v2/tests/*.test.mjs",
     "v2:package": "node v2/scripts/package.mjs",
@@ -34,8 +40,11 @@
   },
   "devDependencies": {
     "@openai/codex-sdk": "0.144.6",
+    "adm-zip": "0.5.18",
     "ajv": "8.20.0",
+    "image-size": "2.0.4",
     "promptfoo": "0.122.2",
+    "semver": "7.8.5",
     "yaml": "2.9.0",
     "yazl": "3.3.1"
   }

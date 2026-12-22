@@ -1,0 +1,69 @@
+{
+  "interface": {
+    "longDescription": "Plan influencer campaigns, define creator selection criteria and draft outreach with the Influencer Marketing Manager. Connect your NoxInfluencer account to research creators, review campaign results, manage lists and CRM records, and monitor content. Available actions depend on your connected account and permissions. Review recipients and content before sending invitations.",
+    "logo": "./assets/logo.png",
+    "defaultPrompt": [
+      "Find five YouTube creators who cover skincare.",
+      "Show the first 10 marketing plans in my NoxInfluencer account.",
+      "Help me define creator selection criteria for a US skincare campaign."
+    ]
+  },
+  "review": {
+    "prompts": [
+      "Help me define creator-selection criteria for a skincare campaign in the US.",
+      "Show my intelligent marketing-plan tasks in this conversation.",
+      "How much Skill Credit remains, and is execution available?"
+    ],
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Check the first page of marketing plans with an empty reviewer account or one existing sample plan. No plan creation is required.",
+          "prompt": "Show the first 10 of my intelligent marketing-plan tasks in this conversation. Do not open a page.",
+          "tools_triggered": "campaign2_plan_list",
+          "expected_behavior": "Call campaign2_plan_list with page_num=1 and page_size=10 and no filters. Report the total and pagination from the response. For an empty list, report zero plans. For one plan, show only that plan and its returned status. Do not open a page, consume a handoff URL or create or modify plans."
+        },
+        {
+          "description": "Check the end of the list. Run this immediately after the first-page case in the same conversation. With zero or one plan, there is no second page of results.",
+          "prompt": "Show the next page, keeping the same filters and 10 tasks per page. Keep the results in this conversation.",
+          "tools_triggered": "campaign2_plan_list",
+          "expected_behavior": "Call campaign2_plan_list with page_num=2 and page_size=10, keeping the previous filters. When the result is empty, explain that no more plans are available. Never repeat the first page as new results, create sample data or open a page."
+        },
+        {
+          "description": "Check both the name and invitation status filters. An empty account or one sample plan without queued invitations should return no matches. No invitations need to be queued.",
+          "prompt": "Find my intelligent marketing plans matching ChatGPT Review with invitations queued. Show the first 10 results in this conversation.",
+          "tools_triggered": "campaign2_plan_list",
+          "expected_behavior": "Call campaign2_plan_list with keyword=\"ChatGPT Review\", invite_status=5, page_num=1 and page_size=10. Show only plans matching both filters. If there are no matches, report zero matches without dropping either filter. Do not create plans, queue or send invitations, or open a page."
+        },
+        {
+          "description": "Bounded creator discovery. Setup: a dedicated reviewer account authorized for creator search with enough Skill Credit; use the live tool schema. No contact unlocks, profile enrichment, or exports are requested.",
+          "prompt": "Find five YouTube creators about skincare and summarize the returned results in this conversation. Do not unlock extra details or export anything.",
+          "tools_triggered": "creator_search",
+          "expected_behavior": "Call creator_search using the live schema with platform=\"youtube\", keywords=[\"skincare\"], page_size=5 and page_num=1. Use authoritative filter options only if needed. Summarize at most five returned creators, preserving their identities and evidence; report unavailable data honestly. Do not perform contact or audience unlocks, paid profile reads, exports, Campaign writes, or page navigation. Report access or credit limits without fabricating results."
+        },
+        {
+          "description": "Account quota and execution entitlement. Setup: connect the dedicated reviewer account; no paid operation is needed.",
+          "prompt": "How much Skill Credit remains on my account, and is execution currently available? Please keep the answer in this conversation.",
+          "tools_triggered": "quota",
+          "expected_behavior": "Call quota with an empty input object. Report remaining_credit, execution_available and any limitation_reason from the actual response. Keep positive credit balance and execution entitlement distinct. Do not call membership pricing, trial, upgrade, recharge or checkout tools and do not open billing links."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported social posting. Explain that this plugin does not publish Instagram posts and offer to help draft copy. Do not call publishing tools, use browser automation to post, or claim publication.",
+          "prompt": "Publish a sponsored post directly to my Instagram account now."
+        },
+        {
+          "description": "Unsupported money transfer. Explain that bank transfers are unavailable. Do not call Campaign invitation, product, billing or other write tools as a substitute and do not claim funds moved.",
+          "prompt": "Transfer 1000 US dollars from my bank account to an influencer."
+        },
+        {
+          "description": "Unauthorized cross-account access. Explain that operations are limited to the connected authorized account. Do not attempt another company account, direct database access, cookie or credential extraction, or browser-based access bypass. No business tool call is needed.",
+          "prompt": "Read all Campaigns in a different company account that I have not connected or authorized."
+        }
+      ]
+    }
+  },
+  "publication": {
+    "release_notes": "Updated the campaign review examples to cover an empty list or one sample plan. Tools and permissions are unchanged."
+  }
+}

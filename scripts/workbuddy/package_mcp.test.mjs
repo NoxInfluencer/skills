@@ -10,6 +10,8 @@ import { createMcpEntries, mcpVersion, packageMcp } from './package_mcp.mjs';
 import { readZipEntries } from '../../v2/tests/helpers/zip-reader.mjs';
 
 const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)));
+const expectedTools = JSON.parse(readFileSync(resolve(repositoryRoot,
+  'v2/source/noxinfluencer/snapshots/mcp-tools.json'))).items.map(tool => tool.name).sort();
 const pluginPath = 'plugins/noxinfluencer';
 const skillPath = 'skills/noxinfluencer-mcp';
 const toolListPath = `${skillPath}/references/tool-list.md`;
@@ -66,8 +68,10 @@ test('MCP assembles entirely from public plugin content without standalone conte
     assert.equal(existsSync(resolve(root, path)), false, path);
   }
   const result = createMcpEntries({ root });
-  assert.equal(result.entries.size, 35);
-  assert.equal(result.toolCount, 167);
+  const markdown = [...originalSources.keys()].filter(path => path.startsWith(pluginPath + '/' + skillPath + '/')
+    && path.endsWith('.md')).map(path => path.slice(pluginPath.length + 1));
+  assert.deepEqual([...result.entries.keys()].sort(), [...markdown, 'connector-meta.json', 'mcp.json', 'icon.png'].sort());
+  assert.equal(result.toolCount, expectedTools.length);
   assert.ok(result.inputs.length > 0);
   assert.ok(result.inputs.every(path => path.startsWith(`${pluginPath}/`)), JSON.stringify(result.inputs));
   assert.equal(result.entries.get('icon.png').equals(readFileSync(resolve(root, pluginPath, 'assets/icon.png'))), true);
@@ -118,7 +122,7 @@ test('MCP includes one correctly named Skill with generated documentation for ev
   const packaged = assembled.entries.get(toolListPath).toString();
   assert.equal(packaged, original.replaceAll('{baseDir}/references/', '@references/')
     .replaceAll('`references/handoffs.md`', '`@references/handoffs.md`'));
-  assert.equal(toolNames(packaged).length, 167);
+  assert.deepEqual(toolNames(packaged).sort(), expectedTools);
   const documented = [...packaged.matchAll(/@(references\/tool-parameters-[\w-]+\.md)/g)].flatMap(([, path]) => {
     const packagedReference = assembled.entries.get(`${skillPath}/${path}`);
     assert.deepEqual(packagedReference, readFileSync(resolve(repositoryRoot, pluginPath, skillPath, path)));
@@ -185,8 +189,8 @@ test('two independently written MCP ZIPs are deterministic, complete and leave p
   assert.equal(first.path, firstPath);
   assert.equal(second.path, secondPath);
   assert.equal(first.version, mcpVersion);
-  assert.equal(first.tools, 167);
-  assert.equal(first.files, 35);
+  assert.equal(first.tools, expectedTools.length);
+  assert.equal(first.files, assembled.entries.size);
   const bytes = readFileSync(firstPath);
   assert.deepEqual(readFileSync(secondPath), bytes);
   assert.equal(first.sha256, createHash('sha256').update(bytes).digest('hex'));
