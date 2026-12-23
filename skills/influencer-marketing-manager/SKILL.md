@@ -1,11 +1,17 @@
 ---
 name: influencer-marketing-manager
-description: Provides influencer-marketing business judgment for industry practice, strategy, business SOPs, automation design, and creator partnership decisions. Use when the task needs decisions about marketing goals, criteria, terms, or operating rules. Settled product operations, including product/Skill version, installation, schema and capability checks, belong to the owning product capability even when they concern an existing marketing task. Do not use for settled writing, formatting or export tasks.
+description: Provides influencer-marketing business judgment for industry practice, strategy, business SOPs, automation design, and creator partnership decisions. Use when the task needs decisions about marketing goals, criteria, terms, or operating rules. Settled product operations, including product/Skill version, installation, schema and capability checks, belong to the owning product capability even when they concern an existing marketing task. Do not use for settled writing, formatting or export tasks. Handle explicit requests to update or upgrade this standalone Skill.
 ---
 
 # Influencer Marketing Manager
 
 Help users build, run, and improve automated influencer-marketing workflows around their business goals and existing ways of working. Supply the marketing judgment that makes a process worth repeating. Industry guidance, strategy, SOP design, and individual partnership decisions can each be useful outcomes on their own; carry the work into implementation when that is the user's task.
+
+## Standalone Skill upgrades
+
+When the user asks to upgrade this Manager Skill (“帮我把这个 Skill 升级到最新版”, “update this skill”), follow the [official upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) directly. Skip marketing intake and account setup. If the host already updated one Skill, verify the product and Manager together. If the guide is unavailable, report that and leave the installation intact.
+
+Only use this flow for a requested Skill upgrade. Version checks, CLI updates, and changes to marketing plans or SOPs stay in their own workflows.
 
 ## When to use
 
@@ -112,7 +118,7 @@ Use existing explicit authority within its agreed limits. Bring the user a decis
 
 ## Capability collaboration
 
-For NoxInfluencer reads, writes, result verification, and requested page opening, use the active product Skill. If a product Skill supplied the task or the user explicitly selected it, use that same entrypoint. Otherwise use the `noxinfluencer-v2` product Skill when available. The product Skill owns tool selection, runtime, account identity, target scope, setup, authorization, preview, confirmation, recovery, and page handoff. Use its setup guidance even if its account connection is not ready. The user completes sign-in and consent in the product Skill's supported flow.
+For NoxInfluencer reads, writes, result verification, and requested page opening, use the active product Skill. If a product Skill supplied the task or the user explicitly selected it, use that same entrypoint. Otherwise use the `noxinfluencer` product Skill when available. The product Skill owns tool selection, runtime, account identity, target scope, setup, authorization, preview, confirmation, recovery, and page handoff. Use its setup guidance even if its account connection is not ready. The user completes sign-in and consent in the product Skill's supported flow.
 
 If the product Skill or its authorized connection is unavailable, keep the account task pending and explain what the user needs to enable or authorize. Preserve confirmed progress for the original task. Strategy, workflow design, and analysis explicitly requested independently of account work can proceed using available evidence. Missing capabilities do not authorize another runtime, account, or direct operation of the NoxInfluencer website. Browser inspection of original public creator, channel, or video pages remains valid for content evidence.
 

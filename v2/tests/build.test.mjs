@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { resolve, join, dirname } from 'node:path';
 import { build, createOutputs, repositoryRoot, assertPublicFile } from '../scripts/build.mjs';
 import { createFileRecord, readDirectoryFileMap } from '../scripts/lib/canonical-files.mjs';
+import { withoutStandaloneUpgrade } from '../scripts/lib/standalone-upgrade.mjs';
 import { packageV2 } from '../scripts/package.mjs';
 import { readZipEntries } from './helpers/zip-reader.mjs';
 import { updateSnapshot } from '../scripts/update-snapshot.mjs';
@@ -25,8 +26,9 @@ function fixture(t) {
 
 function assertManagerProductBinding(manager, root, productSkill) {
   const shared = readDirectoryFileMap(resolve(root, 'skills/influencer-marketing-manager'));
+  shared.set('SKILL.md', withoutStandaloneUpgrade(shared.get('SKILL.md')));
   assert.deepEqual(manager, new Map([...shared].map(([path, bytes]) => [
-    path, path.endsWith('.md') ? Buffer.from(bytes.toString().replaceAll('`noxinfluencer-v2`', `\`${productSkill}\``)) : bytes,
+    path, path.endsWith('.md') ? Buffer.from(bytes.toString().replaceAll('`noxinfluencer`', `\`${productSkill}\``)) : bytes,
   ])));
   assert.ok(manager.get('SKILL.md').toString().includes(`Otherwise use the \`${productSkill}\` product Skill`));
 }
@@ -159,7 +161,7 @@ test('WorkBuddy gets a recognized manifest and a checked Agent template', t => {
 test('one business source produces both runtimes and preserves shared Manager business bytes', t => {
   const root = fixture(t);
   const first = createOutputs(root);
-  const generic = first.outputs.get('skills/noxinfluencer-v2');
+  const generic = first.outputs.get('skills/noxinfluencer');
   const mcp = first.outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');
   const mcpSpecific = new Set(['references/creator.md', 'references/monitor.md', 'references/campaign-agent-automation.md', 'references/tool-list.md']);
   for (const [path, bytes] of generic) if (path.startsWith('references/') && mcp.has(path) && !mcpSpecific.has(path)) assert.equal(bytes.toString(), mcp.get(path).toString(), path);
@@ -171,7 +173,7 @@ test('one business source produces both runtimes and preserves shared Manager bu
   const path = resolve(root, 'v2/source/noxinfluencer/shared/references/creator.md');
   writeFileSync(path, readFileSync(path)+'\nUse current evidence for this creator decision.\n');
   const next = createOutputs(root);
-  assert.notDeepEqual(next.outputs.get('skills/noxinfluencer-v2'), generic);
+  assert.notDeepEqual(next.outputs.get('skills/noxinfluencer'), generic);
   assert.notDeepEqual(next.outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp'), mcp);
 });
 
@@ -181,7 +183,7 @@ test('CLI adapter changes do not change the fixed MCP artifact', t => {
   const path = resolve(root,'v2/source/noxinfluencer/adapters/cli/files.md');
   writeFileSync(path, readFileSync(path)+'\nPreserve the chosen local destination.\n');
   const next = createOutputs(root);
-  assert.notDeepEqual(first.outputs.get('skills/noxinfluencer-v2'), next.outputs.get('skills/noxinfluencer-v2'));
+  assert.notDeepEqual(first.outputs.get('skills/noxinfluencer'), next.outputs.get('skills/noxinfluencer'));
   assert.notDeepEqual(first.outputs.get('skills/noxinfluencer-cli'), next.outputs.get('skills/noxinfluencer-cli'));
   assert.deepEqual(first.outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp'), next.outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp'));
 });
@@ -190,7 +192,7 @@ test('the fixed CLI Skill reuses shared and CLI files and ships its own entrypoi
   const root = fixture(t);
   const { outputs } = createOutputs(root);
   const cli = outputs.get('skills/noxinfluencer-cli');
-  const universal = outputs.get('skills/noxinfluencer-v2');
+  const universal = outputs.get('skills/noxinfluencer');
   const entrypoint = cli.get('SKILL.md').toString();
   assert.match(entrypoint, /^name: noxinfluencer-cli$/m);
   assert.match(entrypoint, /Use the isolated NoxInfluencer V2 CLI for every NoxInfluencer operation/);
@@ -227,12 +229,12 @@ test('the MCP adapter feeds both packaging targets and stays out of the CLI arti
     writeFileSync(source, readFileSync(source, 'utf8') + '\nShared MCP revision.\n');
   }
   const next = createOutputs(root);
-  for (const path of ['skills/noxinfluencer-v2', 'plugins/noxinfluencer/skills/noxinfluencer-mcp']) {
+  for (const path of ['skills/noxinfluencer', 'plugins/noxinfluencer/skills/noxinfluencer-mcp']) {
     assert.notDeepEqual(next.outputs.get(path), first.outputs.get(path));
     for (const name of ['oauth-and-scopes', 'handoffs', 'tool-execution', 'runtime-mcp']) {
       const guide = next.outputs.get(path).get(`references/${name}.md`);
       assert.match(guide.toString(), /Shared MCP revision/);
-      assert.deepEqual(guide, next.outputs.get('skills/noxinfluencer-v2').get(`references/${name}.md`));
+      assert.deepEqual(guide, next.outputs.get('skills/noxinfluencer').get(`references/${name}.md`));
     }
   }
   assert.deepEqual(next.outputs.get('skills/noxinfluencer-cli'), first.outputs.get('skills/noxinfluencer-cli'));
@@ -249,7 +251,7 @@ test('changes to Manager guidance reach the bundled Manager through its single s
   const path = resolve(root, 'skills/influencer-marketing-manager/SKILL.md');
   writeFileSync(path, readFileSync(path) + '\nShared Manager revision.\n');
   const next = createOutputs(root);
-  assert.deepEqual(next.outputs.get('skills/noxinfluencer-v2'), first.outputs.get('skills/noxinfluencer-v2'));
+  assert.deepEqual(next.outputs.get('skills/noxinfluencer'), first.outputs.get('skills/noxinfluencer'));
   assert.deepEqual(next.outputs.get('skills/noxinfluencer-cli'), first.outputs.get('skills/noxinfluencer-cli'));
   assert.deepEqual(next.outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp'),
     first.outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp'));
@@ -258,21 +260,94 @@ test('changes to Manager guidance reach the bundled Manager through its single s
   assertManagerProductBinding(next.outputs.get('plugins/noxinfluencer/skills/influencer-marketing-manager'), root, 'noxinfluencer-mcp');
 });
 
+const upgradeGuideUrl = 'https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md';
+
+test('README upgrade prompts point to the standalone guide with scoped commands for the published pair', () => {
+  const readme = readFileSync(resolve(repositoryRoot, 'README.md'), 'utf8');
+  const guide = readFileSync(resolve(repositoryRoot, 'UPGRADE.md'), 'utf8');
+  assert.ok(readme.includes('](UPGRADE.md)'));
+  const prompts = [...readme.matchAll(/^```text\r?\n([\s\S]*?)^```/gm)].map(match => match[1].trim())
+    .filter(prompt => prompt.includes('UPGRADE.md'));
+  assert.ok(prompts.length > 0);
+  for (const prompt of prompts) assert.ok(prompt.endsWith(upgradeGuideUrl));
+
+  const commands = [...guide.matchAll(/^npx --yes skills@[\d.]+ (.+)$/gm)].map(match => match[1].trim().split(/\s+/));
+  assert.deepEqual(commands, [
+    ['list', '--json'],
+    ['list', '-g', '--json'],
+    ['check', 'noxinfluencer', 'influencer-marketing-manager', '--source', 'NoxInfluencer/skills', '-p', '--json'],
+    ['add', 'https://github.com/NoxInfluencer/skills', '--skill', 'noxinfluencer', '--skill', 'influencer-marketing-manager', '--agent', '<agent>', '-p', '-y', '--json'],
+    ['remove', 'noxinfluencer-v2', '--agent', '<agent>', '-y', '--json'],
+  ]);
+});
+
+test('both universal entrypoints and the standalone Manager route requested upgrades to the same guide', t => {
+  const root = fixture(t);
+  const { outputs } = createOutputs(root);
+  const entries = new Map(outputs);
+  entries.set('skills/influencer-marketing-manager', readDirectoryFileMap(resolve(root, 'skills/influencer-marketing-manager')));
+  const standalone = new Set(['skills/noxinfluencer', 'skills/noxinfluencer-v2', 'skills/influencer-marketing-manager']);
+  for (const [path, files] of entries) {
+    const entry = files.get('SKILL.md').toString();
+    const description = entry.match(/^description: (.*)$/m)?.[1];
+    if (standalone.has(path)) {
+      assert.match(description, /upgrade this standalone Skill/i, path);
+      assert.equal(entry.split(upgradeGuideUrl).length - 1, 1, path);
+      assert.ok(entry.includes(`](${upgradeGuideUrl})`), path);
+      assert.doesNotMatch(entry, /npx .*skills@/, path);
+      standalone.delete(path);
+    } else {
+      assert.doesNotMatch(entry, /UPGRADE\.md|upgrade this standalone Skill/i, path);
+    }
+  }
+  assert.equal(standalone.size, 0);
+});
+
+test('V2 retains the complete universal runtime and only V2 offers migration', t => {
+  const root = fixture(t);
+  const { outputs } = createOutputs(root);
+  const current = outputs.get('skills/noxinfluencer');
+  const previous = outputs.get('skills/noxinfluencer-v2');
+  assert.deepEqual([...previous.keys()], [...current.keys()]);
+  for (const [path, bytes] of current) {
+    if (path !== 'SKILL.md' && path !== 'skill-build-manifest.json') assert.deepEqual(previous.get(path), bytes, path);
+  }
+  const currentEntry = current.get('SKILL.md').toString();
+  const previousEntry = previous.get('SKILL.md').toString();
+  assert.match(currentEntry, /^name: noxinfluencer$/m);
+  assert.match(previousEntry, /^name: noxinfluencer-v2$/m);
+  assert.doesNotMatch(currentEntry, /noxinfluencer-v2/);
+  const migration = readFileSync(resolve(root, 'v2/source/noxinfluencer/migrate-v2.md'), 'utf8');
+  assert.ok(previousEntry.includes(migration));
+  const body = entry => entry.split('---\n\n').at(-1);
+  assert.equal(body(previousEntry).replace(migration + '\n', ''), body(currentEntry));
+  assert.doesNotMatch(migration, /\bnpx\b/);
+  for (const files of [current, previous]) {
+    const manifest = JSON.parse(files.get('skill-build-manifest.json'));
+    assert.equal(manifest.runtime, 'universal');
+    assert.equal(manifest.source_files.some(record => record.path === 'migrate-v2.md'), files === previous);
+    assert.equal(manifest.output_files.length, files.size - 1);
+  }
+});
+
 test('generated hashes cover actual final bytes and repeated builds are deterministic', t => {
   const root = fixture(t);
   build({ root });
-  const first = readDirectoryFileMap(resolve(root,'skills/noxinfluencer-v2'));
-  const manifest = JSON.parse(first.get('skill-build-manifest.json'));
-  for (const record of manifest.output_files) assert.deepEqual(record, createFileRecord(record.path, first.get(record.path)));
+  const paths = ['skills/noxinfluencer', 'skills/noxinfluencer-v2'];
+  const first = paths.map(path => readDirectoryFileMap(resolve(root, path)));
+  for (const files of first) {
+    const manifest = JSON.parse(files.get('skill-build-manifest.json'));
+    for (const record of manifest.output_files) assert.deepEqual(record, createFileRecord(record.path, files.get(record.path)));
+  }
   build({ root });
-  assert.deepEqual(readDirectoryFileMap(resolve(root,'skills/noxinfluencer-v2')), first);
+  assert.deepEqual(paths.map(path => readDirectoryFileMap(resolve(root, path))), first);
   build({ root, check: true });
 });
 
 test('check mode reports drift without modifying files', t => {
   const root = fixture(t);
   build({ root });
-  const path = resolve(root,'skills/noxinfluencer-v2/SKILL.md');
+  const path = resolve(root,'skills/noxinfluencer/SKILL.md');
   writeFileSync(path, 'drift');
   assert.throws(() => build({ root, check: true }), /drift/);
   assert.equal(readFileSync(path).toString(), 'drift');
@@ -284,7 +359,7 @@ test('invalid snapshot and a broken relative link fail before any output mutatio
   const snapshot = resolve(root,'v2/source/noxinfluencer/snapshots/mcp-tools.json');
   const original = readFileSync(snapshot);
   writeFileSync(snapshot, '{}');
-  const output = resolve(root,'skills/noxinfluencer-v2');
+  const output = resolve(root,'skills/noxinfluencer');
   const first = readDirectoryFileMap(output);
   assert.throws(() => build({ root }));
   assert.deepEqual(readDirectoryFileMap(output), first);
@@ -375,15 +450,19 @@ test('standalone packaging has no source/evals/CLI adapter in the MCP package', 
   assert.deepEqual(first,second);
   assert.deepEqual(before,readFileSync(resolve(root,'v2/dist/noxinfluencer-mcp-plugin.zip')));
   const standalone = readZipEntries(resolve(root,'v2/dist/noxinfluencer-v2.zip'));
-  assert.equal(standalone.has('skills/noxinfluencer-v2/skill-build-manifest.json'), true);
-  assert.doesNotMatch(standalone.get('skills/noxinfluencer-v2/SKILL.md').toString(), /## Campaign presentation|`cua_repl`/);
-  assert.deepEqual(standalone.get('skills/noxinfluencer-v2/references/handoffs.md'),
+  assert.ok([...standalone.keys()].every(path => /^skills\/(noxinfluencer|influencer-marketing-manager)\//.test(path)));
+  for (const name of ['noxinfluencer', 'influencer-marketing-manager']) {
+    assert.ok(standalone.get(`skills/${name}/SKILL.md`).includes(upgradeGuideUrl), name);
+  }
+  assert.equal(standalone.has('skills/noxinfluencer/skill-build-manifest.json'), true);
+  assert.doesNotMatch(standalone.get('skills/noxinfluencer/SKILL.md').toString(), /## Campaign presentation|`cua_repl`/);
+  assert.deepEqual(standalone.get('skills/noxinfluencer/references/handoffs.md'),
     readFileSync(resolve(root, 'v2/source/noxinfluencer/adapters/mcp/handoffs.md')));
   const managerPrefix = 'skills/influencer-marketing-manager/';
   const standaloneManager = new Map([...standalone].filter(([path]) => path.startsWith(managerPrefix))
     .map(([path, bytes]) => [path.slice(managerPrefix.length), bytes]));
   assert.deepEqual(standaloneManager, readDirectoryFileMap(resolve(root, 'skills/influencer-marketing-manager')));
-  assert.match(standaloneManager.get('SKILL.md').toString(), /Otherwise use the `noxinfluencer-v2` product Skill/);
+  assert.match(standaloneManager.get('SKILL.md').toString(), /Otherwise use the `noxinfluencer` product Skill/);
 });
 
 test('snapshot refresh validates before source mutation and leaves generated artifacts for explicit rebuild', t => {
@@ -406,9 +485,13 @@ test('snapshot refresh validates before source mutation and leaves generated art
   build({root,check:true});
 });
 
-test('build preserves legacy product, connector, root README and the shared Manager source', t => {
+test('build replaces the old product and preserves connector, root README and shared Manager source', t => {
   const root=fixture(t);
-  const sentinels=['README.md','skills/noxinfluencer/SKILL.md','connectors/noxinfluencer-cli/cli.json'];
+  const oldProduct = resolve(root, 'skills/noxinfluencer');
+  mkdirSync(resolve(oldProduct, 'references'), { recursive: true });
+  writeFileSync(resolve(oldProduct, 'SKILL.md'), 'old product');
+  writeFileSync(resolve(oldProduct, 'references/obsolete.md'), 'old CLI only');
+  const sentinels=['README.md','connectors/noxinfluencer-cli/cli.json'];
   for (const path of sentinels) {
     const destination=resolve(root,path);
     mkdirSync(dirname(destination),{recursive:true});
@@ -416,6 +499,8 @@ test('build preserves legacy product, connector, root README and the shared Mana
   }
   const manager=readDirectoryFileMap(resolve(root,'skills/influencer-marketing-manager'));
   build({root});
+  assert.deepEqual(readDirectoryFileMap(oldProduct), createOutputs(root).outputs.get('skills/noxinfluencer'));
+  assert.equal(existsSync(resolve(oldProduct, 'references/obsolete.md')), false);
   for (const path of sentinels) assert.equal(readFileSync(resolve(root,path)).toString(),'legacy sentinel '+path);
   assert.deepEqual(readDirectoryFileMap(resolve(root,'skills/influencer-marketing-manager')),manager);
 });

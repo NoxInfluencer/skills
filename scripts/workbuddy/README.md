@@ -28,7 +28,7 @@ Maintain the bilingual listing text and version in [manager/skill-metadata.json]
 
 ## Standalone Product Skill
 
-Build **Nox聚星红人营销** for the WorkBuddy Skills market from the generated [V2 product Skill](../../skills/noxinfluencer-v2/).
+Build **Nox聚星红人营销** for the WorkBuddy Skills market from the generated [product Skill](../../skills/noxinfluencer/). Its packaged references point to the WorkBuddy standalone Manager `noxinfluencer-marketing-manager`.
 
 ```bash
 npm run v2:build

@@ -1,7 +1,9 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { workBuddyOAuthReference } from './markdown.mjs';
+import { skillName as managerSkillName } from './package_manager.mjs';
 import { repositoryRoot, validateSkill } from '../../v2/scripts/build.mjs';
+import { withoutStandaloneUpgrade } from '../../v2/scripts/lib/standalone-upgrade.mjs';
 import { assertNoSymbolicLinkComponents, readDirectoryFileMap } from '../../v2/scripts/lib/canonical-files.mjs';
 import {
   frontmatter, readSkillIcon, readSkillMetadata, requireValue, validateStandaloneEntries, writeStandaloneArchive,
@@ -9,12 +11,12 @@ import {
 
 export const skillName = 'noxinfluencer';
 export const displayName = 'Nox聚星红人营销';
-const sourceSkillName = 'noxinfluencer-v2';
-const sourcePath = `skills/${sourceSkillName}`;
+const sourcePath = `skills/${skillName}`;
 const metadataPath = 'scripts/workbuddy/product/skill-metadata.json';
 const iconSourcePath = 'plugins/noxinfluencer/assets/logo.png';
-const defaultArchive = `dist/${sourceSkillName}-workbuddy.zip`;
-const iconOutput = `dist/${sourceSkillName}-workbuddy-icon.png`;
+// Keep existing upload filenames independent of the source Skill identifier.
+const defaultArchive = 'dist/noxinfluencer-v2-workbuddy.zip';
+const iconOutput = 'dist/noxinfluencer-v2-workbuddy-icon.png';
 const cliContracts = ['cli-package.json', 'campaign-runtime-contract.json'];
 const excluded = new Set(['skill-build-manifest.json', 'scripts/start-codex-oauth.ps1']);
 
@@ -22,8 +24,8 @@ function adaptMarkdown(path, text) {
   switch (path) {
     case 'SKILL.md': {
       const heading = '## Runtime Selection\n\n';
-      requireValue(text.includes(heading), 'V2 Skill is missing its runtime selection section');
-      return text.replace(heading, heading +
+      requireValue(text.includes(heading), 'Product Skill is missing its runtime selection section');
+      return text.replace(/(?<![\w-])influencer-marketing-manager\b/g, managerSkillName).replace(heading, heading +
         'In WorkBuddy, `${CODEBUDDY_SKILL_DIR}` identifies the installed directory of this Skill. Use its absolute path for packaged scripts. If a reference displays the placeholder literally, resolve the path from the active Skill entrypoint before executing the command.\n\n');
     }
     case 'references/oauth-and-scopes.md':
@@ -49,8 +51,8 @@ export function createProductEntries({ root = repositoryRoot } = {}) {
   const metadata = readSkillMetadata(root, metadataPath);
   const files = readDirectoryFileMap(sourceRoot);
   validateSkill(files);
-  const { document, fields, body } = frontmatter(files.get('SKILL.md'), 'V2 SKILL.md');
-  requireValue(fields.name === sourceSkillName, `V2 source Skill name must be ${sourceSkillName}`);
+  const { document, fields, body } = frontmatter(withoutStandaloneUpgrade(files.get('SKILL.md')), 'Product SKILL.md');
+  requireValue(fields.name === skillName, `Source Skill name must be ${skillName}`);
   for (const path of ['references/runtime-mcp.md', 'references/oauth-and-scopes.md',
     'references/runtime-cli.md', 'references/auth.md', 'scripts/nox-cli.mjs', ...cliContracts]) {
     requireValue(files.has(path), `Missing V2 runtime resource: ${path}`);

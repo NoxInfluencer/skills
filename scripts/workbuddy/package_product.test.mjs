@@ -17,7 +17,7 @@ test('WorkBuddy product ZIP keeps the published Skill identity and bundles both 
     assert.ok(contained.startsWith('nox-workbuddy-product-') && !isAbsolute(contained));
     rmSync(root, { recursive: true, force: true });
   });
-  const sourcePath = 'skills/noxinfluencer-v2';
+  const sourcePath = 'skills/noxinfluencer';
   const iconPath = 'plugins/noxinfluencer/assets/logo.png';
   for (const path of [sourcePath, 'scripts/workbuddy/product/skill-metadata.json', iconPath]) {
     const target = resolve(root, path);
@@ -26,7 +26,7 @@ test('WorkBuddy product ZIP keeps the published Skill identity and bundles both 
   }
 
   const original = readDirectoryFileMap(resolve(root, sourcePath));
-  assert.equal(frontmatter(original.get('SKILL.md'), 'V2 source SKILL.md').fields.name, 'noxinfluencer-v2');
+  assert.equal(frontmatter(original.get('SKILL.md'), 'Source SKILL.md').fields.name, 'noxinfluencer');
   const expected = createProductEntries({ root });
   const first = await packageProduct({ root });
   const second = await packageProduct({ root });
@@ -44,6 +44,9 @@ test('WorkBuddy product ZIP keeps the published Skill identity and bundles both 
   }
   const { fields, body } = frontmatter(entries.get(prefix + 'SKILL.md'), 'Packaged V2 SKILL.md');
   assert.equal(fields.name, 'noxinfluencer');
+  assert.doesNotMatch(entries.get(prefix + 'SKILL.md').toString(), /UPGRADE\.md|upgrade this standalone Skill/i);
+  assert.match(body, /`noxinfluencer-marketing-manager`/);
+  assert.doesNotMatch(body, /(?<![\w-])influencer-marketing-manager\b|noxinfluencer-v2/);
   assert.equal(fields.display_name, 'Nox聚星红人营销');
   assert.ok([...entries.keys()].every(path => path.startsWith('noxinfluencer/')));
   assert.match(body, /prefer an already connected official NoxInfluencer provider/);

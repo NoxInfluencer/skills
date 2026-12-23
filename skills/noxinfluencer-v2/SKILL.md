@@ -1,6 +1,6 @@
 ---
 name: noxinfluencer-v2
-description: Operate NoxInfluencer V2 creator and Campaign workflows, including setup and access recovery. Use the available supported CLI or MCP connection selected for this V2 workflow; preserve explicitly selected legacy workflows.
+description: Continue existing NoxInfluencer V2 workflows, handle explicit V2 requests, or help migrate this installation. For new creator and Campaign work, prefer noxinfluencer when installed. V2 remains usable on its own. Handle explicit requests to update or upgrade this standalone Skill.
 ---
 
 # NoxInfluencer
@@ -66,14 +66,26 @@ Read only the references required for the current workflow:
 - Read, normal-write, and high-risk confirmation: `{baseDir}/references/risk-confirmation.md`
 - Cross-platform data availability: `{baseDir}/references/platform-support.md`
 
+## Optional migration from noxinfluencer-v2
+
+Keep V2 usable. Offer migration once, continue normal work without waiting, and respect a decline. For a requested migration, follow the standalone upgrade instructions below.
+
+Retain V2 unless both `noxinfluencer` and `influencer-marketing-manager` are verified in the original scope and removal is authorized. Preserve the CLI cache and login. Use `noxinfluencer` after migration.
+
+## Standalone Skill upgrades
+
+When the user asks to upgrade NoxInfluencer Skills or this Skill (“帮我把这个 Skill 升级到最新版”, “update this skill”), follow the [official upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before runtime setup. If the host already updated one Skill, verify the product and Manager together. If the guide is unavailable, report that and leave the installation intact.
+
+Use this flow only for requested Skill upgrades. Version checks, CLI updates, and changes to campaign data or plans stay in their own workflows.
+
 ## Runtime Selection
 
-This is the V2 product entrypoint. Use the sibling installed `influencer-marketing-manager` for marketing judgment when relevant. That shared Manager does not select a transport or version. Before business execution, return to the currently selected product entrypoint; examples naming the legacy Skill do not change the active V2 workflow. Reuse already loaded rules without recursive handoffs.
+Use the installed `influencer-marketing-manager` for marketing judgment when relevant. The Manager does not select a transport or version. Return to the selected product Skill for business execution. Reuse already loaded rules without recursive handoffs.
 
 Read `{baseDir}/references/setup.md` when installation, connection, or runtime selection is needed. Do not ask a nontechnical customer to choose CLI versus MCP. Select from observed client capabilities, authorized account context, available operations and setup effort. Respect an explicitly selected product or transport. A shell, installed package, provider name or successful authorization alone does not establish business capability.
 
 1. Honor the explicitly selected runtime or retain the runtime and account already selected for the current workflow. If MCP is selected and the connection is not ready, follow `{baseDir}/references/oauth-and-scopes.md`. If CLI is selected and needs setup, follow `{baseDir}/references/auth.md`. Continue through the selected runtime's recovery, including when the other runtime is ready.
-2. For a new workflow with no selected runtime, prefer an already connected official NoxInfluencer provider when its live tools support the requested task for the intended account. Otherwise use the isolated V2 CLI if it is installed, authorized for that account, and its live schema covers the task.
+2. For a new workflow with no selected runtime, prefer an already connected official NoxInfluencer provider when its live tools support the requested task for the intended account. Otherwise use the isolated CLI if it is installed, authorized for that account, and its live schema covers the task.
 3. If neither is ready for the new workflow, follow `{baseDir}/references/setup.md` to choose one available setup path. Prefer MCP when the host can establish the official connection and there is evidence the provider supports the required operation. Choose CLI when its supported installation and operation are the available path. Keep login and approval in the client's normal controls and hold the account task pending until access is ready.
 
 After selecting MCP, read `{baseDir}/references/runtime-mcp.md`. After selecting CLI, read `{baseDir}/references/runtime-cli.md`. The selected runtime determines all tool calls and presentation for the workflow.

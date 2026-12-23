@@ -6,24 +6,42 @@ Use NoxInfluencer with your AI assistant to plan influencer campaigns, research 
 
 Use Node.js and npm to install either Skill or both.
 
-### NoxInfluencer V2
+### NoxInfluencer
 
 Use the product Skill for creator research and NoxInfluencer account operations. It selects the available connection and tools for the current task.
 
 ```bash
-npx skills add https://github.com/NoxInfluencer/skills --skill noxinfluencer-v2
+npx skills add https://github.com/NoxInfluencer/skills --skill noxinfluencer
 ```
 
 ### Influencer Marketing Manager
 
-Use the Manager for marketing strategy, creator selection, partnership decisions, and SOPs. For account operations, it uses the product Skill already selected for the task or defaults to `noxinfluencer-v2`.
+Use the Manager for marketing strategy, creator selection, partnership decisions, and SOPs. For account operations, it uses the product Skill already selected for the task or defaults to `noxinfluencer`.
 
 ```bash
 npx skills add https://github.com/NoxInfluencer/skills --skill influencer-marketing-manager
 ```
 
 See [agent-specific commands](#select-an-agent) to choose an installation target.
-For local installation, use the complete [V2 Skill directory](skills/noxinfluencer-v2/) or [Manager Skill directory](skills/influencer-marketing-manager/).
+For local installation, use the complete [NoxInfluencer Skill directory](skills/noxinfluencer/) or [Manager Skill directory](skills/influencer-marketing-manager/).
+
+## Upgrade Standalone Skills
+
+Already using `noxinfluencer` or `noxinfluencer-v2`? Ask your agent to follow the [upgrade guide](UPGRADE.md) to update the product Skill and Manager together. You can keep using V2. The agent verifies both current Skills before offering to remove it.
+
+With the Skill selected, you can simply ask “Update this Skill to the latest version” or “帮我把这个 Skill 升级到最新版”. Older installations may only update the selected Skill. If your agent stops there, use either request below to verify and complete the upgrade.
+
+```text
+Please upgrade my NoxInfluencer Skills to the latest version using the official guide below.
+
+https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md
+```
+
+```text
+请按照以下官方升级指南，帮我将 NoxInfluencer Skills 升级至最新版本。
+
+https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md
+```
 
 ## Connect Your Account
 
@@ -62,15 +80,15 @@ TikTok Shop Creator Marketplace discovery, private messages, and target invitati
 Add `--agent` to either standalone install command. Supported examples include `codex`, `claude-code`, `cursor`, `openclaw`, and `grok`. Add `-g` for a user-level installation across projects.
 
 ```bash
-npx skills add https://github.com/NoxInfluencer/skills --skill noxinfluencer-v2 --agent codex
+npx skills add https://github.com/NoxInfluencer/skills --skill noxinfluencer --agent codex
 ```
 
 #### Grok Build standalone Skills
 
-**V2 product Skill**
+**Product Skill**
 
 ```bash
-npx skills add https://github.com/NoxInfluencer/skills --skill noxinfluencer-v2 --agent grok -g
+npx skills add https://github.com/NoxInfluencer/skills --skill noxinfluencer --agent grok -g
 ```
 
 **Manager Skill**
@@ -127,16 +145,16 @@ Your client needs support for remote HTTP MCP servers and OAuth.
 ## Hermes Skills Hub
 
 ```bash
-hermes skills install skills-sh/noxinfluencer/skills/noxinfluencer-v2
+hermes skills install skills-sh/noxinfluencer/skills/noxinfluencer
 ```
 
-To inspect the Skill first, run `hermes skills inspect skills-sh/noxinfluencer/skills/noxinfluencer-v2`.
+To inspect the Skill first, run `hermes skills inspect skills-sh/noxinfluencer/skills/noxinfluencer`.
 
 ## Resources
 
 - **NoxInfluencer** [Official website](https://www.noxinfluencer.com/) · [Sign up](https://www.noxinfluencer.com/signup?userType=brand&service=%2Fskills%2Fdashboard&utm_source=skill&utm_medium=cli) · [注册账号](https://cn.noxinfluencer.com/signup?userType=brand&service=%2Fskills%2Fdashboard&utm_source=skill&utm_medium=cli) · [Skills dashboard](https://www.noxinfluencer.com/skills/dashboard?utm_source=skill&utm_medium=cli) · [Skills 控制台](https://cn.noxinfluencer.com/skills/dashboard?utm_source=skill&utm_medium=cli)
 - [NoxInfluencer Skills](https://www.noxinfluencer.com/skills) · [Nox 聚星 Skills](https://cn.noxinfluencer.com/skills)
-- **Skill directories** [skills.sh](https://www.skills.sh/noxinfluencer/skills/noxinfluencer-v2) · [ClawHub](https://clawhub.ai/noxinfluencer/skills/nox-influencer-marketing)
+- **Skill directories** [skills.sh](https://www.skills.sh/noxinfluencer/skills/noxinfluencer) · [ClawHub](https://clawhub.ai/noxinfluencer/skills/nox-influencer-marketing)
 - **Setup and maintenance** [Plugin guide](plugins/noxinfluencer/README.md) · [V2 build and self-test](v2/README.md) · [WorkBuddy packaging](scripts/workbuddy/README.md)
 - **WorkBuddy** [Marketing Expert](scripts/workbuddy/README.md#expert)
 

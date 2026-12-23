@@ -2,12 +2,15 @@ name: V2 skills and plugin
 on:
   pull_request:
     paths:
+      - 'README.md'
+      - 'UPGRADE.md'
       - 'v2/**'
       - 'plugins/noxinfluencer/**'
       - '.cursor-plugin/**'
       - '.grok-plugin/**'
       - '.workbuddy-plugin/**'
       - 'skills/influencer-marketing-manager/**'
+      - 'skills/noxinfluencer/**'
       - 'skills/noxinfluencer-v2/**'
       - 'skills/noxinfluencer-cli/**'
       - 'connectors/noxinfluencer-cli/**'

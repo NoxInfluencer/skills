@@ -15,7 +15,7 @@ function markdownSection(markdown, heading) {
 test('MCP advertised tools exactly match the checked catalog and omit unsupported domain routes', () => {
   const { outputs } = createOutputs();
   const mcp = outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');
-  const universal = outputs.get('skills/noxinfluencer-v2');
+  const universal = outputs.get('skills/noxinfluencer');
   const tools = JSON.parse(readFileSync(resolve(repositoryRoot, 'v2/source/noxinfluencer/snapshots/mcp-tools.json'))).items;
   const index = mcp.get('references/tool-list.md').toString();
   const listed = [...index.matchAll(/^- `([^`]+)`$/gm)].map(match => match[1]);
@@ -71,7 +71,7 @@ test('MCP advertised tools exactly match the checked catalog and omit unsupporte
 test('plugin and universal Skills ship the same MCP rules', () => {
   const { outputs } = createOutputs();
   const plugin = outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');
-  const universal = outputs.get('skills/noxinfluencer-v2');
+  const universal = outputs.get('skills/noxinfluencer');
   for (const name of ['handoffs', 'mcp-host-runtime', 'tool-execution', 'runtime-mcp', 'campaign-agent-automation-mcp',
     'files-and-exports-mcp', 'product-overview-mcp', 'quota-pricing-dispute-feedback-mcp']) {
     const path = `references/${name}.md`;
@@ -89,7 +89,7 @@ test('plugin and universal Skills ship the same MCP rules', () => {
   assert.match(selection, /If CLI is selected and needs setup, follow .*references\/auth\.md/);
   assert.match(selection, /Continue through the selected runtime's recovery, including when the other runtime is ready/);
   assert.match(selection, /For a new workflow with no selected runtime/);
-  assert.match(selection, /isolated V2 CLI if it is installed, authorized for that account, and its live schema covers the task/);
+  assert.match(selection, /isolated CLI if it is installed, authorized for that account, and its live schema covers the task/);
   assert.match(auth, /successful exit and explicit login-success result mean authorization succeeded/);
   assert.match(auth, /do not assume launching a separate login process refreshed the active task/);
   assert.match(auth, /resume the retained original operation immediately/);
@@ -175,7 +175,7 @@ test('all MCP page routes try a declared read-only Handoff before reporting a mi
 test('business-page gate preserves current Handoff reuse and separate OAuth, download, evidence and standalone workflows', () => {
   const { outputs } = createOutputs();
   const plugin = outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');
-  const universal = outputs.get('skills/noxinfluencer-v2');
+  const universal = outputs.get('skills/noxinfluencer');
   const policy = markdownSection(plugin.get('references/handoffs.md').toString(), '## Business page opening');
   assert.match(policy, /valid Handoff already returned with the current business result for this account and target\. Do not make a redundant MCP call/);
   assert.match(policy, /Reuse an exact matching view only when trusted host information confirms the current conversation, authorized account and destination/);
@@ -245,7 +245,7 @@ test('Campaign read-only Handoff examples preserve the requested view', () => {
 
 test('invitation drafting guidance protects internal names across chat and saved copy', () => {
   const { outputs } = createOutputs();
-  for (const entry of ['skills/noxinfluencer-v2', 'skills/noxinfluencer-cli', 'plugins/noxinfluencer/skills/noxinfluencer-mcp']) {
+  for (const entry of ['skills/noxinfluencer', 'skills/noxinfluencer-cli', 'plugins/noxinfluencer/skills/noxinfluencer-mcp']) {
     const guide = outputs.get(entry).get('references/campaign-invitation-management.md').toString();
     assert.match(guide, /creator-facing subject or body.*draft shown only in chat.*omit the internal name and any translation or paraphrase/);
     assert.match(guide, /conversation history, or an earlier draft/);
@@ -259,7 +259,7 @@ test('invitation drafting guidance protects internal names across chat and saved
 test('Campaign references delegate presentation to the selected runtime', () => {
   const { outputs } = createOutputs();
   const plugin = outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');
-  const universal = outputs.get('skills/noxinfluencer-v2');
+  const universal = outputs.get('skills/noxinfluencer');
   const runtime = plugin.get('references/runtime-mcp.md').toString();
   assert.ok(plugin.get('SKILL.md').toString().includes(runtime));
   const obsoleteOpeningRules = /turn terminal|terminal-triggered|host turn ends|page-load receipt|render receipt|verified native (?:host|Handoff) action|structured (?:workbench|status interface)|authorized workspace context interface|SaaS Campaign workspace after the final answer|workspace navigation guidance for the page link|Open a page only when the user asks/i;
@@ -304,7 +304,7 @@ test('MCP and CLI preserve default confirmation and require explicit opt-in for 
   const { outputs } = createOutputs();
   const plugin = outputs.get('plugins/noxinfluencer/skills/noxinfluencer-mcp');
   const cli = outputs.get('skills/noxinfluencer-cli');
-  const universal = outputs.get('skills/noxinfluencer-v2');
+  const universal = outputs.get('skills/noxinfluencer');
   const policyPath = 'references/risk-confirmation.md';
   const policy = readFileSync(resolve(repositoryRoot, `v2/source/noxinfluencer/shared/${policyPath}`));
   const normalWrite = markdownSection(policy.toString(), '## Normal Write');

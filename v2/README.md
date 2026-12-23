@@ -1,23 +1,24 @@
 # NoxInfluencer V2 maintenance and self-test
 
-V2 is maintained on this repository's `main` branch. The one-time source migration is recorded in `migration.json`. Builds, tests and packaging work offline. Only the explicit MCP comparison and sync commands read a local server checkout. The repository-root README and legacy `skills/noxinfluencer`, Connector and Expert remain their existing installation entrypoints during this self-test. Directory visibility is not an access restriction.
+V2 is maintained on this repository's `main` branch. The one-time source migration is recorded in `migration.json`. Builds, tests and packaging work offline. Only the explicit MCP comparison and sync commands read a local server checkout. The stable standalone product is generated under `skills/noxinfluencer/`. Keep `skills/noxinfluencer-v2/` available for existing installations.
 
 ## Source and generated outputs
 
 | Maintain here | Generated result |
 | --- | --- |
 | `v2/source/noxinfluencer/shared/` | Business guidance reused by the universal Skill, CLI Skill, and MCP plugin |
-| `v2/source/noxinfluencer/universal.md`, `setup.md`, `adapters/cli/`, `adapters/mcp/` | `skills/noxinfluencer-v2/`, with on-demand CLI/MCP adaptation |
+| `v2/source/noxinfluencer/universal.md`, `setup.md`, `adapters/cli/`, `adapters/mcp/` | `skills/noxinfluencer/`, with on-demand CLI/MCP adaptation |
+| Same universal sources plus `v2/source/noxinfluencer/migrate-v2.md` | `skills/noxinfluencer-v2/`, with the same runtimes and optional migration instructions |
 | Shared source, `v2/source/noxinfluencer/cli.md` and `adapters/cli/` | `skills/noxinfluencer-cli/`, with a fixed CLI route |
 | Shared source and `adapters/mcp/` | `plugins/noxinfluencer/skills/noxinfluencer-mcp/`, fixed to MCP |
 | `adapters/mcp/` and `adapters/cli/` | Shared execution rules for the corresponding runtime in every generated Skill that includes it |
 | `adapters/mcp/workbuddy-expert-agent.md` | `plugins/noxinfluencer/.workbuddy-plugin/expert-agent.md.tmpl`, the Agent body template consumed by the Expert packager |
-| Existing `skills/influencer-marketing-manager/` | Shared Manager guidance with `noxinfluencer-v2` as the default product Skill |
+| Existing `skills/influencer-marketing-manager/` | Shared Manager guidance with `noxinfluencer` as the default product Skill |
 | Versioned public contracts in `snapshots/`, `capabilities/`, `versions.yaml` | Validated schemas, package identity, runtime evidence and file hashes |
 
-Maintain transport rules in `adapters/cli/` and `adapters/mcp/`. The universal Skill alone selects between the two runtimes. The fixed CLI and MCP Skills each assemble one runtime. Both MCP entrypoints follow the same [Handoff rules](source/noxinfluencer/adapters/mcp/handoffs.md). Build uses `adapters/mcp/workbuddy-expert-agent.md` to generate the WorkBuddy Expert template. Maintain Manager's collaboration rules in its own Skill. The universal ZIP uses the shared Manager, which defaults to `noxinfluencer-v2`. The plugin build binds its copy to `noxinfluencer-mcp`. WorkBuddy Expert packaging binds the plugin copy to `noxinfluencer-plugin`, and WorkBuddy standalone Manager packaging uses `noxinfluencer`.
+Maintain transport rules in `adapters/cli/` and `adapters/mcp/`. The universal Skill alone selects between the two runtimes. The fixed CLI and MCP Skills each assemble one runtime. All MCP entrypoints follow the same [Handoff rules](source/noxinfluencer/adapters/mcp/handoffs.md). Build uses `adapters/mcp/workbuddy-expert-agent.md` to generate the WorkBuddy Expert template. Maintain Manager's collaboration rules in its own Skill. The universal ZIP uses the shared Manager, which defaults to `noxinfluencer`. The plugin build binds its copy to `noxinfluencer-mcp`. WorkBuddy Expert packaging binds the plugin copy to `noxinfluencer-plugin`, and WorkBuddy standalone Manager packaging uses `noxinfluencer`.
 
-WorkBuddy's repository-root `.workbuddy-plugin/marketplace.json` points to the same `plugins/noxinfluencer/` directory as the other plugin channels. The build generates its `.workbuddy-plugin/plugin.json` from the common manifest. Both MCP-capable Skills ship the same [MCP authorization guide](source/noxinfluencer/adapters/mcp/oauth-and-scopes.md). WorkBuddy packages select the common setup, the WorkBuddy route, and the shared recovery rules from the generated guide in their respective source Skill.
+WorkBuddy's repository-root `.workbuddy-plugin/marketplace.json` points to the same `plugins/noxinfluencer/` directory as the other plugin channels. The build generates its `.workbuddy-plugin/plugin.json` from the common manifest. All MCP-capable Skills ship the same [MCP authorization guide](source/noxinfluencer/adapters/mcp/oauth-and-scopes.md). WorkBuddy packages select the common setup, the WorkBuddy route, and the shared recovery rules from the generated guide in their respective source Skill.
 
 The build generates the Cursor and Grok Bot marketplace index at `.cursor-plugin/marketplace.json` and the plugin manifest at `plugins/noxinfluencer/.cursor-plugin/plugin.json`. Both use the shared metadata in `plugins/noxinfluencer/.plugin/plugin.json` and the plugin version in `versions.yaml`. The manifest explicitly points to the existing `./.mcp.json` and `./skills/` under the plugin directory. Use the Git repository for this channel. The standalone ZIP omits both marketplace files.
 
@@ -39,11 +40,19 @@ For a ChatGPT directory release, follow the [ChatGPT packaging guide](../scripts
 
 ## Self-test installation
 
-Use the `main` branch of this repository. In a separate client test profile, select `noxinfluencer-v2` by name or install the complete `skills/noxinfluencer-v2/` directory with the client's local Skill installer. Add `influencer-marketing-manager` when testing collaboration with the Manager. The offline `noxinfluencer-v2.zip` includes both Skill directories.
+In a separate client test profile, install the complete `skills/noxinfluencer/` and `skills/influencer-marketing-manager/` directories. The offline `noxinfluencer-v2.zip` retains its archive filename and contains these two Skills. Test `skills/noxinfluencer-v2/` separately for continued operation, migration on request, and retention of V2 if either new Skill fails verification.
+
+### Natural-language upgrade checks after release
+
+Confirm the [published guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) matches the release. Use fresh profiles with the original product alone, V2 alone, and V2 with Manager. Select the installed Skill and ask “帮我把这个 Skill 升级到最新版” without supplying the guide URL. Also try “Update this skill” with the standalone Manager selected.
+
+Record whether the client loaded the guide on the first request or stopped after updating just one name. In the latter case, reload Skills and repeat the request. Check both installed Skills and their scope. Test declining V2 removal separately from approving it. A version-only question or a request to update a marketing plan should leave the installation untouched.
+
+### Runtime checks
 
 The universal Skill chooses from the client's real capabilities, account context and task requirements. Only its selected runtime reference is loaded. A plugin installation already chooses MCP and must not install or fall back to a CLI. Actual user authorization and operating-system approvals remain in normal client controls.
 
-To test the fixed CLI route, select `noxinfluencer-cli` by name or install the complete `skills/noxinfluencer-cli/` directory. Both standalone V2 Skills use the same isolated CLI installation and schema verification. Run these commands from the installed Skill directory.
+To test the fixed CLI route, select `noxinfluencer-cli` by name or install the complete `skills/noxinfluencer-cli/` directory. The fixed CLI and both universal entrypoints share the isolated CLI installation and login configuration. Run these commands from the installed Skill directory.
 
 ```sh
 node scripts/nox-cli.mjs --install
@@ -106,10 +115,10 @@ Keep the legacy CLI/server contracts compatible while legacy clients remain inst
 
 Structural validation, unit tests, ZIP checks and local CLI schema verification are offline evidence. Record separate evidence for model decisions, actual client installation, authorized account identity, live tool/schema availability, file transfer and business readback before rollout. The production endpoint configuration alone does not establish that every snapshotted tool or OAuth scope is deployed.
 
-After acceptance, replacing the legacy default is a separate change to the stable `skills/noxinfluencer` artifact, installer references and relevant channel packages. Changing README text alone does not update existing installations.
+Existing users receive the new files when they update their installed Skill. Verify both current Skills before removing any compatibility entrypoint. Keep the shared CLI cache and saved login configuration intact.
 
-## Keeping legacy and V2 guidance aligned
+## Maintaining both universal entrypoints
 
-Review changes to `skills/noxinfluencer/` and its evaluation cases for applicability to V2. Put shared business semantics in `source/noxinfluencer/shared/`, command syntax in the CLI adapter, and MCP-specific behavior in the MCP/plugin adapters. Rebuild the generated Skills after syncing applicable guidance. Manager continues to have one shared source.
+Put shared business semantics in `source/noxinfluencer/shared/`, command syntax in the CLI adapter, and MCP-specific behavior in the MCP adapter. Rebuild both generated entrypoints together. Maintain the standalone upgrade procedure in [UPGRADE.md](../UPGRADE.md). Keep the optional V2 invitation and fallback in `source/noxinfluencer/migrate-v2.md` and the Manager collaboration rules in the shared Manager source.
 
 The [reconciliation record](evals/upstream-sync-2026-11-17.md) identifies the reviewed baseline and retained branch changes. [Creator metric cases](evals/creator-metrics.md) reuse the legacy prompts for both V2 runtimes. Record semantic observations separately from build/schema checks.

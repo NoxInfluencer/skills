@@ -1,68 +1,44 @@
 # Platform Support
 
-NoxInfluencer skills support three platforms. Each has some data availability differences.
+NoxInfluencer supports YouTube, TikTok, and Instagram. Data depth differs by platform and by creator.
 
-## Supported Platforms
-
-| Platform | `--platform` value | Creator ID prefix byte |
-|----------|-------------------|----------------------|
-| YouTube | `youtube` | `0x01` |
-| TikTok | `tiktok` | `0x02` |
-| Instagram | `instagram` | `0x03` |
-
-## Data Availability by Platform
-
-| Data Dimension | YouTube | TikTok | Instagram |
-|----------------|---------|--------|-----------|
-| Search | Full | Full | Full |
-| Profile overview | Full | Full | Full |
-| NoxScore | Full | Full | Full |
+| Data dimension | YouTube | TikTok | Instagram |
+| --- | --- | --- | --- |
+| Creator search and profile | Full | Full | Full |
 | Audience demographics | Full | Full | Partial |
 | Audience authenticity | Full | Full | Limited |
-| Content tags | Full | Full | Full |
-| Recent content | Full | Full | Full (posts, reels, pics) |
-| Cooperation detail | Full | Partial | Partial |
+| Content and tags | Full | Full | Full |
+| Cooperation evidence | Full | Partial | Partial |
 | Brand partnerships | Full | Partial | Limited |
-| Pricing data | Full | Partial | Limited |
-| Contact/email | Available | Available | Available |
+| Pricing evidence | Full | Partial | Limited |
+| Visible contacts when available | Supported | Supported | Supported |
 | Video monitoring | Full | Full | Full |
-| Brand monitor product signals | YouTube only | Not supported | Not supported |
+| Brand product signals | YouTube only | Not supported | Not supported |
 
-## Content Type Splits
+YouTube distinguishes long-form content and Shorts. TikTok content is primarily short-form. Instagram may separate posts, Reels, and pictures. Compare performance within an appropriate platform and content type.
 
-Different platforms have different content types that affect performance metrics:
+## Profile Performance Samples
 
-- **YouTube**: `normal` (long-form) vs. `shorts`
-- **TikTok**: All content treated as short-form
-- **Instagram**: `posts`, `reels`, `pics` — metrics may be split by type
-
-## Platform-Specific Notes
-
-### Profile Performance Samples
-
-`creator profile --detail` currently uses the latest 10 contents. It returns the SaaS overview metrics when available:
+Detailed creator profiles currently use the latest 10 contents and return SaaS overview metrics when available. Follow the counts in the actual result when fewer contents are available.
 
 | Field | Interpretation |
 | --- | --- |
 | `avg_views`, `median_views` | Mean and median of the creator's playback sample. |
-| `wave` | Sample standard deviation divided by mean views. For example, `0.3781` displays as 37.81%; a larger value means greater variation across contents. Null is unavailable, not zero. |
-| `avg_views_change_ratio` | Change ratio supplied by SaaS; `-0.2783` means a 27.83% decrease. |
-| `avg_views_level`, `wave_level` | SaaS metric ratings; interpret with the corresponding metric, not as creator-fit conclusions. |
-| `avg_views_benchmark`, `wave_benchmark` | Peer reference ranges, medians, means, and ranking ratios. These describe peers, not the creator's own content sample. |
+| `wave` | Sample standard deviation divided by mean views. `0.3781` is 37.81% fluctuation, not a share of videos. Null is unavailable, not zero. |
+| `avg_views_change_ratio` | SaaS change ratio; `-0.2783` means a 27.83% decrease. |
+| `avg_views_level`, `wave_level` | SaaS ratings for their respective metrics, not overall creator-fit conclusions. |
+| `avg_views_benchmark`, `wave_benchmark` | Peer reference ranges, medians, means and ranking ratios, distinct from the creator's own sample. |
 
-YouTube detail splits the same sample into long videos and Shorts. Use `normal_count` and `shorts_count` to explain `avg_views_normal/shorts` and `wave_normal/shorts`: a sample with 7 long videos and 3 Shorts is not an independent latest-10 sample for each format. Search fields with the same names come from the search index and may differ in sample or freshness. Do not replace a search filter value with a profile-detail value.
+YouTube splits the same detail sample into long videos and Shorts. Use `normal_count` and `shorts_count` when interpreting `avg_views_normal/shorts` and `wave_normal/shorts`. Seven long videos and three Shorts in a ten-content sample are not independent latest-ten samples for each format. Search fields with the same names are index snapshots and can differ in sample or freshness.
 
-Instagram detail first takes the latest 10 mixed contents, then computes playback mean, median, and fluctuation from the Reels with available playback data. Image posts do not supply Reels playback evidence. Report `posts_count`, `reels_count`, and `pics_count`; one Reel among nine image posts means the playback mean describes that one Reel. Do not describe it as the mean of 10 Reels or divide the Reel views by all 10 posts. The `wave` value may be null when the playback sample is too small.
+Instagram takes the latest 10 mixed contents, then computes playback mean, median and fluctuation from Reels with available playback data. Image posts do not supply Reels playback evidence. Report `posts_count`, `reels_count` and `pics_count` when available. One Reel among nine image posts means the playback average describes that Reel; do not call it a ten-Reel average or divide its views by all ten posts. Fluctuation can be null when the playback sample is too small.
 
-Medians and fluctuation are detail outputs; current creator search has no dedicated median/fluctuation filters. Use only the range/type controls exposed by the relevant command's runtime schema.
+Medians and fluctuation are detail outputs, not dedicated creator-search filters. Use only controls exposed by the current runtime schema; preserve missing evidence without automatically adding paid detail reads. Search threshold interpretation is in `{baseDir}/references/creator.md`.
 
-### Availability and Identity
+## Availability And Identity
 
-- **Null fields**: Some fields may return `null` on certain platforms. This is expected behavior, not a data error. Skills should explain that the value may be unavailable for that platform rather than treating it as a failure.
-- **Creator identity fields**: All creator read responses include `creator_id`, `creator_name`, `channel_handle`, `channel_url`, and `social_media`. `channel_url` and `social_media` are enhancement data and may still be empty on some creators or platforms.
-- **Audience data**: Instagram audience data may be less granular than YouTube or TikTok.
-- **Cooperation data**: Pricing and communication metrics are most complete on YouTube. TikTok and Instagram may have partial or no pricing data.
-- **Creator IDs**: Creator search returns the encrypted token as `data.items[].id`; creator read responses return it as `data.creator_id`. Both are stable opaque identifiers generated from the platform and platform-side channel ID, not database record IDs. The same creator always produces the same token. Reuse it directly without decryption or reconstruction.
-- **Direct selectors**: The first creator read call may use `--url` or `--platform --channel-id`. Once a response returns `data.creator_id`, switch to that token for follow-up calls.
-- **Monitor task identity**: `monitor add-task` and `monitor tasks` may also expose `creator_id`, `creator_name`, `channel_handle`, and `channel_url`. Treat these as best-effort task metadata; nullable fields are not a hard failure.
-- **Brand monitor product signals**: Product publication, category, SOV, TAE, PP, promotion matrix, and promotion distinction commands currently support YouTube only. For TikTok or Instagram brand questions, use non-product brand monitor reads or asset lists when schema permits.
+Null or absent platform-limited fields are not automatically errors. State that the dimension is unavailable or partial and narrow the conclusion. Do not convert missing pricing, audience, cooperation, or contact evidence into a zero value.
+
+Creator and brand identities are opaque. Preserve returned identities across follow-up work without decoding platform prefix data. Direct URLs or channel identifiers may help locate an initial creator, but subsequent work should use the returned stable identity.
+
+Monitoring task identity fields are best-effort metadata. A missing display name, handle, or channel URL does not invalidate an otherwise valid tracked task.

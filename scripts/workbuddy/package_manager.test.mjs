@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'yaml';
 import { createManagerEntries, packageManager, validateManagerEntries } from './package_manager.mjs';
 import { readZipEntries } from '../../v2/tests/helpers/zip-reader.mjs';
+import { withoutStandaloneUpgrade } from '../../v2/scripts/lib/standalone-upgrade.mjs';
 
 const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const sourcePath = 'skills/influencer-marketing-manager';
@@ -101,10 +102,11 @@ test('standalone WorkBuddy packages the shared Manager guidance with metadata an
   assert.deepEqual(assembled.icon, iconBefore);
   assertPngIcon(assembled.icon);
   assert.equal(frontmatter(sourceAfter.get('SKILL.md')).fields.name, 'influencer-marketing-manager');
-  assert.equal(frontmatter(assembled.entries.get(entrypoint)).fields.description,
-    frontmatter(sourceBefore.get('SKILL.md')).fields.description);
-  assert.equal(frontmatter(assembled.entries.get(entrypoint)).body,
-    adaptedText(Buffer.from(frontmatter(sourceBefore.get('SKILL.md')).body)));
+  const expected = frontmatter(withoutStandaloneUpgrade(sourceBefore.get('SKILL.md')));
+  const packaged = frontmatter(assembled.entries.get(entrypoint));
+  assert.equal(packaged.fields.description, expected.fields.description);
+  assert.equal(packaged.body, adaptedText(Buffer.from(expected.body)));
+  assert.doesNotMatch(assembled.entries.get(entrypoint).toString(), /UPGRADE\.md|upgrade this standalone Skill/i);
   assert.equal(assembled.entries.size, sourceBefore.size);
   for (const [path, bytes] of sourceBefore) {
     if (path === 'SKILL.md') continue;
@@ -184,7 +186,7 @@ test('WorkBuddy adapts a valid Skill-root reference without rewriting normal Mar
   writeFileSync(path, source);
   const { entries } = createManagerEntries({ root });
   const body = frontmatter(entries.get(entrypoint)).body;
-  assert.equal(body, adaptedText(Buffer.from(frontmatter(Buffer.from(source)).body)));
+  assert.equal(body, adaptedText(Buffer.from(frontmatter(withoutStandaloneUpgrade(Buffer.from(source))).body)));
   assert.match(body, /@references\/playbook\.md/);
   assert.match(body, /\]\(references\/playbook\.md#/);
   assert.equal(readFileSync(path).toString(), source);

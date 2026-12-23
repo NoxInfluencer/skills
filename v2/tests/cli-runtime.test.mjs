@@ -86,7 +86,7 @@ test('campaign schema is reusable from a pipe and stays raw when redirected or u
   fakePackage(paths.installation);
   const data = JSON.stringify([{command:'creator search', description:'x'.repeat(1200000)}]);
   writeFileSync(resolveInstalled(paths.installation, contract), "console.log(JSON.stringify([{command:'creator search',description:'x'.repeat(1200000)}]))");
-  const launcher = fileURLToPath(new URL('../../skills/noxinfluencer-v2/scripts/nox-cli.mjs', import.meta.url));
+  const launcher = fileURLToPath(new URL('../../skills/noxinfluencer/scripts/nox-cli.mjs', import.meta.url));
   const env = {...process.env, LOCALAPPDATA:directory, XDG_CACHE_HOME:directory, TMPDIR:directory, TEMP:directory,
     TMP:directory, NOXINFLUENCER_CAMPAIGN_ID:'1', NOX_RESULT_TOKEN:''};
   const run = (stdout, settings) => spawnSync(process.execPath, [launcher, 'schema', '--all'], {

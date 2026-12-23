@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repositoryRoot, validateSkill } from '../../v2/scripts/build.mjs';
+import { withoutStandaloneUpgrade } from '../../v2/scripts/lib/standalone-upgrade.mjs';
 import { assertNoSymbolicLinkComponents, readDirectoryFileMap } from '../../v2/scripts/lib/canonical-files.mjs';
 import {
   frontmatter, readSkillIcon, readSkillMetadata, requireValue, validateStandaloneEntries, writeStandaloneArchive,
@@ -33,7 +34,7 @@ export function createManagerEntries({ root = repositoryRoot } = {}) {
   const metadata = readSkillMetadata(root, metadataPath);
   const files = readDirectoryFileMap(sourceRoot);
   validateSkill(files);
-  const { document, fields, body } = frontmatter(files.get('SKILL.md'), 'Shared Manager SKILL.md');
+  const { document, fields, body } = frontmatter(withoutStandaloneUpgrade(files.get('SKILL.md')), 'Shared Manager SKILL.md');
   requireValue(fields.name === sourceName, `Shared Manager name must remain ${sourceName}`);
   requireValue(typeof fields.description === 'string' && fields.description.trim(), 'Shared Manager requires its routing description');
   for (const [key, value] of Object.entries(metadata)) document.set(key, value);

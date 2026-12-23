@@ -17,8 +17,8 @@ const maxCanonicalFileCount = 256;
 const maxCanonicalAggregateBytes = 8 * 1024 * 1024;
 const maxCanonicalDirectoryEntries = 512;
 const maxCanonicalDirectoryDepth = 16;
-// Four Skill directories, eight plugin configuration files and one build manifest.
-const maxAtomicTargets = 13;
+// Five Skill directories, eight plugin configuration files and one build manifest.
+const maxAtomicTargets = 14;
 
 function fail(message) {
   throw new Error(message);

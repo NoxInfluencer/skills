@@ -7,6 +7,7 @@ import { validateCapabilityRegistry } from './lib/capability-registry.mjs';
 import { validateSharedSemanticSource, validateAssembledMarkdown } from './lib/semantic-source.mjs';
 import { renderMcpToolReferences } from './lib/mcp-tool-references.mjs';
 import { bindManagerProductSkill } from './lib/manager-skill.mjs';
+import { upgradeTrigger, withoutStandaloneUpgrade } from './lib/standalone-upgrade.mjs';
 import { readDirectoryFileMap, readCanonicalTextFile, assertNoSymbolicLinkComponents,
   assertSafeRelativePath, createFileRecord, replaceTargetsAtomically } from './lib/canonical-files.mjs';
 
@@ -14,14 +15,21 @@ export const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta
 const sourcePath = 'v2/source/noxinfluencer';
 const mcpBuildManifestPath = 'v2/dist/noxinfluencer-mcp.skill-build-manifest.json';
 const expertAgentPath = 'adapters/mcp/workbuddy-expert-agent.md';
+const universalSkill = {
+  mode: 'universal',
+  outputPath: 'skills/noxinfluencer',
+  corePath: 'shared/core.md',
+  runtimePath: 'universal.md',
+  adapters: ['cli', 'mcp'],
+  description: `Use NoxInfluencer for creator discovery, outreach, Campaigns, monitoring, exports and account operations. Select the supported CLI or MCP connection for the task, including setup and access recovery. ${upgradeTrigger}`,
+};
 const productSkills = [
+  universalSkill,
   {
-    mode: 'universal',
+    ...universalSkill,
     outputPath: 'skills/noxinfluencer-v2',
-    corePath: 'shared/core.md',
-    runtimePath: 'universal.md',
-    adapters: ['cli', 'mcp'],
-    description: 'Operate NoxInfluencer V2 creator and Campaign workflows, including setup and access recovery. Use the available supported CLI or MCP connection selected for this V2 workflow; preserve explicitly selected legacy workflows.',
+    migrationPath: 'migrate-v2.md',
+    description: `Continue existing NoxInfluencer V2 workflows, handle explicit V2 requests, or help migrate this installation. For new creator and Campaign work, prefer noxinfluencer when installed. V2 remains usable on its own. ${upgradeTrigger}`,
   },
   {
     mode: 'cli',
@@ -94,7 +102,7 @@ export function createOutputs(root = repositoryRoot) {
   let mcpBuildManifest;
   const read = path => sourceFiles.get(path) ?? (() => { throw new Error(`Missing source: ${path}`); })();
   const cliVersion = contracts.snapshots.get('cli-schema').version;
-  for (const { mode, outputPath, corePath, runtimePath, adapters, description } of productSkills) {
+  for (const { mode, outputPath, corePath, runtimePath, migrationPath, adapters, description } of productSkills) {
     const files = new Map();
     const used = new Set([corePath, runtimePath]);
     const add = (target, bytes, original) => {
@@ -137,7 +145,8 @@ export function createOutputs(root = repositoryRoot) {
       add('cli-package.json', json({ name: '@noxinfluencer/cli', version: cliVersion, bin: 'dist/main.js' }), 'snapshots/cli-schema.json');
     }
     const name = posix.basename(outputPath);
-    const body = read(runtimePath).toString();
+    if (migrationPath) used.add(migrationPath);
+    const body = (migrationPath ? read(migrationPath).toString() + '\n' : '') + read(runtimePath).toString();
     const managerBoundary = '\n\nThe shared influencer-marketing-manager supplies business judgment, not transport selection. Its examples do not override this product entrypoint. Read the required runtime rules before executing NoxInfluencer operations; reuse loaded instructions without recursive handoffs.\n';
     add('SKILL.md', Buffer.from(`---\nname: ${name}\ndescription: ${description}\n---\n\n${read(corePath)}\n${body}${managerBoundary}`));
     validateSkill(files);
@@ -155,7 +164,8 @@ export function createOutputs(root = repositoryRoot) {
   validateSkill(manager);
   const document = parseDocument(manager.get('SKILL.md').toString().split('---')[1]);
   if (document.toJS().name !== 'influencer-marketing-manager') throw new Error('Manager identity drift');
-  const pluginManager = bindManagerProductSkill(manager, 'noxinfluencer-v2', 'noxinfluencer-mcp');
+  const bundled = new Map(manager).set('SKILL.md', withoutStandaloneUpgrade(manager.get('SKILL.md')));
+  const pluginManager = bindManagerProductSkill(bundled, 'noxinfluencer', 'noxinfluencer-mcp');
   validateSkill(pluginManager);
   outputs.set('plugins/noxinfluencer/skills/influencer-marketing-manager', pluginManager);
   const manifestPath = 'plugins/noxinfluencer/.codex-plugin/plugin.json';
