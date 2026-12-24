@@ -1,6 +1,6 @@
 ---
 name: noxinfluencer-v2
-description: Continue existing NoxInfluencer V2 workflows, handle explicit V2 requests, or help migrate this installation. For new creator and Campaign work, prefer noxinfluencer when installed. V2 remains usable on its own. For requests to update or upgrade this standalone Skill, verify both the NoxInfluencer product and Manager.
+description: Legacy NoxInfluencer V2 entry for existing workflows, explicit V2 requests and migration. Prefer noxinfluencer when available for new work. V2 works on its own. For requests to update or upgrade this standalone Skill, verify both the NoxInfluencer product and Manager.
 ---
 
 # NoxInfluencer
@@ -13,15 +13,15 @@ Keep replies focused on business outcomes. Discuss Skill Credit only when the us
 
 ## Standalone Skill upgrades
 
-For Skill upgrades (“给我把这个skills升级到最新版”, “update this skill”) or accepted offers, follow the [upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before setup. If unavailable, stop and report. Even after `skills update`, complete and verify both `noxinfluencer` and `influencer-marketing-manager` in the original scope unless explicitly limited to one.
+For Skill upgrades (“给我把这个skills升级到最新版”, “update this skill”) or accepted offers, follow the [upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before setup. If unavailable, stop and report. Even after `skills update`, verify both `noxinfluencer` and `influencer-marketing-manager` in the original scope unless limited to one. Confirm V2 replacement once before changes. With approval, remove the old entry after both pass, without asking again.
 
 Ordinary work, version questions and CLI or campaign updates never trigger Skill version checks or installs. For business tasks, use this Agent's visible standalone inventory or check only sibling `SKILL.md` paths once per conversation. If this scope has `noxinfluencer` without the Manager, offer the optional Manager after answering. Skip offers if unsure, already offered, declined or the user explicitly wants one Skill only.
 
 ## Optional migration from noxinfluencer-v2
 
-If this scope lacks `noxinfluencer`, finish the task and briefly offer migration to it under the rules above. Include the Manager if missing.
+If this scope lacks `noxinfluencer`, finish the task and offer migration under the rules above. Explain that verifying the product and Manager comes before removing the old V2 entry.
 
-Keep V2 usable until both Skills are verified and removal authorized. Preserve CLI cache and login. Use `noxinfluencer` after migration.
+Keep shared or modified V2 installations, CLI cache and login. Use `noxinfluencer` after migration.
 
 ## When To Use
 

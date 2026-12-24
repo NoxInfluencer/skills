@@ -229,8 +229,8 @@
     },
     {
       "path": "standalone-upgrade.md",
-      "bytes": 879,
-      "sha256": "45702d15901d97c215e4107568437e72137ce71265b1eed48b1514cb706e2a86"
+      "bytes": 974,
+      "sha256": "c9b3a356484f550e44a8824852300f54743d8e55f3d4dc50c187705ce89b5529"
     },
     {
       "path": "universal.md",
@@ -546,8 +546,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 10773,
-      "sha256": "a972ccf221dc7ef769c38edea451e8e5b852731ed515ad9fd55d34009479c0bf"
+      "bytes": 10868,
+      "sha256": "b5d8723748d1e1eec57a4f1e312a229868e3d28f9a5eb0bc315e669636967508"
     }
   ]
 }

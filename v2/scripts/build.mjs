@@ -30,7 +30,7 @@ const productSkills = [
     ...universalSkill,
     outputPath: 'skills/noxinfluencer-v2',
     migrationPath: 'migrate-v2.md',
-    description: `Continue existing NoxInfluencer V2 workflows, handle explicit V2 requests, or help migrate this installation. For new creator and Campaign work, prefer noxinfluencer when installed. V2 remains usable on its own. ${upgradeTrigger}`,
+    description: `Legacy NoxInfluencer V2 entry for existing workflows, explicit V2 requests and migration. Prefer noxinfluencer when available for new work. V2 works on its own. ${upgradeTrigger}`,
   },
   {
     mode: 'cli',

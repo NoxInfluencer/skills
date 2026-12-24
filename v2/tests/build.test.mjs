@@ -281,6 +281,22 @@ test('README upgrade prompts point to the standalone guide with scoped commands 
   ]);
 });
 
+test('V2 migration asks before writes and verifies both targets before the scoped removal', () => {
+  const guide = readFileSync(resolve(repositoryRoot, 'UPGRADE.md'), 'utf8');
+  const steps = guide.split(/^## \d+\. /m).slice(1);
+  const commands = steps.map(step => [...step.matchAll(/^npx --yes skills@[\d.]+ (\w+)/gm)].map(match => match[1]));
+  assert.deepEqual(commands, [['list', 'list'], [], ['check', 'add'], [], ['remove'], []]);
+  const [, consent, , verify, removal] = steps;
+  const questions = consent.match(/^> .*[？?].*$/gm) ?? [];
+  assert.equal(questions.length, 1);
+  assert.match(questions[0], /验证.*移除.*noxinfluencer-v2.*保留.*登录/);
+  for (const target of ['noxinfluencer', 'influencer-marketing-manager']) {
+    assert.ok(verify.includes('| `' + target + '` |'), target);
+  }
+  assert.match(removal, /approval from step 2.*verification.*step 4/);
+  assert.doesNotMatch(removal, /ask (?:again|once)|^> .*?[？?]/im);
+});
+
 test('both universal entrypoints and the standalone Manager route requested upgrades to the same guide', t => {
   const root = fixture(t);
   const { outputs } = createOutputs(root);

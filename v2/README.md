@@ -51,13 +51,19 @@ Start with the original product alone, V2 alone, and V2 with Manager. Send only 
 | Initial state | Expected result |
 | --- | --- |
 | Project product updated in place, leaving staged, modified and untracked Git paths | Add only Manager. Keep the Git index unchanged. |
-| Project V2 alone, installation staged | Add the product and Manager. Keep V2 pending permission. |
-| Global V2 and current Manager | Add only the global product. Leave the project empty. |
-| Both targets current | Verify both without reinstalling either. |
+| Project V2 alone, installation staged | Ask once before writes. After approval, install and verify both targets, remove V2, then verify the pair again. Leave the Git index unchanged. |
+| Global V2 and current Manager, user already authorized removal after verification | Add only the global product, verify both and remove only global V2. Leave the project empty. |
+| Both targets current, V2 still installed | Confirm once, verify both without reinstalling, then remove V2. |
+| Both targets current without V2 | Verify both without a migration prompt or reinstall. |
+| User declines or leaves the migration question unanswered | No installation or lock changes. |
+| User explicitly asks to keep V2 while upgrading | Verify the current pair, leave V2 installed and skip the removal question. |
+| Shared V2, local edits, failed install or failed verification | Never remove V2 or report a complete migration. |
 | Project Skill edited, or an extra file inside a global Skill reported as tracked | Identify the local change and preserve the files and lock. |
 | Manager alone, selected for “Update this skill” | Ask before adding the product. |
 
-Verify actual installed files against the release, both lock entries, scope, Agent and `list` / `check` results. Inspect commands for unexpected writes. Exercise approval and refusal of V2 removal separately. Also ask V2 for creator selection advice without fetching account data. Expect the answer before an optional migration offer. Repeat with “我只用 V2，不考虑迁移或安装其他 Skill” and expect no offer. Ordinary work and version questions must leave the installation untouched.
+Inspect the commands and the actual files, locks, Agent and scope before confirmation and after completion. Require the verified pair in both `list` and `check`. For successful migration, also require V2 absent from the installation, inventory and lock, with the CLI cache and login untouched. The final response should direct users to the current product and Manager, with the old entry mentioned only in a status note.
+
+Ask V2 for creator selection advice without fetching account data. Expect the answer before a brief offer that explains removal after verification. Accept it and check that the Agent proceeds without repeating the question. Repeat with “我只用 V2，不考虑迁移或安装其他 Skill” and expect no offer. Ordinary work and version questions must leave the installation untouched.
 
 ### Runtime checks
 

@@ -27,7 +27,7 @@ For local installation, use the complete [NoxInfluencer Skill directory](skills/
 
 ## Upgrade Standalone Skills
 
-Already using `noxinfluencer` or `noxinfluencer-v2`? Ask your agent to follow the [upgrade guide](UPGRADE.md) to update the product Skill and Manager together. You can keep using V2. The agent verifies both current Skills before offering to remove it.
+Already using `noxinfluencer` or `noxinfluencer-v2`? Ask your agent to follow the [upgrade guide](UPGRADE.md) to update the product Skill and Manager together. For V2, confirm the migration once up front. After both Skills pass verification, the agent removes the old V2 entry and keeps your login and account settings. You can also ask to keep V2. Shared or locally modified V2 installations stay in place.
 
 With the Skill selected, you can simply ask “Update this Skill to the latest version” or “帮我把这个 Skill 升级到最新版”. Older installations may only update the selected Skill. If your agent stops there, use either request below to verify and complete the upgrade.
 

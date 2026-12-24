@@ -1,5 +1,5 @@
 ## Optional migration from noxinfluencer-v2
 
-If this scope lacks `noxinfluencer`, finish the task and briefly offer migration to it under the rules above. Include the Manager if missing.
+If this scope lacks `noxinfluencer`, finish the task and offer migration under the rules above. Explain that verifying the product and Manager comes before removing the old V2 entry.
 
-Keep V2 usable until both Skills are verified and removal authorized. Preserve CLI cache and login. Use `noxinfluencer` after migration.
+Keep shared or modified V2 installations, CLI cache and login. Use `noxinfluencer` after migration.

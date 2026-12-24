@@ -9,9 +9,9 @@ Help users build, run, and improve automated influencer-marketing workflows arou
 
 ## Standalone Skill upgrades
 
-For a Skill upgrade or an accepted migration offer (“给我把这个skills升级到最新版”, “update this skill”), follow the [official upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before marketing intake or account setup. Even after a successful `skills update`, check both `noxinfluencer` and `influencer-marketing-manager` in the original scope. Respect an explicit single-Skill limit. If only the Manager is installed, ask before adding a product Skill. Verify both before reporting a complete upgrade. If the guide is unavailable, report the blocker and leave the installation intact.
+For a Skill upgrade or an accepted migration offer (“给我把这个skills升级到最新版”, “update this skill”), follow the [official upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before marketing intake or account setup. If unavailable, stop and report. Even after `skills update`, verify both `noxinfluencer` and `influencer-marketing-manager` in the original scope unless limited to one. If only the Manager is installed, ask before adding a product Skill. Confirm V2 replacement once before changes. With approval, remove the old entry after both pass, without asking again.
 
-Ordinary work, version questions and CLI or plan updates never trigger Skill version checks or installs. For business tasks, use this Agent's visible standalone inventory or check only sibling `SKILL.md` paths once per conversation. If this scope has `noxinfluencer-v2` without `noxinfluencer`, finish the task and briefly offer migration to the current product. Skip offers if unsure, already offered, declined or the user explicitly wants one Skill only.
+Ordinary work, version questions and CLI or plan updates never trigger Skill version checks or installs. For business tasks, use this Agent's visible standalone inventory or check only sibling `SKILL.md` paths once per conversation. If this scope has `noxinfluencer-v2` without `noxinfluencer`, finish the task and offer migration, explaining that the old V2 entry will be removed after both Skills pass verification. Skip offers if unsure, already offered, declined or the user explicitly wants one Skill only.
 
 ## When to use
 
