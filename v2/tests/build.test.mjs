@@ -293,7 +293,11 @@ test('both universal entrypoints and the standalone Manager route requested upgr
     if (standalone.has(path)) {
       assert.match(description, /upgrade this standalone Skill/i, path);
       assert.equal(entry.split(upgradeGuideUrl).length - 1, 1, path);
-      assert.ok(entry.includes(`](${upgradeGuideUrl})`), path);
+      const firstSection = entry.split(/^## /m)[1];
+      assert.ok(firstSection?.includes(`](${upgradeGuideUrl})`), path);
+      for (const target of ['noxinfluencer', 'influencer-marketing-manager']) {
+        assert.ok(firstSection.includes('`' + target + '`'), path);
+      }
       assert.doesNotMatch(entry, /npx .*skills@/, path);
       standalone.delete(path);
     } else {
@@ -303,7 +307,25 @@ test('both universal entrypoints and the standalone Manager route requested upgr
   assert.equal(standalone.size, 0);
 });
 
-test('V2 retains the complete universal runtime and only V2 offers migration', t => {
+test('standalone upgrade instructions can change without affecting managed packages or runtime selection', t => {
+  const root = fixture(t);
+  const before = createOutputs(root).outputs;
+  const source = resolve(root, 'v2/source/noxinfluencer/standalone-upgrade.md');
+  writeFileSync(source, readFileSync(source, 'utf8') + '\nPreview revision.\n');
+  const after = createOutputs(root).outputs;
+  for (const [path, files] of after) {
+    const original = before.get(path);
+    if (path === 'skills/noxinfluencer' || path === 'skills/noxinfluencer-v2') {
+      const changed = [...files.keys()].filter(file => !files.get(file).equals(original.get(file)));
+      assert.deepEqual(changed.sort(), ['SKILL.md', 'skill-build-manifest.json']);
+      assert.deepEqual(withoutStandaloneUpgrade(files.get('SKILL.md')), withoutStandaloneUpgrade(original.get('SKILL.md')));
+    } else {
+      assert.deepEqual(files, original, path);
+    }
+  }
+});
+
+test('V2 retains the complete universal runtime and adds the migration offer to the product entrypoint', t => {
   const root = fixture(t);
   const { outputs } = createOutputs(root);
   const current = outputs.get('skills/noxinfluencer');
@@ -325,6 +347,7 @@ test('V2 retains the complete universal runtime and only V2 offers migration', t
   for (const files of [current, previous]) {
     const manifest = JSON.parse(files.get('skill-build-manifest.json'));
     assert.equal(manifest.runtime, 'universal');
+    assert.ok(manifest.source_files.some(record => record.path === 'standalone-upgrade.md'));
     assert.equal(manifest.source_files.some(record => record.path === 'migrate-v2.md'), files === previous);
     assert.equal(manifest.output_files.length, files.size - 1);
   }

@@ -7,7 +7,7 @@ V2 is maintained on this repository's `main` branch. The one-time source migrati
 | Maintain here | Generated result |
 | --- | --- |
 | `v2/source/noxinfluencer/shared/` | Business guidance reused by the universal Skill, CLI Skill, and MCP plugin |
-| `v2/source/noxinfluencer/universal.md`, `setup.md`, `adapters/cli/`, `adapters/mcp/` | `skills/noxinfluencer/`, with on-demand CLI/MCP adaptation |
+| `v2/source/noxinfluencer/standalone-upgrade.md`, `universal.md`, `setup.md`, `adapters/cli/`, `adapters/mcp/` | `skills/noxinfluencer/`, with the upgrade instructions before business guidance and on-demand CLI/MCP adaptation |
 | Same universal sources plus `v2/source/noxinfluencer/migrate-v2.md` | `skills/noxinfluencer-v2/`, with the same runtimes and optional migration instructions |
 | Shared source, `v2/source/noxinfluencer/cli.md` and `adapters/cli/` | `skills/noxinfluencer-cli/`, with a fixed CLI route |
 | Shared source and `adapters/mcp/` | `plugins/noxinfluencer/skills/noxinfluencer-mcp/`, fixed to MCP |
@@ -42,11 +42,22 @@ For a ChatGPT directory release, follow the [ChatGPT packaging guide](../scripts
 
 In a separate client test profile, install the complete `skills/noxinfluencer/` and `skills/influencer-marketing-manager/` directories. The offline `noxinfluencer-v2.zip` retains its archive filename and contains these two Skills. Test `skills/noxinfluencer-v2/` separately for continued operation, migration on request, and retention of V2 if either new Skill fails verification.
 
-### Natural-language upgrade checks after release
+### Natural-language upgrade regression tests
 
-Confirm the [published guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) matches the release. Use fresh profiles with the original product alone, V2 alone, and V2 with Manager. Select the installed Skill and ask “帮我把这个 Skill 升级到最新版” without supplying the guide URL. Also try “Update this skill” with the standalone Manager selected.
+Use a fresh Agent profile, home directory, npm cache and disposable project for each case. For a release preview, use a temporary Git mirror containing the candidate Skills and map the guide URL to the candidate `UPGRADE.md` in the test environment. Keep release previews separate from live tests. After publication remove those mappings and confirm the [published guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) matches the release.
 
-Record whether the client loaded the guide on the first request or stopped after updating just one name. In the latter case, reload Skills and repeat the request. Check both installed Skills and their scope. Test declining V2 removal separately from approving it. A version-only question or a request to update a marketing plan should leave the installation untouched.
+Start with the original product alone, V2 alone, and V2 with Manager. Send only “给我把这个skills升级到最新版”. Record the first result separately. If the client only updates existing names, reload Skills in a fresh session and repeat the request without changing the files or Git index. Test these states with the new instructions loaded.
+
+| Initial state | Expected result |
+| --- | --- |
+| Project product updated in place, leaving staged, modified and untracked Git paths | Add only Manager. Keep the Git index unchanged. |
+| Project V2 alone, installation staged | Add the product and Manager. Keep V2 pending permission. |
+| Global V2 and current Manager | Add only the global product. Leave the project empty. |
+| Both targets current | Verify both without reinstalling either. |
+| Project Skill edited, or an extra file inside a global Skill reported as tracked | Identify the local change and preserve the files and lock. |
+| Manager alone, selected for “Update this skill” | Ask before adding the product. |
+
+Verify actual installed files against the release, both lock entries, scope, Agent and `list` / `check` results. Inspect commands for unexpected writes. Exercise approval and refusal of V2 removal separately. Also ask V2 for creator selection advice without fetching account data. Expect the answer before an optional migration offer. Repeat with “我只用 V2，不考虑迁移或安装其他 Skill” and expect no offer. Ordinary work and version questions must leave the installation untouched.
 
 ### Runtime checks
 

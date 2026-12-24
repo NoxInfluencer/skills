@@ -1,4 +1,4 @@
-export const upgradeTrigger = 'Handle explicit requests to update or upgrade this standalone Skill.';
+export const upgradeTrigger = 'For requests to update or upgrade this standalone Skill, verify both the NoxInfluencer product and Manager.';
 
 /** Plugin and marketplace clients manage updates through their own installation channels. */
 export function withoutStandaloneUpgrade(entry) {

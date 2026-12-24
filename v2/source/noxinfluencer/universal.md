@@ -1,9 +1,3 @@
-## Standalone Skill upgrades
-
-When the user asks to upgrade NoxInfluencer Skills or this Skill (“帮我把这个 Skill 升级到最新版”, “update this skill”), follow the [official upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before runtime setup. If the host already updated one Skill, verify the product and Manager together. If the guide is unavailable, report that and leave the installation intact.
-
-Use this flow only for requested Skill upgrades. Version checks, CLI updates, and changes to campaign data or plans stay in their own workflows.
-
 ## Runtime Selection
 
 Use the installed `influencer-marketing-manager` for marketing judgment when relevant. The Manager does not select a transport or version. Return to the selected product Skill for business execution. Reuse already loaded rules without recursive handoffs.

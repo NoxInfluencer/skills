@@ -1,5 +1,5 @@
 ## Optional migration from noxinfluencer-v2
 
-Keep V2 usable. Offer migration once, continue normal work without waiting, and respect a decline. For a requested migration, follow the standalone upgrade instructions below.
+If this scope lacks `noxinfluencer`, finish the task and briefly offer migration to it under the rules above. Include the Manager if missing.
 
-Retain V2 unless both `noxinfluencer` and `influencer-marketing-manager` are verified in the original scope and removal is authorized. Preserve the CLI cache and login. Use `noxinfluencer` after migration.
+Keep V2 usable until both Skills are verified and removal authorized. Preserve CLI cache and login. Use `noxinfluencer` after migration.

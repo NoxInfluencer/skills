@@ -1,8 +1,8 @@
 # Upgrade NoxInfluencer standalone Skills
 
-Follow this guide when the user requests an upgrade. The goal is to have both `noxinfluencer` and `influencer-marketing-manager` current in the original installation. Existing `noxinfluencer-v2` installations can keep working. Removal is a separate, optional final step.
+For a requested upgrade, finish with both `noxinfluencer` and `influencer-marketing-manager` verified current for the original Agent and scope. A successful `skills update` only updates existing names. Even if the client already ran it, continue from the actual installation. A current `noxinfluencer-v2` does not satisfy the product requirement. Keep V2 usable until optional removal in step 4.
 
-If the client just updated a single Skill, inspect the current installation before doing anything else. Check whether the other Skill still needs installation or an update. Respect an explicit request to change only one Skill. A version inquiry alone does not authorize changes.
+Respect a narrower request. If the user explicitly limits changes to one Skill, apply the checks and commands only to that Skill, skip V2 removal and report the limited result. A version inquiry alone does not authorize changes.
 
 ## 1. Locate the installation
 
@@ -18,31 +18,38 @@ npx --yes skills@1.12.2 list -g --json
 - Find `noxinfluencer`, `noxinfluencer-v2`, and `influencer-marketing-manager`. If none is installed, stop and point to the [first installation instructions](https://github.com/NoxInfluencer/skills#install-standalone-skills). If only the Manager is present, ask before adding the product Skill.
 - Match `scope`, `path`, `agentIds`, and `source` against the installation and its lock. Project installs use `skills-lock.json`. Global installs normally use `~/.agents/.skill-lock.json` or `$XDG_STATE_HOME/skills/.skill-lock.json`. Require source `NoxInfluencer/skills` and `skillPath` equal to `skills/<name>/SKILL.md`. The plugin's bundled Manager has a different path.
 - Use the requested scope and Agent. If both project and global copies exist and the choice is unclear, ask which to upgrade. Handle each requested scope separately. If multiple Agents share files, explain the impact and resolve the target before changing them.
-- Stop for unresolved writes, conflicting sources, pinned branches or tags, renamed copies, untracked files, or local edits. For global installs, compare the installed files with the official Skill directory at the lock's recorded commit, including extra files. A global `tracked` or `up_to_date` result alone can miss local edits. If the installation cannot be verified, keep it intact and report the blocker.
+
+### Distinguish installation changes from user edits
+
+Git status does not determine Skill integrity. Installing or updating can leave the whole Skill directory and lock staged, unstaged or untracked in the surrounding project. These states alone never block an upgrade. Leave the Git index and unrelated files alone. No commit, stash, reset or clean working tree is required.
+
+- Use the **Skills CLI** inventory and lock. A missing target is safe to add only if its destination and lock entry are absent. Stop for a CLI `modified` or `untracked` result, conflicting sources, pinned refs, renamed copies, merge conflicts in affected files or an unresolved write. A completed installation with matching files is a resolved write.
+- For a project install, require `tracked` with the matching lock. For global installs, and before overwriting or removing any existing directory, compare its full file list and contents against `skills/<name>/` at the **commit in its lock**, even when `check` says `up_to_date`. Use the official repository in a temporary directory if needed. Compare text with normalized line endings. Include hidden and extra files. Never compare an old installation to a newer HEAD to detect local edits.
+- Preserve actual edits, extra user files and unverifiable installations. Stop before writing and identify the affected path. If the files match, continue even with pending Git changes.
 
 ## 2. Install or update the pair
 
 Use the original Agent ID in place of `<agent>` (for example `codex`, `claude-code`, `grok`, or `openclaw`). The commands below show project scope. For global installs replace `-p` with `-g` in both `check` and `add`.
 
-If both target Skills already exist, check them first. If both are current and pass step 3, skip reinstalling and go to step 4.
+Check the installed targets first. Omit missing names from this pre-check. If neither target is installed and V2 is present, go directly to adding both.
 
 ```sh
 npx --yes skills@1.12.2 check noxinfluencer influencer-marketing-manager --source NoxInfluencer/skills -p --json
 ```
 
-Read the JSON even when `check` returns 1. An `outdated` result can be upgraded. Stop for a failed source check, a skipped entry, or a local modification. An empty or partial result cannot establish that both Skills are current.
+Read the JSON even when `check` returns 1. Require one result per requested name. Stop for missing, skipped or failed results or local modifications.
 
-If either target is absent or outdated, install both together. This covers old `noxinfluencer`, V2 alone, and installations with both names. A plain `skills update` only updates existing names.
+Use one `--skill <name>` per missing or `outdated` target. Omit the entire flag and name for each `up_to_date` target. For example, if the product is current and Manager is absent, use only `--skill influencer-marketing-manager`. If both are current, skip `add` and verify. Use the full command below only when both need writing.
 
 ```text
 npx --yes skills@1.12.2 add https://github.com/NoxInfluencer/skills --skill noxinfluencer --skill influencer-marketing-manager --agent <agent> -p -y --json
 ```
 
-Require a successful exit and an `installed` result for each target in the selected scope. A failed command may have written one Skill. On failure, inventory the actual changes, keep V2 and report what remains.
+Require a successful exit and an `installed` result for each requested write in the selected scope. A failed command may have written one Skill. On failure, inventory the actual changes, keep V2 and report what remains.
 
 ## 3. Verify the installation
 
-Repeat the selected scope's `list` and `check` commands. Require both official entries to be `tracked` and `up_to_date`. Check the installed files and lock paths, including the global file comparison in step 1.
+Repeat the selected scope's `list` and `check` for **both** targets, including any skipped during installation. Require both official entries to be `tracked` and `up_to_date`. Check the installed files and lock paths, including the global file comparison in step 1.
 
 | Installed Skill | Required checks |
 | --- | --- |
@@ -67,4 +74,4 @@ Check the removal result, repeat step 3 and confirm V2 is absent from the select
 
 ## 5. Report the result
 
-Reply in the user's language. State the Agent and scope, what was installed, updated or already current, whether V2 was removed or retained, and any unresolved step. After changes, reload Skills or start a new session and use `noxinfluencer` for new product work.
+Reply in the user's language. State the Agent, scope, verified status of each requested Skill and any unresolved step. Report V2 as retained or removed only if it was present in this installation. After changes, reload Skills or start a new session and use `noxinfluencer` for new product work.

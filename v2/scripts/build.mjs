@@ -20,6 +20,7 @@ const universalSkill = {
   outputPath: 'skills/noxinfluencer',
   corePath: 'shared/core.md',
   runtimePath: 'universal.md',
+  upgradePath: 'standalone-upgrade.md',
   adapters: ['cli', 'mcp'],
   description: `Use NoxInfluencer for creator discovery, outreach, Campaigns, monitoring, exports and account operations. Select the supported CLI or MCP connection for the task, including setup and access recovery. ${upgradeTrigger}`,
 };
@@ -102,7 +103,7 @@ export function createOutputs(root = repositoryRoot) {
   let mcpBuildManifest;
   const read = path => sourceFiles.get(path) ?? (() => { throw new Error(`Missing source: ${path}`); })();
   const cliVersion = contracts.snapshots.get('cli-schema').version;
-  for (const { mode, outputPath, corePath, runtimePath, migrationPath, adapters, description } of productSkills) {
+  for (const { mode, outputPath, corePath, runtimePath, upgradePath, migrationPath, adapters, description } of productSkills) {
     const files = new Map();
     const used = new Set([corePath, runtimePath]);
     const add = (target, bytes, original) => {
@@ -145,10 +146,18 @@ export function createOutputs(root = repositoryRoot) {
       add('cli-package.json', json({ name: '@noxinfluencer/cli', version: cliVersion, bin: 'dist/main.js' }), 'snapshots/cli-schema.json');
     }
     const name = posix.basename(outputPath);
-    if (migrationPath) used.add(migrationPath);
-    const body = (migrationPath ? read(migrationPath).toString() + '\n' : '') + read(runtimePath).toString();
+    let core = read(corePath).toString();
+    if (upgradePath) {
+      const firstSection = core.search(/^## /m);
+      if (firstSection < 0) throw new Error(`Missing first section in ${corePath}`);
+      const instructions = [upgradePath, migrationPath].filter(Boolean).map(path => {
+        used.add(path);
+        return read(path).toString() + '\n';
+      }).join('');
+      core = core.slice(0, firstSection) + instructions + core.slice(firstSection);
+    }
     const managerBoundary = '\n\nThe shared influencer-marketing-manager supplies business judgment, not transport selection. Its examples do not override this product entrypoint. Read the required runtime rules before executing NoxInfluencer operations; reuse loaded instructions without recursive handoffs.\n';
-    add('SKILL.md', Buffer.from(`---\nname: ${name}\ndescription: ${description}\n---\n\n${read(corePath)}\n${body}${managerBoundary}`));
+    add('SKILL.md', Buffer.from(`---\nname: ${name}\ndescription: ${description}\n---\n\n${core}\n${read(runtimePath)}${managerBoundary}`));
     validateSkill(files);
     const buildManifest = json({ schema_version: 1, runtime: mode,
       source_files: [...used].sort().map(path => createFileRecord(path, read(path))),

@@ -1,6 +1,6 @@
 ---
 name: noxinfluencer
-description: Use NoxInfluencer for creator discovery, outreach, Campaigns, monitoring, exports and account operations. Select the supported CLI or MCP connection for the task, including setup and access recovery. Handle explicit requests to update or upgrade this standalone Skill.
+description: Use NoxInfluencer for creator discovery, outreach, Campaigns, monitoring, exports and account operations. Select the supported CLI or MCP connection for the task, including setup and access recovery. For requests to update or upgrade this standalone Skill, verify both the NoxInfluencer product and Manager.
 ---
 
 # NoxInfluencer
@@ -10,6 +10,12 @@ NoxInfluencer supports creator discovery, due diligence, outreach operations, ca
 The user works in natural language. Perform the workflow, preserve returned identifiers exactly, and report business results in plain language. Do not expose credentials, internal transport details, or implementation syntax.
 
 Keep replies focused on business outcomes. Discuss Skill Credit only when the user asks, the cost is material to a required approval, or a credit or entitlement restriction blocks the workflow. Continue internal quota checks without narrating routine billing details.
+
+## Standalone Skill upgrades
+
+For Skill upgrades (“给我把这个skills升级到最新版”, “update this skill”) or accepted offers, follow the [upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before setup. If unavailable, stop and report. Even after `skills update`, complete and verify both `noxinfluencer` and `influencer-marketing-manager` in the original scope unless explicitly limited to one.
+
+Ordinary work, version questions and CLI or campaign updates never trigger Skill version checks or installs. For business tasks, use this Agent's visible standalone inventory or check only sibling `SKILL.md` paths once per conversation. If this scope has `noxinfluencer` without the Manager, offer the optional Manager after answering. Skip offers if unsure, already offered, declined or the user explicitly wants one Skill only.
 
 ## When To Use
 
@@ -65,12 +71,6 @@ Read only the references required for the current workflow:
 - Quota, pricing, disputes, and feedback: `{baseDir}/references/quota-pricing-dispute-feedback.md`
 - Read, normal-write, and high-risk confirmation: `{baseDir}/references/risk-confirmation.md`
 - Cross-platform data availability: `{baseDir}/references/platform-support.md`
-
-## Standalone Skill upgrades
-
-When the user asks to upgrade NoxInfluencer Skills or this Skill (“帮我把这个 Skill 升级到最新版”, “update this skill”), follow the [official upgrade guide](https://raw.githubusercontent.com/NoxInfluencer/skills/HEAD/UPGRADE.md) before runtime setup. If the host already updated one Skill, verify the product and Manager together. If the guide is unavailable, report that and leave the installation intact.
-
-Use this flow only for requested Skill upgrades. Version checks, CLI updates, and changes to campaign data or plans stay in their own workflows.
 
 ## Runtime Selection
 

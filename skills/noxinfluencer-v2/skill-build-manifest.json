@@ -129,8 +129,8 @@
     },
     {
       "path": "migrate-v2.md",
-      "bytes": 428,
-      "sha256": "140237a8cd98ebfea3627c718f2d1454e86a6605e9bf25d03a739ed0a7d832eb"
+      "bytes": 325,
+      "sha256": "52b70efe0dc3e821fe692f3ebaefc1a9cc28438d4a75995aa44b277eee07f0d0"
     },
     {
       "path": "setup.md",
@@ -233,9 +233,14 @@
       "sha256": "79d1ecff9186611c021e5ad1a75f755b30d6f89d17a4d1e8f09a93c5a7268d61"
     },
     {
+      "path": "standalone-upgrade.md",
+      "bytes": 879,
+      "sha256": "45702d15901d97c215e4107568437e72137ce71265b1eed48b1514cb706e2a86"
+    },
+    {
       "path": "universal.md",
-      "bytes": 3672,
-      "sha256": "4b633c0a5ccbeccb7b02b7a8db7c7bdd37f7aed6dfb5a4366cb85d421db02ba9"
+      "bytes": 3069,
+      "sha256": "fca20782fb8b2528a34783f477ed6e877705b2aea3132b1ae03134ae16648be5"
     }
   ],
   "output_files": [
@@ -546,8 +551,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 10901,
-      "sha256": "0b642c03bd2fdd19ae7b6395e5b1e054cefea9f5e14a3114a585c60ce7025803"
+      "bytes": 11114,
+      "sha256": "6723a7f6c275b7b236f6b60169d9c1697549f86ecc889cda2fa2b2813a668c0e"
     }
   ]
 }
